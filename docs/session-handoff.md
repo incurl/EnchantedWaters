@@ -137,6 +137,63 @@ The allocation sizes are paragraphs, not bytes: the size is the word in
 the map buffer, but the map buffer is the `0x900` allocation; `0x400`
 paragraphs belongs to `[0xe0e]`.
 
+## The gameplay gaps that were closed in this session
+
+The reverse engineering above is the map work. A second thread of the same
+session closed the gameplay gaps that stopped the remake from playing like
+the release. What follows is settled, tested and committed.
+
+**The clock.** `internal/world/clock.go` holds the clock of the release: a
+day of 1440 minutes, the start at 08:00 (minute 480), a step of the world at
+20 minutes, an action inside a port at 40, 60 or 80 minutes, the wind
+re-read every 240 minutes, the day rolling over at midnight, and daylight
+from 04:00 to 20:00. The head-up display shows the time and the date, and
+the night tints the screen.
+
+**The calendar.** The release starts on 17 May 1522 and calls the months
+from March to August the summer. `World.Date` derives the year, the month
+and the day of the month from the day counter, `isSummer` follows the
+month, and the head-up display shows "17 May 1522" rather than a raw
+counter. The earlier code called the first half of its own year the summer,
+which is not the rule of the release.
+
+**The four provisions.** A hold carries water, food, lumber and shot. The
+lumber is the material of a repair and the shot is the ammunition of the
+guns, so a fleet without shot cannot fight. All four are saved.
+
+**The five facilities.** The bank, the guild, the item shop, the fortune
+teller and the harbour are implemented in `internal/world/facilities2.go`
+with the menus of the original: the bank lends up to 1000 gold, the shop
+sells at the listed price and buys at half of it, the secret item of a port
+is only on the shelf between 02:00 and 03:00, the number of used hulls on
+the quay follows the industry of the port, and a used hull is sold at 85%
+of its durability.
+
+**The shipyard.** The six entries of the release are all there: New Ship,
+Used Ship, Repair, Sell, Remodel and Invest. A yard only lays down the
+hulls that the industry of the port can build, and an investment of a
+hundred gold is a point of industry, so the loop closes: trade well, invest
+in a port, and its yard can build a larger hull. The industry bonus is part
+of the dynamic state and it is saved.
+
+**Naval combat.** `internal/world/combat.go` fights a battle from the guns,
+the weapon level and the armour level of the ship table, with the shot as
+the ammunition and the crew and the hull as the two things that can break.
+The pirates of the sea zones now attack: the pirate probability was
+imported from the release and nothing used it.
+
+**The skill of the crew.** The speed formula of the release reads the
+seamanship of the crew and the navigation rank of the navigator. The
+character table now carries both, the fleet keeps the best of anybody hired
+as an officer, and `sailingSpeed` reads them, where the earlier code passed
+the neutral values of a starting crew no matter what the player hired.
+
+**The items.** `ITEM.MES` holds a NUL separated list of descriptions, not a
+table of fixed records. The old specification read each hundred byte record
+as one description, which wrapped every sentence over several items. The
+specification is now `nul_list` and the 99 descriptions line up with the
+items of the reference implementation.
+
 ## Still open
 
 1. **The eight base patterns of the cell decoder.** The decoder reads them

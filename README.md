@@ -232,10 +232,13 @@ regardless of `δ`, and the wind direction still matters for a rowed hull when t
 wind is calm.
 
 The model lives in `internal/sail` and is shared by the world and the AI, so a
-voyage estimate and a simulated voyage agree. Two factors are held neutral because
-this project has no skill system yet: the navigation level sits at the starting
-value of 1 and the seamanship at 75, which is the value at which the seamanship
-factor is exactly 1.
+voyage estimate and a simulated voyage agree. The two skill factors are the stats
+of the original character table: the fleet carries the best seamanship and the
+best navigation rank of anybody it has hired as an officer, and a fleet that has
+hired nobody falls back to the values of a starting crew — a navigation rank of 1
+and a seamanship of 75, which is the value at which the seamanship factor is
+exactly 1. Hiring the navigator of the table therefore makes the same hull
+faster, which is what the tavern is for.
 
 `v_current` is added as a vector: a following current speeds the fleet up, a head
 current slows it down, and a beam current mostly pushes it sideways.
@@ -867,7 +870,16 @@ go test ./internal/world/ -v     # the simulation
 
 The suite covers the ECS lifecycle, the economic model, the sailing physics, the
 AI decision model, the event system, the Lua sandbox, the save/load round trip and
-the importer.
+the importer, and it pins the rules of the release that the tables state: the
+credit line of the bank, the two prices of an item shop, the secret item window of
+02:00 to 03:00, the industry gate of a shipyard and the investment that lifts it,
+the price of a rating, the calendar and the seasons, the skill of a navigator in
+the speed formula, and the shape of a battle.
+
+`go test ./internal/world/ -run TestLongRunStaysStable` is the stability check: it
+runs fifteen hundred steps of the world, with the pirates of the sea zones coming
+and going, and asserts that no entity leaks and that no fleet is driven into a
+negative state.
 
 ---
 
