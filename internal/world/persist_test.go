@@ -21,6 +21,12 @@ func TestSaveAndLoad(t *testing.T) {
 	fleet := getFleetComponent(w.ecs, fleetID)
 	fleet.HullPoints = 55
 	fleet.Sailors = 3
+	// The four supplies, the bank and the clock are part of the dynamic
+	// state and must survive the round trip as well.
+	fleet.Lumber = 7
+	fleet.Shot = 11
+	w.bankDeposited = 250
+	w.bankDebt = 125
 	if err := w.SetSailOrder(fleetID, 123); err != nil {
 		t.Fatalf("set sail order: %v", err)
 	}
@@ -67,6 +73,17 @@ func TestSaveAndLoad(t *testing.T) {
 	}
 	if fleet2.Sailors != 3 {
 		t.Errorf("the crew holds %d, want 3", fleet2.Sailors)
+	}
+	if fleet2.Lumber != 7 || fleet2.Shot != 11 {
+		t.Errorf("the supplies hold %d planks and %d charges, want 7 and 11",
+			fleet2.Lumber, fleet2.Shot)
+	}
+	if w2.bankDeposited != 250 || w2.bankDebt != 125 {
+		t.Errorf("the bank holds %v deposited and %v of debt, want 250 and 125",
+			w2.bankDeposited, w2.bankDebt)
+	}
+	if w2.MinuteOfDay() != w.MinuteOfDay() {
+		t.Errorf("the clock reads %d, want %d", w2.MinuteOfDay(), w.MinuteOfDay())
 	}
 	pos := getPositionComponent(w2.ecs, w2.PlayerEntity())
 	if pos == nil {

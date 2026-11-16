@@ -103,6 +103,10 @@ type FleetState struct {
 	Food float64 `json:"food"`
 	// FreshWater is the fresh water stock.
 	FreshWater float64 `json:"fresh_water"`
+	// Lumber is the planks in the hold.
+	Lumber int `json:"lumber"`
+	// Shot is the charges of shot in the hold.
+	Shot int `json:"shot"`
 	// Sailors is the crew size.
 	Sailors int `json:"sailors"`
 	// Loyalty is the average crew loyalty.

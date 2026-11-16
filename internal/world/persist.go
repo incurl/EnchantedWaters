@@ -70,6 +70,8 @@ func (w *World) Snapshot(seed uint64) *save.File {
 				HullPoints: fleet.HullPoints,
 				Food:       fleet.Food,
 				FreshWater: fleet.FreshWater,
+				Lumber:     fleet.Lumber,
+				Shot:       fleet.Shot,
 				Sailors:    fleet.Sailors,
 				Loyalty:    fleet.Loyalty,
 				Fatigue:    fleet.Fatigue,
@@ -206,6 +208,8 @@ func (w *World) Restore(f *save.File) error {
 		fleet.HullPoints = fs.HullPoints
 		fleet.Food = fs.Food
 		fleet.FreshWater = fs.FreshWater
+		fleet.Lumber = fs.Lumber
+		fleet.Shot = fs.Shot
 		fleet.Sailors = fs.Sailors
 		fleet.Loyalty = fs.Loyalty
 		fleet.Fatigue = fs.Fatigue
