@@ -35,7 +35,10 @@ func (w *World) Tick() {
 	w.updateEconomy()
 	w.decayReputation()
 	w.propagateFame()
-	w.advanceCalendar()
+	// The clock is the authority on the day and on the year: a step of the
+	// world costs 20 minutes and the day rolls over at midnight, so the
+	// calendar must not advance the day on its own as well.
+	w.advanceClock(w.worldStepMinutes())
 }
 
 // advanceWeather draws the weather of the next day.
@@ -500,8 +503,11 @@ func formatCoord(v float64) string {
 	return strconv.Itoa(int(q))
 }
 
-// advanceCalendar advances the day counter.
-func (w *World) advanceCalendar() {
+// advanceDay advances the day counter and the year counter.
+//
+// The year of the game is a number of days long, and the day counter runs
+// from one to the length of the year.
+func (w *World) advanceDay() {
 	w.day++
 	daysPerYear := w.cfg.Params.DaysPerGameYear
 	if daysPerYear > 0 {

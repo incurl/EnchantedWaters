@@ -527,4 +527,32 @@ type GlobalParams struct {
 	// AITradeTaxFactor is the weight of the transaction costs in the
 	// profit evaluation of the AI.
 	AITradeTaxFactor float64 `csv:"ai_trade_tax_factor"`
+	// MinutesPerDay is the number of minutes of an in-game day.
+	//
+	// The original game counts the time in minutes, and the day is 1440
+	// of them.
+	MinutesPerDay int `csv:"minutes_per_day,opt"`
+	// StartMinuteOfDay is the minute of the day the session starts at.
+	//
+	// The original game starts at 08:00 on 17 May 1522, that is at minute
+	// 480.
+	StartMinuteOfDay int `csv:"start_minute_of_day,opt"`
+	// WorldStepMinutes is the number of minutes a step of the world
+	// costs. The original game spends 20 minutes on a step.
+	WorldStepMinutes int `csv:"world_step_minutes,opt"`
+	// ActionMinutes are the minutes an action inside a port costs. The
+	// original game draws one of three at random.
+	//
+	// The values are held as a string of semicolon separated numbers
+	// because the parameters are a JSON document and the loader of the CSV
+	// tables only knows how to read a list of strings.
+	ActionMinutes string `csv:"action_minutes,opt"`
+	// WindRefreshMinutes is how often the wind and the current are read
+	// again. The original game reads them every four hours.
+	WindRefreshMinutes int `csv:"wind_refresh_minutes,opt"`
+	// DaylightStartMinute and DaylightEndMinute bound the daylight, in
+	// minutes of the day. The original game has daylight from 04:00 to
+	// 20:00.
+	DaylightStartMinute int `csv:"daylight_start_minute,opt"`
+	DaylightEndMinute   int `csv:"daylight_end_minute,opt"`
 }

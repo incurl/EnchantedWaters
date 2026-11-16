@@ -638,12 +638,11 @@ func (u *UI) buildMapData() *render.MapData {
 			data.WeatherTint = 0.12
 		}
 	}
-	// The night overlay follows the day fraction of the session.
-	frac := u.world.DayFraction()
-	if frac > 0.75 {
-		data.NightTint = (frac - 0.75) * 1.2
-	} else if frac < 0.25 {
-		data.NightTint = (0.25 - frac) * 1.2
+	// The night overlay follows the clock of the session. The original
+	// game has daylight from 04:00 to 20:00, so the map darkens in the
+	// hours around the midnight.
+	if !u.world.IsDaylight() {
+		data.NightTint = 0.6
 	}
 	return data
 }
@@ -717,7 +716,9 @@ func (u *UI) drawHUD(canvas *render.Canvas) {
 	if wc := u.world.Weather(); wc != nil {
 		render.DrawTextRight(canvas, fmt.Sprintf("%s  wind %.0f kn", wc.Kind, wc.WindSpeed), LogicalWidth-8, y+34, render.ColorTextDim)
 	}
-	render.DrawTextRight(canvas, fmt.Sprintf("x%d", u.world.Speed()), LogicalWidth-8, y+46, render.ColorTextBright)
+	// The clock of the original game counts the minutes of the day, and
+	// the day starts at 08:00.
+	render.DrawTextRight(canvas, u.world.ClockString(), LogicalWidth-8, y+46, render.ColorTextBright)
 }
 
 // drawStatusLine draws the transient message line.

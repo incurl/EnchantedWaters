@@ -5,7 +5,7 @@
   "start_food": 40,
   "start_water": 60,
   "map_width": 2160,
-  "map_height": 960,
+  "map_height": 1080,
   "pixels_per_degree": 6.0,
   "price_noise_scale": 0.08,
   "price_noise_decay": 0.15,
@@ -26,5 +26,12 @@
   "loyalty_decay_per_day": 0.3,
   "travel_speed_scale": 4.0,
   "ai_cargo_fill": 0.8,
-  "ai_trade_tax_factor": 1.0
+  "ai_trade_tax_factor": 1.0,
+  "minutes_per_day": 1440,
+  "start_minute_of_day": 480,
+  "world_step_minutes": 20,
+  "action_minutes": "40;60;80",
+  "wind_refresh_minutes": 240,
+  "daylight_start_minute": 240,
+  "daylight_end_minute": 1200
 }

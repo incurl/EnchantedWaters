@@ -54,6 +54,15 @@ func (w *World) StartSession(startPortID string) error {
 	w.day = 1
 	w.year = 1
 	w.treasury = w.cfg.Params.StartMoney
+	// The clock starts at 08:00, which is minute 480 of the day. The
+	// original game starts on 17 May 1522 at that hour.
+	startMinute := w.cfg.Params.StartMinuteOfDay
+	if startMinute <= 0 {
+		startMinute = defaultStartMinute
+	}
+	w.minuteOfDay = startMinute % w.minutesPerDay()
+	w.dayFraction = float64(w.minuteOfDay) / float64(w.minutesPerDay())
+	w.lastWindMinute = w.minuteOfDay
 	// The simulation starts at the normal speed; the player can pause it
 	// with the speed 0.
 	w.speed = 1

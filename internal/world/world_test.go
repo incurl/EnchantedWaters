@@ -246,13 +246,17 @@ func TestAuthenticWind(t *testing.T) {
 	// The wind of a sea area is a direction on the eight point compass and
 	// a strength, and the vector points to the direction the wind blows
 	// to.
+	//
+	// A sea area is 72 *pixels* square, so the position of a sea area is
+	// its column and row multiplied by 72. Dividing by a tile size first
+	// would put every position of the map into the first sea area.
 	for _, cell := range []struct{ column, row int }{{0, 0}, {7, 4}, {29, 14}} {
 		direction, strength, _ := reg.Wind.At(cell.column, cell.row, true)
 		if strength == 0 {
 			continue
 		}
-		x := float64(cell.column*config.WindSeaAreaSize*32 + 32)
-		y := float64(cell.row*config.WindSeaAreaSize*32 + 32)
+		x := float64(cell.column*config.WindSeaAreaSize + 32)
+		y := float64(cell.row*config.WindSeaAreaSize + 32)
 		windX, windY, _, _ := w.currentWindAt(x, y)
 		if windX == 0 && windY == 0 {
 			t.Errorf("the wind of the sea area (%d,%d) is zero, want a wind", cell.column, cell.row)
@@ -305,14 +309,134 @@ func TestAuthenticWindStrength(t *testing.T) {
 	speedOf := func(i int) float64 {
 		column := i % config.WindColumns
 		row := i / config.WindColumns
-		x := float64(column*config.WindSeaAreaSize*32 + 32)
-		y := float64(row*config.WindSeaAreaSize*32 + 32)
+		x := float64(column*config.WindSeaAreaSize + 32)
+		y := float64(row*config.WindSeaAreaSize + 32)
 		windX, windY, _, _ := w.currentWindAt(x, y)
 		return math.Hypot(windX, windY)
 	}
 	if speedOf(strong) <= speedOf(weak) {
 		t.Errorf("the strong wind gives %.3f, the weak one %.3f: the strong one must win",
 			speedOf(strong), speedOf(weak))
+	}
+}
+
+// TestAuthenticWindGeometry checks that the grid of the wind of the
+// original game covers the whole map.
+//
+// The sea areas are 72 pixels square, the map is 2160 by 1080 pixels, and
+// the wind table is 30 by 15 sea areas. Dividing the position by a tile
+// size before the lookup would put every position of the map into the
+// first sea area, which is what the game did before the fix.
+func TestAuthenticWindGeometry(t *testing.T) {
+	reg := testRegistry(t)
+	if reg.Wind == nil {
+		t.Skip("the wind of the original game has not been imported")
+	}
+
+	// The corners of the map must not all share one sea area. The last
+	// pixel of the map is at 2159, because the map runs from 0 to 2160.
+	corners := []struct {
+		x, y float64
+	}{
+		{0, 0},
+		{2159, 0},
+		{0, 1079},
+		{2159, 1079},
+	}
+	seen := make(map[[2]int]bool, len(corners))
+	for _, c := range corners {
+		column := int(c.x) / config.WindSeaAreaSize
+		row := int(c.y) / config.WindSeaAreaSize
+		if column >= config.WindColumns || row >= config.WindRows {
+			t.Fatalf("the corner (%v,%v) is outside the grid of the wind", c.x, c.y)
+		}
+		seen[[2]int{column, row}] = true
+	}
+	if len(seen) != len(corners) {
+		t.Errorf("the corners of the map share a sea area: %v", seen)
+	}
+
+	// The whole map must fit into the grid: the last column and the last
+	// row have to be reachable. The last pixel of the map is at 2159 and
+	// 1079, because the map runs from 0 to 2160 and from 0 to 1080.
+	if last := 2159 / config.WindSeaAreaSize; last != config.WindColumns-1 {
+		t.Errorf("the right edge of the map is in the column %d, want %d", last, config.WindColumns-1)
+	}
+	if last := 1079 / config.WindSeaAreaSize; last != config.WindRows-1 {
+		t.Errorf("the bottom edge of the map is in the row %d, want %d", last, config.WindRows-1)
+	}
+}
+
+// TestClock checks the clock of the original game.
+//
+// The session starts at 08:00, a step of the world costs 20 minutes and
+// the day rolls over at midnight.
+func TestClock(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+
+	if got := w.ClockString(); got != "08:00" {
+		t.Errorf("the clock starts at %s, want 08:00", got)
+	}
+	if !w.IsDaylight() {
+		t.Error("it is daylight at 08:00")
+	}
+
+	// A step of the world costs 20 minutes.
+	w.Tick()
+	if got := w.ClockString(); got != "08:20" {
+		t.Errorf("after one step the clock reads %s, want 08:20", got)
+	}
+
+	// The night begins at 20:00 and the daylight returns at 04:00.
+	for w.ClockString() != "20:00" {
+		w.Tick()
+	}
+	if w.IsDaylight() {
+		t.Error("it is daylight at 20:00")
+	}
+	for w.ClockString() != "04:00" {
+		w.Tick()
+	}
+	if !w.IsDaylight() {
+		t.Error("it is not daylight at 04:00")
+	}
+
+	// The day rolls over at the midnight.
+	day := w.Day()
+	for w.ClockString() != "00:00" {
+		w.Tick()
+	}
+	if w.Day() != day+1 {
+		t.Errorf("the day is %d after the midnight, want %d", w.Day(), day+1)
+	}
+}
+
+// TestActionTimeCosts checks that an action inside a port costs one of the
+// three durations of the original game.
+func TestActionTimeCosts(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	for i := 0; i < 50; i++ {
+		before := w.MinuteOfDay()
+		minutes := w.SpendActionTime()
+		switch minutes {
+		case 40, 60, 80:
+		default:
+			t.Fatalf("an action cost %d minutes, want 40, 60 or 80", minutes)
+		}
+		// The clock rolls over at the midnight, so the difference is
+		// taken modulo the length of the day.
+		got := (w.MinuteOfDay() - before + w.MinutesPerDay()) % w.MinutesPerDay()
+		if got != minutes {
+			t.Errorf("the clock moved by %d minutes, want %d", got, minutes)
+		}
 	}
 }
 

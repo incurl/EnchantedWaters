@@ -24,6 +24,7 @@ func (w *World) Snapshot(seed uint64) *save.File {
 		Day:             w.day,
 		Year:            w.year,
 		DayFraction:     w.dayFraction,
+		MinuteOfDay:     w.minuteOfDay,
 		Treasury:        w.treasury,
 		DiscoveredCount: w.discoveredCount,
 		PlayerEntity:    uint64(w.playerEntity),
@@ -146,6 +147,13 @@ func (w *World) Restore(f *save.File) error {
 	w.day = f.Day
 	w.year = f.Year
 	w.dayFraction = f.DayFraction
+	w.minuteOfDay = f.MinuteOfDay
+	// A save file of an older version has no minute of the day, so the
+	// clock falls back to the fraction of the day it does have.
+	if w.minuteOfDay == 0 && f.DayFraction > 0 {
+		w.minuteOfDay = int(f.DayFraction * float64(w.minutesPerDay()))
+	}
+	w.lastWindMinute = w.minuteOfDay
 	w.treasury = f.Treasury
 	w.discoveredCount = f.DiscoveredCount
 	w.speed = f.Speed

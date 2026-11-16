@@ -161,10 +161,12 @@ func (w *World) currentWindAt(x, y float64) (windX, windY, curX, curY float64) {
 // sea areas of the table are 72 by 72 tiles of 32 pixels.
 func (w *World) authenticWindAt(wind *config.WorldWind, x, y float64) (windX, windY, curX, curY float64) {
 	// --- the sea area that holds the position ---
-	tileX := int(x / worldTilePixels)
-	tileY := int(y / worldTilePixels)
+	// A sea area is 72 pixels square, so the position is divided by 72 and
+	// not by a tile size first: the grid of the wind covers the map in
+	// pixels, and dividing twice put every position of the map into the
+	// first sea area.
 	summer := w.isSummer()
-	direction, strength, current := wind.SeaArea(tileX, tileY, summer)
+	direction, strength, current := wind.SeaArea(int(x), int(y), summer)
 
 	// --- the wind of the table ---
 	// A direction of the table is a quarter turn of 45 degrees, counted
@@ -193,7 +195,7 @@ func (w *World) authenticWindAt(wind *config.WorldWind, x, y float64) (windX, wi
 
 	// --- the current of the table ---
 	curBearing := float64(current) * 45
-	curUnits := windKnots(wind.CurrentStrengthAt(tileX/config.WindSeaAreaSize, tileY/config.WindSeaAreaSize))
+	curUnits := windKnots(wind.CurrentStrengthAt(int(x)/config.WindSeaAreaSize, int(y)/config.WindSeaAreaSize))
 	if wc := w.weatherComponent(); wc != nil && wc.CurrentSpeed > 0 {
 		curUnits += wc.CurrentSpeed
 	}
@@ -239,12 +241,6 @@ func (w *World) isSummer() bool {
 	// the summer is the first half of it.
 	return w.day <= daysPerYear/2
 }
-
-// worldTilePixels is the size of one tile of the world map in pixels.
-//
-// The map of the original game is 2160 columns by 1080 rows of tiles of 32
-// pixels, and the sea areas of the wind are 72 by 72 tiles.
-const worldTilePixels = 32
 
 // cfgZoneOrder returns the sea zone IDs in deterministic order.
 func (w *World) cfgZoneOrder() []string {

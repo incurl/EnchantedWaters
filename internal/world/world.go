@@ -82,6 +82,16 @@ type World struct {
 	year int
 	// dayFraction is the elapsed fraction of the current day.
 	dayFraction float64
+	// minuteOfDay is the number of minutes that have passed since the
+	// midnight of the current day.
+	//
+	// The original game counts the time in minutes, and the day is 1440
+	// of them. The world step costs 20 minutes, an action inside a port
+	// costs 40, 60 or 80, and the wind is read again every 240.
+	minuteOfDay int
+	// lastWindMinute is the minute at which the wind was read the last
+	// time.
+	lastWindMinute int
 	// weatherEntity is the entity holding the active weather state.
 	weatherEntity ecs.ID
 	// playerEntity is the entity of the player's fleet.

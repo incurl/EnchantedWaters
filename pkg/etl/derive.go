@@ -31,9 +31,13 @@ import (
 // MapWidth and MapHeight are the size of the world map of the original
 // game, in its own coordinate space. The port coordinates are expressed
 // in that space, so the derived tables use it directly.
+//
+// The size comes from the executable of the release: the map is 2160 by
+// 1080 pixels, which are the constants 0x870 and 0x438 in the code that
+// divides a position into the row and the column of the sea area.
 const (
 	MapWidth  = 2160
-	MapHeight = 960
+	MapHeight = 1080
 )
 
 // Region is a sea region of the world map.
@@ -65,10 +69,10 @@ var Regions = []Region{
 	{"atlantic", "Atlantic Europe", 40, 190, 179, 400},
 	{"mediterranean", "Mediterranean", 175, 290, 440, 440},
 	{"caribbean", "Caribbean", 1700, 480, 2050, 660},
-	{"south_america", "South America", 1650, 660, 2160, 960},
+	{"south_america", "South America", 1650, 660, 2160, 1080},
 	{"north_america", "North America", 1300, 100, 2000, 480},
 	{"arctic", "Arctic", 300, 40, 1250, 140},
-	{"oceania", "Australia and Oceania", 1000, 600, 1500, 960},
+	{"oceania", "Australia and Oceania", 1000, 600, 1500, 1080},
 	{"pacific", "Pacific", 1000, 300, 1700, 600},
 }
 

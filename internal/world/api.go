@@ -193,3 +193,23 @@ func (w *World) AdvanceDay() {
 	w.Tick()
 	w.dayFraction = 0
 }
+
+// SpendActionTime charges an action inside a port to the clock.
+//
+// The original game draws the cost of an action at random from 40, 60 and
+// 80 minutes, and the clock moves on by that much.
+func (w *World) SpendActionTime() int {
+	minutes := w.drawActionMinutes()
+	w.advanceClock(minutes)
+	return minutes
+}
+
+// WaitUntilMorning waits until the next 08:00.
+//
+// The original game charges the wait to the player, and the wait is the
+// difference to the next morning.
+func (w *World) WaitUntilMorning() int {
+	minutes := w.waitUntilMorning()
+	w.advanceClock(minutes)
+	return minutes
+}

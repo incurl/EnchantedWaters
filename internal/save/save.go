@@ -38,6 +38,9 @@ type File struct {
 	Year int `json:"year"`
 	// DayFraction is the elapsed fraction of the current day.
 	DayFraction float64 `json:"day_fraction"`
+	// MinuteOfDay is the number of minutes that have passed since the
+	// midnight of the current day.
+	MinuteOfDay int `json:"minute_of_day"`
 	// Treasury is the player's money.
 	Treasury float64 `json:"treasury"`
 	// DiscoveredCount is the number of discoveries made so far.

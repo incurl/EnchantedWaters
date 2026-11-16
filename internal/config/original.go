@@ -110,12 +110,19 @@ type WorldWind struct {
 }
 
 // The geometry of the grid of the sea areas.
+//
+// The sea areas are squares of the *pixel* grid of the world map, not of
+// its tile grid. The executable settles this: the map is 2160 by 1080
+// pixels (0x870 by 0x438), the size of a sea area is 0x48, that is 72
+// pixels, and the wind record of a sea area is 96 bytes long. Thirty
+// columns of 72 pixels are 2160 pixels and fifteen rows of 72 pixels are
+// 1080, so the grid covers the whole map exactly.
 const (
 	// WindColumns and WindRows are the size of the grid of the sea areas.
 	WindColumns, WindRows = 30, 15
 	// WindSeaAreas is the number of the sea areas of the map.
 	WindSeaAreas = WindColumns * WindRows
-	// WindSeaAreaSize is the size of a sea area in tiles.
+	// WindSeaAreaSize is the size of a sea area in pixels of the map.
 	WindSeaAreaSize = 72
 	// WindMaxStrength is the top of the strength scale of the original.
 	WindMaxStrength = 15
@@ -155,7 +162,8 @@ func (w *WorldWind) At(column, row int, summer bool) (direction, strength, curre
 
 // SeaArea returns the wind of the sea area that holds a position.
 //
-// The position is in the tiles of the world map.
+// The position is in the pixels of the world map. A sea area is 72 pixels
+// square, so the column is the position divided by 72.
 func (w *WorldWind) SeaArea(x, y int, summer bool) (direction, strength, current int) {
 	return w.At(x/WindSeaAreaSize, y/WindSeaAreaSize, summer)
 }

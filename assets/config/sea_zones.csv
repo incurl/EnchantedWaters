@@ -10,8 +10,8 @@ zone.northern_europe,Northern Europe,,230,190,128,17,240,1.4,60,0.11,0.02,62
 zone.atlantic,Atlantic Europe,,110,295,126,15,270,2,90,0.09,0.06,47
 zone.mediterranean,Mediterranean,,308,365,152,15,270,2,90,0.09,0.06,38
 zone.caribbean,Caribbean,,1875,570,197,12,90,1.8,270,0.05,0.1,9
-zone.south_america,South America,,1905,810,296,12,90,1.8,270,0.05,0.1,-23
+zone.south_america,South America,,1905,870,330,17,240,1.4,60,0.11,0.02,-32
 zone.north_america,North America,,1650,290,398,15,270,2,90,0.09,0.06,48
 zone.arctic,Arctic,,775,90,478,17,240,1.4,60,0.11,0.02,76
-zone.oceania,Australia and Oceania,,1250,780,308,12,90,1.8,270,0.05,0.1,-19
+zone.oceania,Australia and Oceania,,1250,840,347,12,90,1.8,270,0.05,0.1,-28
 zone.pacific,Pacific,,1350,450,381,12,90,1.8,270,0.05,0.1,26
