@@ -204,20 +204,56 @@ func (t *TavernPopup) Update() bool {
 	if inpututil.IsKeyJustPressed(ebiten.KeyH) {
 		t.hearRumor()
 	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyC) {
+		t.signOn(templates[t.selected])
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyF) {
+		t.fire()
+	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEnter) {
 		t.recruit(templates[t.selected])
 	}
 	return true
 }
 
-// recruit hires the selected character template.
+// recruit hires the selected character template as an officer.
+//
+// The officer takes no berth in the crew: they bring their seamanship and
+// their navigation rank aboard, and those two stats are what the sailing
+// model of the original game reads.
 func (t *TavernPopup) recruit(templateID string) {
 	fleetID := t.ui.world.PlayerEntity()
-	if _, err := t.ui.world.RecruitSailor(fleetID, t.portID, templateID); err != nil {
+	cost, err := t.ui.world.HireCharacter(fleetID, t.portID, templateID)
+	if err != nil {
 		t.ui.Message("%v", err)
 		return
 	}
-	t.ui.Message("hired %s", t.ui.cfg.Characters[templateID].Name)
+	t.ui.Message("hired %s for %d gold", t.ui.cfg.Characters[templateID].Name, int(cost))
+	t.ui.spendPortTime()
+}
+
+// signOn fills one berth of the crew with a seaman.
+func (t *TavernPopup) signOn(templateID string) {
+	fleetID := t.ui.world.PlayerEntity()
+	crew, err := t.ui.world.RecruitSailor(fleetID, t.portID, templateID)
+	if err != nil {
+		t.ui.Message("%v", err)
+		return
+	}
+	t.ui.Message("the crew is now %d strong", crew)
+	t.ui.spendPortTime()
+}
+
+// fire dismisses one seaman.
+func (t *TavernPopup) fire() {
+	fleetID := t.ui.world.PlayerEntity()
+	crew, err := t.ui.world.FireSailor(fleetID, t.portID)
+	if err != nil {
+		t.ui.Message("%v", err)
+		return
+	}
+	t.ui.Message("the crew is now %d strong", crew)
+	t.ui.spendPortTime()
 }
 
 // hearRumor draws a rumour from the rumour table.
@@ -252,7 +288,8 @@ func (t *TavernPopup) Draw(canvas *render.Canvas) {
 	// Every line has its own row, so that the wording of the original
 	// game and the labels of this project never collide.
 	render.DrawText(canvas, "Tavern", x+12, y+10, render.ColorTextBright)
-	render.DrawText(canvas, "H: hear a rumour   enter: hire   esc: back", x+12, y+22, render.ColorTextDim)
+	render.DrawText(canvas, "enter: hire an officer   C: sign on   F: fire   H: rumour   esc: back",
+		x+12, y+22, render.ColorTextDim)
 
 	// The invitation of the original game.
 	render.DrawText(canvas, t.ui.text.Get(textRecruitQuestion), x+12, y+34, render.ColorTextDim)
@@ -295,6 +332,12 @@ func (t *TavernPopup) Draw(canvas *render.Canvas) {
 		render.DrawText(canvas, truncate(tmpl.Name, 16), x+16, rowY, colour)
 		render.DrawText(canvas, truncate(string(tmpl.Class), 15), x+colClass, rowY, render.ColorTextDim)
 		render.DrawText(canvas, fmt.Sprintf("%2.0f/%2.0f/%2.0f", tmpl.Adventure, tmpl.Trade, tmpl.Naval), x+colStats, rowY, render.ColorTextDim)
+		// The two stats that the sailing model reads, so that the player
+		// can tell a good navigator from a poor one at a glance.
+		if tmpl.Seamanship > 0 || tmpl.NavigationLevel > 0 {
+			render.DrawText(canvas, fmt.Sprintf("sea %2.0f nav %2.0f", tmpl.Seamanship, tmpl.NavigationLevel),
+				x+colStats+90, rowY, render.ColorTextDim)
+		}
 		render.DrawTextRight(canvas, fmt.Sprintf("%d", int(tmpl.HiringCost)), x+w-12, rowY, render.ColorGold)
 	}
 

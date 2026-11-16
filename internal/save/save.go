@@ -109,6 +109,10 @@ type FleetState struct {
 	Lumber int `json:"lumber"`
 	// Shot is the charges of shot in the hold.
 	Shot int `json:"shot"`
+	// NavigationLevel is the navigation rank of the best sailor aboard.
+	NavigationLevel float64 `json:"navigation_level"`
+	// Seamanship is the seamanship of the best sailor aboard.
+	Seamanship float64 `json:"seamanship"`
 	// Sailors is the crew size.
 	Sailors int `json:"sailors"`
 	// Loyalty is the average crew loyalty.

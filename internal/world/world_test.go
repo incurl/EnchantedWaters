@@ -823,6 +823,73 @@ func TestShipyardRating(t *testing.T) {
 	}
 }
 
+// TestNavigatorMatters proves that the skill of the navigator reaches the
+// sailing model.
+//
+// The same hull in the same wind must sail faster with a better navigator,
+// because the seamanship and the navigation level of the crew are part of
+// the speed formula of the original game.
+func TestNavigatorMatters(t *testing.T) {
+	reg := testRegistry(t)
+	// A port with a tavern, so that a navigator can be hired.
+	portID := ""
+	for _, id := range reg.PortOrder {
+		if p := reg.Port(id); p != nil && p.TavernLevel > 0 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no port has a tavern")
+	}
+
+	// Find the template with the best seamanship and the one with the
+	// worst, so that the two speeds are clearly apart.
+	best, worst := "", ""
+	for id, c := range reg.Characters {
+		if c == nil {
+			continue
+		}
+		if best == "" || c.Seamanship > reg.Characters[best].Seamanship {
+			best = id
+		}
+		if worst == "" || c.Seamanship < reg.Characters[worst].Seamanship {
+			worst = id
+		}
+	}
+	if best == "" || best == worst {
+		t.Skip("the table has no two characters apart")
+	}
+	if reg.Characters[best].Seamanship == reg.Characters[worst].Seamanship {
+		t.Skip("every character has the same seamanship")
+	}
+
+	speed := func(character string) float64 {
+		w := NewWorld(reg, 12345)
+		if err := w.StartSession(portID); err != nil {
+			t.Fatalf("starting the session: %v", err)
+		}
+		id := w.PlayerEntity()
+		w.SetTreasury(1_000_000)
+		if _, err := w.HireCharacter(id, portID, character); err != nil {
+			t.Fatalf("hiring %s: %v", character, err)
+		}
+		fleet := getFleetComponent(w.ecs, id)
+		ship := reg.Ship(fleet.ShipID)
+		pos := getPositionComponent(w.ecs, id)
+		// A beam wind, the easiest point of sail to compare two crews on.
+		pos.Heading = 90
+		return w.sailingSpeed(id, fleet, ship, pos, 180, 10)
+	}
+
+	slow := speed(worst)
+	fast := speed(best)
+	if fast <= slow {
+		t.Errorf("the best navigator (%s) sails at %v, the worst (%s) at %v",
+			reg.Characters[best].Name, fast, reg.Characters[worst].Name, slow)
+	}
+}
+
 // TestSailingModel verifies the shape of the sailing model of the original
 // game: running before the wind is fastest, beating costs the tacking
 // share, and a lateen rig holds the wind far better than a square rig.

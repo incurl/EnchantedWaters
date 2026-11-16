@@ -63,21 +63,23 @@ func (w *World) Snapshot(seed uint64) *save.File {
 	if fleetStore != nil {
 		fleetStore.Each(func(id ecs.ID, fleet *ecs.FleetComponent) {
 			state := save.FleetState{
-				Entity:     uint64(id),
-				ShipID:     fleet.ShipID,
-				Name:       fleet.Name,
-				Owner:      fleet.Owner,
-				IsPlayer:   fleet.IsPlayer,
-				HullPoints: fleet.HullPoints,
-				Food:       fleet.Food,
-				FreshWater: fleet.FreshWater,
-				Lumber:     fleet.Lumber,
-				Shot:       fleet.Shot,
-				Sailors:    fleet.Sailors,
-				Loyalty:    fleet.Loyalty,
-				Fatigue:    fleet.Fatigue,
-				Morale:     fleet.Morale,
-				InPort:     fleet.InPort,
+				Entity:          uint64(id),
+				ShipID:          fleet.ShipID,
+				Name:            fleet.Name,
+				Owner:           fleet.Owner,
+				IsPlayer:        fleet.IsPlayer,
+				HullPoints:      fleet.HullPoints,
+				Food:            fleet.Food,
+				FreshWater:      fleet.FreshWater,
+				Lumber:          fleet.Lumber,
+				Shot:            fleet.Shot,
+				NavigationLevel: fleet.NavigationLevel,
+				Seamanship:      fleet.Seamanship,
+				Sailors:         fleet.Sailors,
+				Loyalty:         fleet.Loyalty,
+				Fatigue:         fleet.Fatigue,
+				Morale:          fleet.Morale,
+				InPort:          fleet.InPort,
 			}
 			if pos := getPositionComponent(w.ecs, id); pos != nil {
 				state.X = pos.X
@@ -212,6 +214,8 @@ func (w *World) Restore(f *save.File) error {
 		fleet.FreshWater = fs.FreshWater
 		fleet.Lumber = fs.Lumber
 		fleet.Shot = fs.Shot
+		fleet.NavigationLevel = fs.NavigationLevel
+		fleet.Seamanship = fs.Seamanship
 		fleet.Sailors = fs.Sailors
 		fleet.Loyalty = fs.Loyalty
 		fleet.Fatigue = fs.Fatigue

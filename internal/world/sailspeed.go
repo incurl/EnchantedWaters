@@ -10,10 +10,11 @@ import (
 // the components of the world. The arithmetic lives there; what lives here
 // is the reading of the fleet and the hull.
 //
-// The model needs a navigation level and a seamanship for the crew. This
-// project has no skill system yet, so both are held at the values the
-// original gives a starting crew, which makes their factors neutral: the
-// voyage is neither helped nor hindered by a skill that does not exist.
+// The model needs a navigation level and a seamanship for the crew, and the
+// fleet carries the two stats of the best sailor it has hired: hiring a
+// better navigator at a tavern makes the same hull faster. A fleet that has
+// hired nobody falls back to the values the original gives a starting crew,
+// which makes the two factors neutral.
 
 // neutralNavigationLevel is the navigation level of a starting crew in the
 // original game. The skill factor is (10 + level) / 10.
@@ -29,6 +30,16 @@ func (w *World) sailingSpeed(id ecsID, fleet *ecsFleetComponent, ship *config.Sh
 	if cargo := getCargoComponent(w.ecs, id); cargo != nil {
 		payload = cargo.UsedWeight
 	}
+	// The skill of the fleet: the stats of the best sailor aboard, or the
+	// neutral values of a starting crew.
+	navigationLevel := fleet.NavigationLevel
+	if navigationLevel <= 0 {
+		navigationLevel = neutralNavigationLevel
+	}
+	seamanship := fleet.Seamanship
+	if seamanship <= 0 {
+		seamanship = sail.NeutralSeamanship
+	}
 	return sail.Conditions{
 		Power:           ship.Power,
 		Tacking:         ship.Tacking,
@@ -38,8 +49,8 @@ func (w *World) sailingSpeed(id ecsID, fleet *ecsFleetComponent, ship *config.Sh
 		Capacity:        ship.CargoCapacity,
 		Crew:            fleet.Sailors,
 		Payload:         payload,
-		NavigationLevel: neutralNavigationLevel,
-		Seamanship:      sail.NeutralSeamanship,
+		NavigationLevel: navigationLevel,
+		Seamanship:      seamanship,
 		Heading:         pos.Heading,
 		WindDirection:   windBearing,
 		WindSpeed:       windUnits,

@@ -363,6 +363,46 @@ func (w *World) PortIndustry(portID string) float64 {
 	return float64(port.Industry) + bonus
 }
 
+// HireCharacter hires a named character at a tavern.
+//
+// A character is not a berth in the crew but an officer: the fleet keeps
+// the best navigation level and the best seamanship of anybody it hired,
+// and the sailing model reads those two stats. The character is paid the
+// hiring fee of the table, reduced by the tavern of the port.
+func (w *World) HireCharacter(fleetID ecs.ID, portID, characterID string) (float64, error) {
+	fleet := getFleetComponent(w.ecs, fleetID)
+	port := w.cfg.Port(portID)
+	tmpl := w.cfg.Characters[characterID]
+	if fleet == nil || port == nil || tmpl == nil {
+		return 0, fmt.Errorf("unknown character")
+	}
+	if port.TavernLevel <= 0 {
+		return 0, fmt.Errorf("%s has no tavern to hire in", port.Name)
+	}
+	cost := tmpl.HiringCost * (1 - tavernDiscountPerLevel*float64(port.TavernLevel))
+	if w.treasury < cost {
+		return 0, fmt.Errorf("not enough gold: %.0f needed", cost)
+	}
+	w.treasury -= cost
+	if tmpl.NavigationLevel > fleet.NavigationLevel {
+		fleet.NavigationLevel = tmpl.NavigationLevel
+	}
+	if tmpl.Seamanship > fleet.Seamanship {
+		fleet.Seamanship = tmpl.Seamanship
+	}
+	w.Log("hired %s as an officer for %.0f gold", tmpl.Name, cost)
+	return cost, nil
+}
+
+// Navigator returns the navigation level and the seamanship of the fleet.
+func (w *World) Navigator(fleetID ecs.ID) (float64, float64) {
+	fleet := getFleetComponent(w.ecs, fleetID)
+	if fleet == nil {
+		return 0, 0
+	}
+	return fleet.NavigationLevel, fleet.Seamanship
+}
+
 // RecruitSailor hires a sailor at a tavern.
 // The hiring cost is reduced by the tavern level of the port.
 func (w *World) RecruitSailor(fleetID ecs.ID, portID string, templateID string) (int, error) {
@@ -390,6 +430,15 @@ func (w *World) RecruitSailor(fleetID ecs.ID, portID string, templateID string) 
 	}
 	w.treasury -= cost
 	fleet.Sailors++
+	// A named character brings their own skill aboard: the fleet keeps the
+	// best navigation level and the best seamanship of anybody it hired,
+	// and the sailing model reads them.
+	if tmpl.NavigationLevel > fleet.NavigationLevel {
+		fleet.NavigationLevel = tmpl.NavigationLevel
+	}
+	if tmpl.Seamanship > fleet.Seamanship {
+		fleet.Seamanship = tmpl.Seamanship
+	}
 	return fleet.Sailors, nil
 }
 

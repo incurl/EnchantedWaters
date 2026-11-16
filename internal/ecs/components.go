@@ -55,6 +55,13 @@ type FleetComponent struct {
 	// Shot is the number of charges that the hold carries. The shot is
 	// the ammunition of the guns.
 	Shot int
+	// NavigationLevel is the navigation rank of the navigator aboard. It
+	// is the navigation_level of the best sailor the fleet has hired, and
+	// it feeds the skill factor of the sailing model.
+	NavigationLevel float64
+	// Seamanship is the seamanship of the navigator aboard. It feeds the
+	// seamanship factor of the sailing model.
+	Seamanship float64
 	// Sailors is the current crew size.
 	Sailors int
 	// Loyalty is the average crew loyalty (0..100).

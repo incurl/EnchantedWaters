@@ -339,6 +339,13 @@ type CharacterTemplate struct {
 	LoyaltyDecayPerDay float64 `csv:"loyalty_decay_per_day"`
 	// HiringCost is the one-off recruitment fee.
 	HiringCost float64 `csv:"hiring_cost"`
+	// Seamanship is the seamanship stat of the original game, on its own
+	// scale. The sailing model divides by 75, the seamanship of a starting
+	// crew, so a better sailor drives a hull faster.
+	Seamanship float64 `csv:"seamanship,opt"`
+	// NavigationLevel is the navigation rank of the original game. The
+	// skill factor of the sailing model is (10 + level) / 10.
+	NavigationLevel float64 `csv:"navigation_level,opt"`
 	// MinLevel / MaxLevel bound the level range.
 	MinLevel int `csv:"min_level"`
 	MaxLevel int `csv:"max_level"`
