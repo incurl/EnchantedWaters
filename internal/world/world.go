@@ -53,6 +53,10 @@ type portDynamic struct {
 	reputation float64
 	// businessLevel describes the local business climate.
 	businessLevel string
+	// industryBonus is the industry that the player has invested in the
+	// port. It is added to the industry of the table, and it decides which
+	// hulls the shipyard of the port can lay down.
+	industryBonus float64
 }
 
 // World is the dynamic state layer of a game session.

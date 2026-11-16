@@ -119,8 +119,9 @@ func (w *World) QuotePurchase(shipID, portID string) PurchaseQuote {
 	}
 	q.Cost = ship.Price * discount
 	q.Affordable = w.treasury >= q.Cost
-	// The industry of the port decides which hulls the yard can build.
-	if port.Industry > 0 && ship.IndustryRequirement > port.Industry {
+	// The industry of the port decides which hulls the yard can build. The
+	// industry includes what the player has invested in the port.
+	if industry := w.PortIndustry(portID); industry > 0 && ship.IndustryRequirement > int(industry) {
 		q.Affordable = false
 		q.IndustryRequired = ship.IndustryRequirement
 	}
@@ -163,8 +164,206 @@ func (w *World) ExecutePurchase(fleetID ecs.ID, shipID, portID string) (Purchase
 	return q, nil
 }
 
-// RecruitSailor hires a sailor at a tavern.
+// SellShip sells the hull of a fleet at a shipyard.
 //
+// The original game buys any hull back at half of its price, and the ship
+// of the player is replaced by the smallest hull of the table so that the
+// fleet is never left without a ship.
+func (w *World) SellShip(fleetID ecs.ID, portID string) (float64, error) {
+	fleet := getFleetComponent(w.ecs, fleetID)
+	port := w.cfg.Port(portID)
+	if fleet == nil || port == nil {
+		return 0, fmt.Errorf("unknown fleet or port")
+	}
+	if port.ShipyardLevel <= 0 {
+		return 0, fmt.Errorf("%s has no shipyard", port.Name)
+	}
+	if len(w.cfg.ShipOrder) <= 1 {
+		return 0, fmt.Errorf("there is no other hull to sail")
+	}
+	oldShip := w.cfg.Ship(fleet.ShipID)
+	if oldShip == nil {
+		return 0, fmt.Errorf("unknown ship")
+	}
+	// The player has to end up with a hull, so the smallest one takes over.
+	smallest := w.firstShipID()
+	replacement := w.cfg.Ship(smallest)
+	if replacement == nil || smallest == fleet.ShipID {
+		return 0, fmt.Errorf("the ship of the fleet cannot be sold")
+	}
+	price := oldShip.Price * 0.5
+	w.treasury += price
+	fleet.ShipID = smallest
+	fleet.HullPoints = replacement.HullPoints
+	if fleet.Sailors > replacement.MaxSailors {
+		fleet.Sailors = replacement.MaxSailors
+	}
+	w.Log("sold the %s for %.0f gold", oldShip.Name, price)
+	return price, nil
+}
+
+// shipRatingCost is what a rating of a hull costs at a shipyard.
+//
+// The original game charges 40 gold for a rating.
+const shipRatingCost = 40
+
+// ShipRating is the assessment that the shipyard makes of a hull.
+type ShipRating struct {
+	// ShipID is the hull class.
+	ShipID string
+	// Name is the name of the class.
+	Name string
+	// Hull is the durability.
+	Hull float64
+	// Guns is the number of gun ports.
+	Guns int
+	// Crew is the crew capacity.
+	Crew int
+	// Hold is the cargo capacity.
+	Hold float64
+	// Power is the propulsion of the hull.
+	Power int
+	// Rating is the overall rating of the hull, from one to ten.
+	Rating int
+	// Cost is the price of the rating.
+	Cost float64
+}
+
+// RateShip assesses a hull at a shipyard.
+//
+// The original game charges 40 gold for a rating and shows the qualities of
+// the hull; the rating here is a single number from one to ten so that the
+// player can compare two hulls at a glance.
+func (w *World) RateShip(shipID, portID string) (ShipRating, error) {
+	ship := w.cfg.Ship(shipID)
+	port := w.cfg.Port(portID)
+	if ship == nil || port == nil {
+		return ShipRating{}, fmt.Errorf("unknown ship or port")
+	}
+	if port.ShipyardLevel <= 0 {
+		return ShipRating{}, fmt.Errorf("%s has no shipyard", port.Name)
+	}
+	r := ShipRating{
+		ShipID: shipID,
+		Name:   ship.Name,
+		Hull:   ship.HullPoints,
+		Guns:   ship.MaxGuns,
+		Crew:   ship.MaxSailors,
+		Hold:   ship.CargoCapacity,
+		Power:  ship.Power,
+		Cost:   shipRatingCost,
+	}
+	// The rating weighs the qualities of the hull against the largest
+	// hull of the table, so that the number is comparable across classes.
+	bestHull, bestGuns, bestCrew, bestHold, bestPower := 1.0, 1, 1, 1.0, 1
+	for _, id := range w.cfg.ShipOrder {
+		s := w.cfg.Ship(id)
+		if s == nil {
+			continue
+		}
+		if s.HullPoints > bestHull {
+			bestHull = s.HullPoints
+		}
+		if s.MaxGuns > bestGuns {
+			bestGuns = s.MaxGuns
+		}
+		if s.MaxSailors > bestCrew {
+			bestCrew = s.MaxSailors
+		}
+		if s.CargoCapacity > bestHold {
+			bestHold = s.CargoCapacity
+		}
+		if s.Power > bestPower {
+			bestPower = s.Power
+		}
+	}
+	score := 0.3*ship.HullPoints/bestHull +
+		0.2*float64(ship.MaxGuns)/float64(bestGuns) +
+		0.2*float64(ship.MaxSailors)/float64(bestCrew) +
+		0.2*ship.CargoCapacity/bestHold +
+		0.1*float64(ship.Power)/float64(bestPower)
+	r.Rating = int(math.Round(1 + score*9))
+	if r.Rating < 1 {
+		r.Rating = 1
+	}
+	if r.Rating > 10 {
+		r.Rating = 10
+	}
+	return r, nil
+}
+
+// BuyShipRating pays for the rating of a hull.
+func (w *World) BuyShipRating(shipID, portID string) (ShipRating, error) {
+	r, err := w.RateShip(shipID, portID)
+	if err != nil {
+		return r, err
+	}
+	if w.treasury < r.Cost {
+		return r, fmt.Errorf("not enough gold: %.0f needed", r.Cost)
+	}
+	w.treasury -= r.Cost
+	w.Log("the shipyard rated the %s at %d of 10", r.Name, r.Rating)
+	return r, nil
+}
+
+// InvestInPort invests money in the industry of a port.
+//
+// The original game lets a player invest in a port, and the investment
+// raises the economy and the industry of the place. The industry is what
+// the shipyard of the port can build with, so an investment is how a player
+// unlocks a larger hull without sailing to a capital.
+//
+// The investment is part of the dynamic state: it is stored per port and
+// it is written into the save file.
+func (w *World) InvestInPort(portID string, amount float64) (float64, error) {
+	port := w.cfg.Port(portID)
+	if port == nil {
+		return 0, fmt.Errorf("unknown port")
+	}
+	if port.SupplyPort {
+		return 0, fmt.Errorf("%s is an anchorage and takes no investment", port.Name)
+	}
+	if amount <= 0 {
+		return 0, fmt.Errorf("the investment must be positive")
+	}
+	if w.treasury < amount {
+		return 0, fmt.Errorf("not enough gold: %.0f needed", amount)
+	}
+	pd := w.portState(portID)
+	if pd == nil {
+		return 0, fmt.Errorf("the port has no state")
+	}
+	// Every hundred gold of investment is one point of industry.
+	gain := amount / 100
+	w.treasury -= amount
+	pd.mu.Lock()
+	pd.industryBonus += gain
+	total := float64(port.Industry) + pd.industryBonus
+	pd.mu.Unlock()
+	w.Log("invested %.0f gold in %s: its industry is now %.0f", amount, port.Name, total)
+	return gain, nil
+}
+
+// PortIndustry returns the current industry of a port.
+//
+// The value is the industry of the table plus what the player has invested
+// in the port.
+func (w *World) PortIndustry(portID string) float64 {
+	port := w.cfg.Port(portID)
+	if port == nil {
+		return 0
+	}
+	pd := w.portState(portID)
+	if pd == nil {
+		return float64(port.Industry)
+	}
+	pd.mu.Lock()
+	bonus := pd.industryBonus
+	pd.mu.Unlock()
+	return float64(port.Industry) + bonus
+}
+
+// RecruitSailor hires a sailor at a tavern.
 // The hiring cost is reduced by the tavern level of the port.
 func (w *World) RecruitSailor(fleetID ecs.ID, portID string, templateID string) (int, error) {
 	fleet := getFleetComponent(w.ecs, fleetID)

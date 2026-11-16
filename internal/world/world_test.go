@@ -713,6 +713,116 @@ func TestCalendar(t *testing.T) {
 	}
 }
 
+// TestShipyardIndustry checks the industry rules of the shipyard.
+//
+// The release only lets a yard lay down the hulls that the industry of the
+// port can build, and an investment raises the industry.
+func TestShipyardIndustry(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+
+	// A small port with a shipyard, so that the industry is the limit.
+	portID := ""
+	for _, id := range reg.PortOrder {
+		p := reg.Port(id)
+		if p != nil && p.ShipyardLevel > 0 && p.Industry > 0 && p.Industry < 400 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no small port has a shipyard")
+	}
+	if err := w.StartSession(portID); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	port := reg.Port(portID)
+	industry := w.PortIndustry(portID)
+	if industry != float64(port.Industry) {
+		t.Errorf("the industry is %v, want %v", industry, port.Industry)
+	}
+
+	// Find a hull that the yard cannot build.
+	blocked := ""
+	for _, id := range reg.ShipOrder {
+		s := reg.Ship(id)
+		if s != nil && s.IndustryRequirement > port.Industry {
+			blocked = id
+			break
+		}
+	}
+	if blocked == "" {
+		t.Skip("the table has no hull that the port cannot build")
+	}
+	q := w.QuotePurchase(blocked, portID)
+	if q.IndustryRequired == 0 {
+		t.Errorf("the yard offers the %s, but its industry is below %d",
+			reg.Ship(blocked).Name, reg.Ship(blocked).IndustryRequirement)
+	}
+	if _, err := w.ExecutePurchase(w.PlayerEntity(), blocked, portID); err == nil {
+		t.Errorf("the yard laid down the %s without the industry", reg.Ship(blocked).Name)
+	}
+
+	// The investment raises the industry and unlocks the hull.
+	need := float64(reg.Ship(blocked).IndustryRequirement) - industry
+	if need <= 0 {
+		t.Fatal("the industry arithmetic is wrong")
+	}
+	w.SetTreasury(1_000_000)
+	if _, err := w.InvestInPort(portID, need*100); err != nil {
+		t.Fatalf("investing in the port: %v", err)
+	}
+	if got := w.PortIndustry(portID); got < float64(reg.Ship(blocked).IndustryRequirement) {
+		t.Errorf("after the investment the industry is %v, want at least %d",
+			got, reg.Ship(blocked).IndustryRequirement)
+	}
+	if q := w.QuotePurchase(blocked, portID); q.IndustryRequired != 0 {
+		t.Errorf("the yard still refuses the %s after the investment", reg.Ship(blocked).Name)
+	}
+}
+
+// TestShipyardRating checks the price and the shape of a ship rating.
+func TestShipyardRating(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	portID := ""
+	for _, id := range reg.PortOrder {
+		if p := reg.Port(id); p != nil && p.ShipyardLevel > 0 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no port has a shipyard")
+	}
+	if err := w.StartSession(portID); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	shipID := reg.ShipOrder[0]
+	r, err := w.RateShip(shipID, portID)
+	if err != nil {
+		t.Fatalf("rating the ship: %v", err)
+	}
+	if r.Cost != 40 {
+		t.Errorf("the rating costs %v, want 40", r.Cost)
+	}
+	if r.Rating < 1 || r.Rating > 10 {
+		t.Errorf("the rating is %d, want 1..10", r.Rating)
+	}
+	// The largest hull of the table must rate higher than the smallest.
+	big := reg.ShipOrder[len(reg.ShipOrder)-1]
+	rb, err := w.RateShip(big, portID)
+	if err != nil {
+		t.Fatalf("rating the largest hull: %v", err)
+	}
+	if rb.Rating < r.Rating {
+		t.Errorf("the largest hull rates %d, the smallest %d", rb.Rating, r.Rating)
+	}
+}
+
 // TestSailingModel verifies the shape of the sailing model of the original
 // game: running before the wind is fastest, beating costs the tacking
 // share, and a lateen rig holds the wind far better than a square rig.

@@ -43,13 +43,14 @@ func (w *World) Snapshot(seed uint64) *save.File {
 		}
 		pd.mu.Lock()
 		f.Ports = append(f.Ports, save.PortState{
-			PortID:     id,
-			Prices:     copyFloatMap(pd.prices),
-			Stock:      copyFloatMap(pd.stock),
-			Scarcity:   copyFloatMap(pd.scarcity),
-			Noise:      copyFloatMap(pd.noise),
-			CyclePhase: pd.cyclePhase,
-			Reputation: pd.reputation,
+			PortID:        id,
+			Prices:        copyFloatMap(pd.prices),
+			Stock:         copyFloatMap(pd.stock),
+			Scarcity:      copyFloatMap(pd.scarcity),
+			Noise:         copyFloatMap(pd.noise),
+			CyclePhase:    pd.cyclePhase,
+			Reputation:    pd.reputation,
+			IndustryBonus: pd.industryBonus,
 		})
 		pd.mu.Unlock()
 	}
@@ -190,6 +191,7 @@ func (w *World) Restore(f *save.File) error {
 		}
 		pd.cyclePhase = ps.CyclePhase
 		pd.reputation = ps.Reputation
+		pd.industryBonus = ps.IndustryBonus
 		pd.mu.Unlock()
 	}
 

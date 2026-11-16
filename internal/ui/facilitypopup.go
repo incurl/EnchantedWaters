@@ -45,10 +45,54 @@ func (s *ShipyardPopup) Update() bool {
 	if inpututil.IsKeyJustPressed(ebiten.KeyR) {
 		s.repair()
 	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyV) {
+		s.sell()
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyT) {
+		s.rate(ships[s.selected])
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyI) {
+		s.invest()
+	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEnter) {
 		s.buy(ships[s.selected])
 	}
 	return true
+}
+
+// sell sells the current hull for half of its price.
+func (s *ShipyardPopup) sell() {
+	price, err := s.ui.world.SellShip(s.ui.world.PlayerEntity(), s.portID)
+	if err != nil {
+		s.ui.Message("%v", err)
+		return
+	}
+	s.ui.Message("sold the hull for %d gold", int(price))
+	s.ui.spendPortTime()
+}
+
+// rate pays for a rating of the selected hull.
+func (s *ShipyardPopup) rate(shipID string) {
+	r, err := s.ui.world.BuyShipRating(shipID, s.portID)
+	if err != nil {
+		s.ui.Message("%v", err)
+		return
+	}
+	s.ui.Message("%s: hull %d, guns %d, crew %d, hold %d, rating %d/10",
+		r.Name, int(r.Hull), r.Guns, r.Crew, int(r.Hold), r.Rating)
+	s.ui.spendPortTime()
+}
+
+// invest invests in the industry of the port.
+func (s *ShipyardPopup) invest() {
+	const amount = 500
+	gain, err := s.ui.world.InvestInPort(s.portID, amount)
+	if err != nil {
+		s.ui.Message("%v", err)
+		return
+	}
+	s.ui.Message("invested %d gold: the industry rose by %.0f", amount, gain)
+	s.ui.spendPortTime()
 }
 
 // repair repairs the player's hull.
@@ -83,7 +127,10 @@ func (s *ShipyardPopup) Draw(canvas *render.Canvas) {
 	render.DrawPanel(canvas, x, y, w, h, render.ColorPanel)
 
 	render.DrawText(canvas, "Shipyard", x+12, y+10, render.ColorTextBright)
-	render.DrawText(canvas, "R: repair   enter: buy   esc: back", x+12, y+22, render.ColorTextDim)
+	render.DrawText(canvas, "R: repair  V: sell  T: rate  I: invest  enter: buy  esc: back",
+		x+12, y+22, render.ColorTextDim)
+	render.DrawText(canvas, fmt.Sprintf("Industry %d", int(s.ui.world.PortIndustry(s.portID))),
+		x+w-12, y+22, render.ColorTextDim)
 
 	// The repair quote.
 	fleetID := s.ui.world.PlayerEntity()

@@ -83,6 +83,8 @@ type PortState struct {
 	CyclePhase float64 `json:"cycle_phase"`
 	// Reputation is the player faction's reputation at this port.
 	Reputation float64 `json:"reputation"`
+	// IndustryBonus is the industry the player has invested in the port.
+	IndustryBonus float64 `json:"industry_bonus"`
 }
 
 // FleetState is the dynamic state of a fleet.
