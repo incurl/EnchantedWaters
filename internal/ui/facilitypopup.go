@@ -109,6 +109,10 @@ func (s *ShipyardPopup) Draw(canvas *render.Canvas) {
 		render.DrawText(canvas, ship.Name, x+16, rowY, colour)
 		render.DrawText(canvas, fmt.Sprintf("hull %d  crew %d  hold %d", int(ship.HullPoints), ship.MaxSailors, int(ship.CargoCapacity)), x+120, rowY, render.ColorTextDim)
 		pq := s.ui.world.QuotePurchase(shipID, s.portID)
+		if pq.IndustryRequired > 0 {
+			render.DrawTextRight(canvas, fmt.Sprintf("needs industry %d", pq.IndustryRequired), x+w-12, rowY, render.ColorBad)
+			continue
+		}
 		render.DrawTextRight(canvas, fmt.Sprintf("%d", int(pq.Cost)), x+w-12, rowY, render.ColorGold)
 	}
 }

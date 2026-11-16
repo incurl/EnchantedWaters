@@ -8,6 +8,53 @@ import (
 	"github.com/peter/enchantedwaters/internal/ecs"
 )
 
+// TestLongRunStaysStable runs the simulation for a long time and checks
+// that it stays healthy.
+//
+// The pirates of the sea zones spawn a fleet and remove it again for every
+// encounter, and a long run must not leak entities or crash: the number of
+// entities has to stay bounded and every fleet has to stay in a sane state.
+func TestLongRunStaysStable(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 424242)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	// Put the player at sea so that the encounters can happen.
+	if fleet := getFleetComponent(w.ecs, w.PlayerEntity()); fleet != nil {
+		fleet.InPort = ""
+		fleet.Shot = 500
+	}
+
+	before := w.ecs.EntityCount()
+	const ticks = 1500
+	for i := 0; i < ticks; i++ {
+		w.Tick()
+	}
+	after := w.ecs.EntityCount()
+
+	// The pirates come and go, so the world may hold a few more entities
+	// than at the start, but not a runaway number.
+	if after > before+50 {
+		t.Errorf("the entity count grew from %d to %d over %d ticks", before, after, ticks)
+	}
+	// Every fleet must be in a sane state.
+	fleetStore := ecs.ComponentArrayOf[ecs.FleetComponent](w.ecs)
+	fleetStore.Each(func(id ecs.ID, f *ecs.FleetComponent) {
+		if f.HullPoints < 0 || f.Sailors < 0 || f.Shot < 0 || f.Lumber < 0 {
+			t.Errorf("%s is in a bad state: hull %v crew %d shot %d lumber %d",
+				f.Name, f.HullPoints, f.Sailors, f.Shot, f.Lumber)
+		}
+	})
+	// The clock must have advanced and the date must be readable.
+	if w.MinuteOfDay() < 0 || w.MinuteOfDay() >= w.MinutesPerDay() {
+		t.Errorf("the minute of the day is %d", w.MinuteOfDay())
+	}
+	if w.DateString() == "" {
+		t.Error("the date is empty")
+	}
+}
+
 // TestManyAIFleets verifies that the simulation stays responsive with a
 // large number of AI fleets.
 //

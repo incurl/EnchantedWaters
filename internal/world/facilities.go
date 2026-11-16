@@ -93,12 +93,19 @@ type PurchaseQuote struct {
 	TradeIn float64
 	// Affordable reports whether the player can pay.
 	Affordable bool
+	// IndustryRequired is the industry the yard needs to build the hull.
+	// It is zero when the port can build it.
+	IndustryRequired int
 }
 
 // QuotePurchase computes the price of a ship at a shipyard.
 //
 // The discount of the port comes from the table: a larger port grants a
 // larger discount. A port without the column grants no discount.
+//
+// The shipyard of the original game only lays down the hulls that the
+// industry of the port can build: every hull has an industry requirement
+// and a port whose industry is below it cannot offer the hull at all.
 func (w *World) QuotePurchase(shipID, portID string) PurchaseQuote {
 	q := PurchaseQuote{ShipID: shipID}
 	ship := w.cfg.Ship(shipID)
@@ -112,6 +119,11 @@ func (w *World) QuotePurchase(shipID, portID string) PurchaseQuote {
 	}
 	q.Cost = ship.Price * discount
 	q.Affordable = w.treasury >= q.Cost
+	// The industry of the port decides which hulls the yard can build.
+	if port.Industry > 0 && ship.IndustryRequirement > port.Industry {
+		q.Affordable = false
+		q.IndustryRequired = ship.IndustryRequirement
+	}
 	return q
 }
 
@@ -121,6 +133,10 @@ func (w *World) QuotePurchase(shipID, portID string) PurchaseQuote {
 // game's "sell and buy" flow.
 func (w *World) ExecutePurchase(fleetID ecs.ID, shipID, portID string) (PurchaseQuote, error) {
 	q := w.QuotePurchase(shipID, portID)
+	if q.IndustryRequired > 0 {
+		return q, fmt.Errorf("the yard of this port cannot build the %s: it needs an industry of %d",
+			w.cfg.Ship(shipID).Name, q.IndustryRequired)
+	}
 	if !q.Affordable {
 		return q, fmt.Errorf("not enough gold")
 	}
