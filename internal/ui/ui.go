@@ -721,7 +721,7 @@ func (u *UI) drawHUD(canvas *render.Canvas) {
 
 	// --- right column: the money, the date and the weather ---
 	render.DrawTextRight(canvas, fmt.Sprintf("%d gold", int(u.world.Treasury())), LogicalWidth-8, y+6, render.ColorGold)
-	render.DrawTextRight(canvas, fmt.Sprintf("Year %d Day %d", u.world.Year(), u.world.Day()), LogicalWidth-8, y+20, render.ColorText)
+	render.DrawTextRight(canvas, u.world.DateString(), LogicalWidth-8, y+20, render.ColorText)
 	if wc := u.world.Weather(); wc != nil {
 		render.DrawTextRight(canvas, fmt.Sprintf("%s  wind %.0f kn", wc.Kind, wc.WindSpeed), LogicalWidth-8, y+34, render.ColorTextDim)
 	}

@@ -665,6 +665,54 @@ func TestCombatNeedsShot(t *testing.T) {
 	}
 }
 
+// TestCalendar checks the calendar of the original game.
+//
+// The session starts at 08:00 on 17 May 1522, and the months from March to
+// August are the summer.
+func TestCalendar(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+
+	year, month, dayOfMonth := w.Date()
+	if year != 1522 || month != 5 || dayOfMonth != 17 {
+		t.Errorf("the game starts on %d/%d/%d, want 17 May 1522", dayOfMonth, month, year)
+	}
+	if !w.isSummer() {
+		t.Error("May is part of the summer")
+	}
+	if got := w.DateString(); got != "17 May 1522" {
+		t.Errorf("the date reads %q, want \"17 May 1522\"", got)
+	}
+
+	// The summer runs from March to August: 1 March is the first day of
+	// the summer and 1 September the first day of the winter.
+	cases := []struct {
+		day    int
+		summer bool
+		month  int
+	}{
+		{1, true, 5},    // 17 May 1522
+		{14, true, 5},   // 30 May
+		{15, true, 6},   // 1 June
+		{60, true, 7},   // 16 July
+		{120, false, 9}, // 16 September
+		{250, false, 1}, // 26 January
+		{300, true, 3},  // 16 March
+	}
+	for _, c := range cases {
+		w.day = c.day
+		if got := w.isSummer(); got != c.summer {
+			t.Errorf("day %d: isSummer = %v, want %v", c.day, got, c.summer)
+		}
+		if got := w.Month(); got != c.month {
+			t.Errorf("day %d is in month %d, want %d", c.day, got, c.month)
+		}
+	}
+}
+
 // TestSailingModel verifies the shape of the sailing model of the original
 // game: running before the wind is fastest, beating costs the tacking
 // share, and a lateen rig holds the wind far better than a square rig.

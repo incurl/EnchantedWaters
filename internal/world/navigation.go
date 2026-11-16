@@ -2,6 +2,7 @@ package world
 
 import (
 	"math"
+	"strconv"
 
 	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/internal/sail"
@@ -226,20 +227,79 @@ func windKnots(strength int) float64 {
 	return knots
 }
 
-// isSummer reports whether the current day of the year lies in the summer.
+// The calendar of the original game.
+//
+// The session starts at 08:00 on 17 May 1522, as the clock of the release
+// records, and a year is twelve months of thirty days. The month is what
+// the game uses to tell the seasons apart: the months from March to August
+// are the summer, and the wind and the currents of the table change with
+// the season.
+const (
+	// calendarMonths is the number of months of a year.
+	calendarMonths = 12
+	// calendarDaysPerMonth is the length of a month.
+	calendarDaysPerMonth = 30
+	// startYear is the year the game starts in.
+	startYear = 1522
+	// startMonth is the month the game starts in: May, which is the
+	// fifth month.
+	startMonth = 5
+	// startDayOfMonth is the day of the month the game starts on.
+	startDayOfMonth = 17
+)
+
+// monthNames are the names of the months, January first.
+var monthNames = [calendarMonths]string{
+	"January", "February", "March", "April", "May", "June",
+	"July", "August", "September", "October", "November", "December",
+}
+
+// Date returns the date of the session: the year, the month and the day of
+// the month. The month is a number from one to twelve.
+func (w *World) Date() (year, month, dayOfMonth int) {
+	// The number of days since the first of March of the start year, which
+	// is the first day of the calendar the game counts with.
+	monthsBeforeStart := (startMonth - 1)
+	daysBeforeStart := monthsBeforeStart*calendarDaysPerMonth + startDayOfMonth
+	// The day of the year of the current day, one based.
+	dayOfYear := (w.day-1+daysBeforeStart-1+calendarMonths*calendarDaysPerMonth)%
+		(calendarMonths*calendarDaysPerMonth) + 1
+	month = (dayOfYear-1)/calendarDaysPerMonth + 1
+	dayOfMonth = (dayOfYear-1)%calendarDaysPerMonth + 1
+	year = startYear + (w.year - 1)
+	return year, month, dayOfMonth
+}
+
+// Month returns the month of the date of the session, a number from one to
+// twelve.
+func (w *World) Month() int {
+	_, month, _ := w.Date()
+	return month
+}
+
+// MonthName returns the name of the month of the session.
+func (w *World) MonthName() string {
+	month := w.Month()
+	if month < 1 || month > len(monthNames) {
+		return ""
+	}
+	return monthNames[month-1]
+}
+
+// DateString returns the date of the session as the game writes it,
+// "17 May 1522".
+func (w *World) DateString() string {
+	year, _, dayOfMonth := w.Date()
+	return strconv.Itoa(dayOfMonth) + " " + w.MonthName() + " " + strconv.Itoa(year)
+}
+
+// isSummer reports whether the current month lies in the summer.
 //
 // The original game tells the two seasons apart by the month, and the
-// months from March to August are the summer. The game counts the days of
-// the year from the first of March, so the first third of the year is the
-// summer.
+// months from March to August are the summer.
 func (w *World) isSummer() bool {
-	daysPerYear := w.cfg.Params.DaysPerGameYear
-	if daysPerYear <= 0 {
-		return true
-	}
-	// The first day of March is the first day of the year of the game, so
-	// the summer is the first half of it.
-	return w.day <= daysPerYear/2
+	month := w.Month()
+	return month >= 3 && month <= 8
 }
 
 // cfgZoneOrder returns the sea zone IDs in deterministic order.
