@@ -1,690 +1,398 @@
 [
   {
-    "description": "A short sheathed knife used for protection, wielding an 8 inch blade.",
-    "id": "0"
+    "id": "0",
+    "text": "A short sheathed knife used for protection, wielding an 8 inch blade."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A short sword with a 32 inch",
-    "id": "1"
+    "id": "1",
+    "text": "A short sword with a 32 inch blade. Light and versatile, it's often used in close fighting."
   },
   {
-    "description": " blade. Light and versatile, it's often used in close fighting.",
-    "id": "2"
+    "id": "2",
+    "text": "A long sword measuring about 40 inches in length. It was very popular among medieval knights."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A long sword measuring about 40 inches in length. It was",
-    "id": "3"
+    "id": "3",
+    "text": "A light, slender, two-edged sword used only for thrusting. It came into use after guns made armor obsolete."
   },
   {
-    "description": " very popular among medieval knights.",
-    "id": "4"
+    "id": "4",
+    "text": "A light sword with a sharp-pointed blade but no cutting edge, used only for thrusting in dueling. It's not very effective when it comes to attacking."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A light, slender, two-edged sword used only for thrusting. It came into use after gu",
-    "id": "5"
+    "id": "5",
+    "text": "A sword developed to pierce the armor of a mounted enemy. It has a higher attacking rating than a Rapier."
   },
   {
-    "description": "ns made armor obsolete.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A light swor",
-    "id": "6"
+    "id": "6",
+    "text": "A light, slender sword used by cavalry. It's less effective in an attack than a Saber, but its low price makes it popular."
   },
   {
-    "description": "d with a sharp-pointed blade but no cutting edge, used only for thrusting in dueling. It's not very",
-    "id": "7"
+    "id": "7",
+    "text": "A curved saber with an outer cutting edge. A great weapon for attacking, it's used mainly by Arabs and Persians."
   },
   {
-    "description": "effective when it comes to attacking.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A sword developed to pierce the armor of",
-    "id": "8"
+    "id": "8",
+    "text": "A very sharp sword made in Japan. It's especially effective for lashing attacks."
   },
   {
-    "description": " a mounted enemy. It has a higher attacking rating than a Rapier.",
-    "id": "9"
+    "id": "9",
+    "text": "A heavy, curved short sword that historically has been used by sailors."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A light, slender sword used by cavalry. It's less effective in an at",
-    "id": "10"
+    "id": "10",
+    "text": "A sword with a wide, straight, single-edged blade. It's especially effective for striking."
   },
   {
-    "description": "tack than a Saber, but its low price makes it popular.",
-    "id": "11"
+    "id": "11",
+    "text": "A unique Chinese sword with a wide, crescent-shaped blade. It's quite good for attacking, especially striking."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000A curved saber with an outer cutting edge. A great weapon for attacking, it's used mainly by Ara",
-    "id": "12"
+    "id": "12",
+    "text": "A long decorative sword with wavy edges. Its offensive capability is superior to both the Rapier and the Estock."
   },
   {
-    "description": "bs and Persians.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A very sharp sword made",
-    "id": "13"
+    "id": "13",
+    "text": "A sword with a grip about 7 inches long. Wielded with one or two hands, it's one of the most destructive and expensive swords around."
   },
   {
-    "description": "in Japan. It's especially effective for lashing attacks.",
-    "id": "14"
+    "id": "14",
+    "text": "A large, two-handed sword from Scotland that may weigh up to 10 pounds. It's quite effective for striking."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A heavy, curved short sword that historically has be",
-    "id": "15"
+    "id": "15",
+    "text": "A curved single-edged cavalry sword that is more effective for lashing than for thrusting."
   },
   {
-    "description": "en used by sailors.",
-    "id": "16"
+    "id": "16",
+    "text": "A relatively inexpensive armor made of leather that has been hardened with animal grease."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A sword with a wide, straight, single-edged blade. It's especially effective for",
-    "id": "17"
+    "id": "17",
+    "text": "An armor made of thousands of tiny interlinked steel rings. While it allows the wearer ease of movement, it doesn't offer the best protection."
   },
   {
-    "description": " striking.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A unique",
-    "id": "18"
+    "id": "18",
+    "text": "An armor with sheets of tough, thin steel plates that cover only the upper body. An improvement on Plate Armor, it's designed for more active naval combats."
   },
   {
-    "description": " Chinese sword with a wide, crescent-shaped blade. It's quite good for attacking, especially strikin",
-    "id": "19"
+    "id": "19",
+    "text": "A step up from Chain Mail Armor, this armor is formed by a combination of plate and mail. It offers better protection than Half Plate Armor."
   },
   {
-    "description": "g.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A long decorative sword with wavy ed",
-    "id": "20"
+    "id": "20",
+    "text": "A low precision instrument used for celestial navigation. It measures longitude and latitude."
   },
   {
-    "description": "ges. Its offensive capability is superior to both the Rapier and the Estock.",
-    "id": "21"
+    "id": "21",
+    "text": "A high precision instrument used for celestial navigation. It measures longitude and latitude."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A sword with a grip about 7 inches long. Wielded with one or two",
-    "id": "22"
+    "id": "22",
+    "text": "The most precise and reliable instrument used for celestial navigation. It measures longitude and latitude."
   },
   {
-    "description": " hands, it's one of the most destructive and expensive swords around.",
-    "id": "23"
+    "id": "23",
+    "text": "A handy portable watch. With it, you'll always know the correct time!"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A large, two-handed sword from Scotland that may weigh up to 10 pounds. It's quite effective",
-    "id": "24"
+    "id": "24",
+    "text": "An optical instrument that will help you find distant objects and ports at sea."
   },
   {
-    "description": " for striking.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A curved single-edge",
-    "id": "25"
+    "id": "25",
+    "text": "Not only does a cat make a nice pet, but it'll keep your ship rat-free!"
   },
   {
-    "description": "d cavalry sword that is more effective for lashing than for thrusting.",
-    "id": "26"
+    "id": "26",
+    "text": "A unique Chinese sword with a wide blade. It's quite effective for striking."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A relatively inexpensive armor made of leather t",
-    "id": "27"
+    "id": "27",
+    "text": "Reserve"
   },
   {
-    "description": "hat has been hardened with animal grease.",
-    "id": "28"
+    "id": "28",
+    "text": "Reserve"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An armor made of thousands of tiny interlinked steel rings. While it allows",
-    "id": "29"
+    "id": "29",
+    "text": "Letter of marque issued by Portugal. It authorizes the bearer to commit acts of piracy against other countries, in the name of Portugal."
   },
   {
-    "description": "the wearer ease of movement, it doesn't offer the best protection.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An a",
-    "id": "30"
+    "id": "30",
+    "text": "Letter of marque issued by Spain. It authorizes the bearer to commit acts of piracy against other countries, for the glory of Spain."
   },
   {
-    "description": "rmor with sheets of tough, thin steel plates that cover only the upper body. An improvement on Plate",
-    "id": "31"
+    "id": "31",
+    "text": "Letter of marque issued by the Ottoman Empire. It authorizes the bearer to commit acts of piracy against other countries in the name of the Ottoman Empire."
   },
   {
-    "description": " Armor, it's designed for more active naval combats.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A step up from Chain Mail Armor,",
-    "id": "32"
+    "id": "32",
+    "text": "Letter of marque issued by England. It authorizes the bearer to commit acts of piracy against other countries, for the glory of England."
   },
   {
-    "description": " this armor is formed by a combination of plate and mail. It offers better protection than Half Plat",
-    "id": "33"
+    "id": "33",
+    "text": "Letter of marque issued by the Governor General of Italy. It authorizes the bearer to commit acts of piracy against other countries in the name of Italy."
   },
   {
-    "description": "e Armor.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A low precision instrument used for celestial navigation. It",
-    "id": "34"
+    "id": "34",
+    "text": "Letter of marque issued by Holland. It authorizes the bearer to commit acts of piracy against other countries in the name of Holland."
   },
   {
-    "description": " measures longitude and latitude.",
-    "id": "35"
+    "id": "35",
+    "text": "A permit issued by Portugal. It gives one tax-exempt status when trading in ports allied with Portugal."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A high precision instrument used for celestial navigation. It measures longitude and lat",
-    "id": "36"
+    "id": "36",
+    "text": "A permit issued by Spain. It gives one tax-exempt status when trading in ports allied with Spain."
   },
   {
-    "description": "itude.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000The most precise",
-    "id": "37"
+    "id": "37",
+    "text": "A permit issued by the Ottoman Empire. It gives one tax-exempt status when trading in ports allied with Turkey."
   },
   {
-    "description": " and reliable instrument used for celestial navigation. It measures longitude and latitude.",
-    "id": "38"
+    "id": "38",
+    "text": "A permit issued by England. It gives one tax-exempt status when trading in ports allied with England."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A handy portable watch. With it, you'll alwa",
-    "id": "39"
+    "id": "39",
+    "text": "A permit issued by the Governor-General of Italy. It gives one tax-exempt status when trading in ports allied with Italy."
   },
   {
-    "description": "ys know the correct time!",
-    "id": "40"
+    "id": "40",
+    "text": "A permit issued by Holland. It gives one tax-exempt status when trading in ports allied with Holland."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An optical instrument that will help you find distant objects and ports",
-    "id": "41"
+    "id": "41",
+    "text": "A poison to get rid of rats on a ship. Those pesky animals will feast on your precious food if you don't have a way to get rid of them."
   },
   {
-    "description": "at sea.",
-    "id": "42"
+    "id": "42",
+    "text": "A perfumed oil believed to calm storms."
   },
   {
-    "description": "Not only does a cat make a nice pet, but it'll keep your ship rat-free!",
-    "id": "43"
+    "id": "43",
+    "text": "A great remedy for scurvy, the disease of poor nutrition that often troubles a crew during long voyages."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A unique Chinese sword with",
-    "id": "44"
+    "id": "44",
+    "text": "One of the lost treasures of Atlantis. The crown is made of gold and adorned with many precious stones. Quite simply, a priceless work of art."
   },
   {
-    "description": "a wide blade. It's quite effective for striking.",
-    "id": "45"
+    "id": "45",
+    "text": "Expiation"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "46"
+    "id": "46",
+    "text": "Pardon"
   },
   {
-    "description": "",
-    "id": "47"
+    "id": "47",
+    "text": "Reserve"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "48"
+    "id": "48",
+    "text": "Reserve"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Letter of ma",
-    "id": "49"
+    "id": "49",
+    "text": "Reserve"
   },
   {
-    "description": "rque issued by Portugal. It authorizes the bearer to commit acts of piracy against other countries,",
-    "id": "50"
+    "id": "50",
+    "text": "A soft shawl made of the best silk from China."
   },
   {
-    "description": "in the name of Portugal.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Letter of marque issued by Spain. It aut",
-    "id": "51"
+    "id": "51",
+    "text": "A beautiful traditional Chinese dress, made of the finest Chinese silk."
   },
   {
-    "description": "horizes the bearer to commit acts of piracy against other countries, for the glory of Spain.",
-    "id": "52"
+    "id": "52",
+    "text": "An intricately decorated tiara, set with small but brilliant aquamarine stones."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Letter of marque issued by the Ottoman Empire. It authorizes the bea",
-    "id": "53"
+    "id": "53",
+    "text": "A fancy comb made of platinum and decorated with rare gems."
   },
   {
-    "description": "rer to commit acts of piracy against other countries in the name of the Ottoman Empire.",
-    "id": "54"
+    "id": "54",
+    "text": "A luxurious fur coat made from the white winter fur of the rare ermine weasel."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000Letter of marque issued by England. It authorizes the bearer to commit acts of piracy against ot",
-    "id": "55"
+    "id": "55",
+    "text": "A beautiful tiara highlighted by a large sapphire in its center."
   },
   {
-    "description": "her countries, for the glory of England.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Letter of marque issued",
-    "id": "56"
+    "id": "56",
+    "text": "A beautiful fan made of many long and colorful peacock feathers."
   },
   {
-    "description": "by the Governor General of Italy. It authorizes the bearer to commit acts of piracy against other co",
-    "id": "57"
+    "id": "57",
+    "text": "A colorful scarf made of fine silk."
   },
   {
-    "description": "untries in the name of Italy.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Letter of marque issued by Holland. It authorizes th",
-    "id": "58"
+    "id": "58",
+    "text": "A velvet coat cut in the latest 16th century fashion."
   },
   {
-    "description": "e bearer to commit acts of piracy against other countries in the name of Holland.",
-    "id": "59"
+    "id": "59",
+    "text": "A crown originally made for a queen, set with extremely large diamonds."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit issued by Portugal. It gives one tax-exempt status when trading in port",
-    "id": "60"
+    "id": "60",
+    "text": "A dazzling gold bracelet decorated with beautiful opals."
   },
   {
-    "description": "s allied with Portugal.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit",
-    "id": "61"
+    "id": "61",
+    "text": "A scepter with a huge ruby the size of an egg at the top."
   },
   {
-    "description": " issued by Spain. It gives one tax-exempt status when trading in ports allied with Spain.",
-    "id": "62"
+    "id": "62",
+    "text": "An antique candleholder made of brass."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit issued by the Ottoman Empir",
-    "id": "63"
+    "id": "63",
+    "text": "A tiny box carved out of jade."
   },
   {
-    "description": "e. It gives one tax-exempt status when trading in ports allied with Turkey.",
-    "id": "64"
+    "id": "64",
+    "text": "A gold crown with delicate decorations."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit issued by England. It gives one tax-exempt status when",
-    "id": "65"
+    "id": "65",
+    "text": "A wide, heavy, solid gold bracelet set with diamonds."
   },
   {
-    "description": "trading in ports allied with England.",
-    "id": "66"
+    "id": "66",
+    "text": "A beautiful ring, set with a large sapphire."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit issued by the Governor-General of Italy. It gives one tax-exempt status when tradin",
-    "id": "67"
+    "id": "67",
+    "text": "A small box cut of malachite stone."
   },
   {
-    "description": "g in ports allied with Italy.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A permit issued by H",
-    "id": "68"
+    "id": "68",
+    "text": "A beautifully designed brooch set with beautiful garnets."
   },
   {
-    "description": "olland. It gives one tax-exempt status when trading in ports allied with Holland.",
-    "id": "69"
+    "id": "69",
+    "text": "A ring set with a large ruby."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A poison to get rid of rats on a ship. Those pes",
-    "id": "70"
+    "id": "70",
+    "text": "Hair tonic that Count Morie in Copenhagen desperately needs."
   },
   {
-    "description": "ky animals will feast on your precious food if you don't have a way to get rid of them.",
-    "id": "71"
+    "id": "71",
+    "text": "Hair tonic that Count Morie in Copenhagen is rumored to need."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A perfumed oil believed to calm storms.",
-    "id": "72"
+    "id": "72",
+    "text": "Hair tonic that may help Count Morie in Copenhagen."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A gr",
-    "id": "73"
+    "id": "73",
+    "text": "A treasured sword made in the 15th century by a famous Japanese swordsmith, Muramasa."
   },
   {
-    "description": "eat remedy for scurvy, the disease of poor nutrition that often troubles a crew during long voyages.",
-    "id": "74"
+    "id": "74",
+    "text": "A sword with runes carved on the handle. Its destructive power is second to none."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000One of the lost treasures of Atl",
-    "id": "75"
+    "id": "75",
+    "text": "Armor that the famous armorer, Montaguinus made-to-order for Affonso, the founding king of Portugal."
   },
   {
-    "description": "antis. The crown is made of gold and adorned with many precious stones. Quite simply, a priceless wo",
-    "id": "76"
+    "id": "76",
+    "text": "A special sword with razor-like sharpness made by the renowned swordsmith, Michelangelo."
   },
   {
-    "description": "rk of art.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Expiation",
-    "id": "77"
+    "id": "77",
+    "text": "A legendary sword that's believed to confine the power of Siva, the Hindu god of destruction. A powerful lashing weapon."
   },
   {
-    "description": "",
-    "id": "78"
+    "id": "78",
+    "text": "Half plate armor made by the famous Copenhagen armorer, Errol. It provides greater protection than plate mail armor."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Pardon",
-    "id": "79"
+    "id": "79",
+    "text": "Reserved"
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "80"
+    "id": "80",
+    "text": "An old map showing the location of the Gold Mask."
   },
   {
-    "description": "",
-    "id": "81"
+    "id": "81",
+    "text": "An old map showing the location of the Jade Table."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "82"
+    "id": "82",
+    "text": "An old map showing where the Statue with Eyes is located."
   },
   {
-    "description": "",
-    "id": "83"
+    "id": "83",
+    "text": "An old map marking the buried location of the Obsidian Lithograph."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "84"
+    "id": "84",
+    "text": "An old map showing where the Crystal of Darkness is buried."
   },
   {
-    "description": "",
-    "id": "85"
+    "id": "85",
+    "text": "An old map showing the rumored location of the Pot of Fire."
   },
   {
-    "description": "A soft shawl made of the best silk from China.",
-    "id": "86"
+    "id": "86",
+    "text": "An old map marking where the Sword of Fate is buried."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A beautiful traditional Chin",
-    "id": "87"
+    "id": "87",
+    "text": "An old map for the Gold Medallion, the treasure rumored to come from El Dorado."
   },
   {
-    "description": "ese dress, made of the finest Chinese silk.",
-    "id": "88"
+    "id": "88",
+    "text": "An old map for the Staff of Poseidon, a symbol of the power of the lost civilization of Atlantis."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An intricately decorated tiara, set with small but brill",
-    "id": "89"
+    "id": "89",
+    "text": "Reserve"
   },
   {
-    "description": "iant aquamarine stones.",
-    "id": "90"
+    "id": "90",
+    "text": "Gold mask once used for festivals in a kingdom that disappeared 2000 years ago."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A fancy comb made of platinum and decorated with rare gems.",
-    "id": "91"
+    "id": "91",
+    "text": "A small table made of jade. Measuring 12 inches long and wide, rumor has it that long ago it was owned by a mad king."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A luxurious",
-    "id": "92"
+    "id": "92",
+    "text": "A mysterious looking statue with three eerie eyes made of ruby, sapphire, and diamond."
   },
   {
-    "description": "fur coat made from the white winter fur of the rare ermine weasel.",
-    "id": "93"
+    "id": "93",
+    "text": "A semi-transluscent black lithographed slate inscribed with indecipherable ancient letters. Possibly, it was used for magic."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A beautiful tiara highlighted by a large",
-    "id": "94"
+    "id": "94",
+    "text": "A crystal ball with a blue shadow in the center, measured 6 inches in diameter. Though it seems to have been used for astrology, its true purpose is unknown."
   },
   {
-    "description": " sapphire in its center.",
-    "id": "95"
+    "id": "95",
+    "text": "An ancient earthenware pot decorated with a pattern of flames on the outside."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A beautiful fan made of many long and colorful peacock feathers.",
-    "id": "96"
+    "id": "96",
+    "text": "An obsidian sword with a gold handle inset with gems. Nicks mar the surface of its blade, but it's still incredibly powerful."
   },
   {
-    "description": "",
-    "id": "97"
+    "id": "97",
+    "text": "A golden medallion that may prove the existence of the legendary land of gold, El Dorado. It has a distinctive gold relief, crafted by the skillful hands of Incan artists."
   },
   {
-    "description": "\u0000\u0000\u0000\u0000A colorful scarf made of fine silk.",
-    "id": "98"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A velvet coat cut in the",
-    "id": "99"
-  },
-  {
-    "description": " latest 16th century fashion.",
-    "id": "100"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A crown originally made for a queen, set with extrem",
-    "id": "101"
-  },
-  {
-    "description": "ely large diamonds.",
-    "id": "102"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A dazzling gold bracelet decorated with beautiful opals.",
-    "id": "103"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A scepte",
-    "id": "104"
-  },
-  {
-    "description": "r with a huge ruby the size of an egg at the top.",
-    "id": "105"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An antique candleholder made of bras",
-    "id": "106"
-  },
-  {
-    "description": "s.",
-    "id": "107"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A tiny box carved out of jade.",
-    "id": "108"
-  },
-  {
-    "description": "",
-    "id": "109"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A gold crown with delicate decorations.",
-    "id": "110"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A wide, heavy, solid",
-    "id": "111"
-  },
-  {
-    "description": " gold bracelet set with diamonds.",
-    "id": "112"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A beautiful ring, set with a large sapphire.",
-    "id": "113"
-  },
-  {
-    "description": "",
-    "id": "114"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A small box cut of malachite stone.",
-    "id": "115"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A be",
-    "id": "116"
-  },
-  {
-    "description": "autifully designed brooch set with beautiful garnets.",
-    "id": "117"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A ring set with a large ruby.",
-    "id": "118"
-  },
-  {
-    "description": "",
-    "id": "119"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Hair tonic that Count Morie in Copenhagen desperately needs.",
-    "id": "120"
-  },
-  {
-    "description": "",
-    "id": "121"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Hair tonic that Count Morie in Copenhagen is rumored to need.",
-    "id": "122"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Hair tonic that",
-    "id": "123"
-  },
-  {
-    "description": "may help Count Morie in Copenhagen.",
-    "id": "124"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A treasured sword made in the 15th century b",
-    "id": "125"
-  },
-  {
-    "description": "y a famous Japanese swordsmith, Muramasa.",
-    "id": "126"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A sword with runes carved on the handle. Its destructive power is second",
-    "id": "127"
-  },
-  {
-    "description": " to none.",
-    "id": "128"
-  },
-  {
-    "description": "Armor that the famous armorer, Montaguinus made-to-order for Affonso, the founding king of Portugal.",
-    "id": "129"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A special sword with razor-l",
-    "id": "130"
-  },
-  {
-    "description": "ike sharpness made by the renowned swordsmith, Michelangelo.",
-    "id": "131"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A legendary sword that's believed to confine the power o",
-    "id": "132"
-  },
-  {
-    "description": "f Siva, the Hindu god of destruction. A powerful lashing weapon.",
-    "id": "133"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Half plate armor made by the famous Copenhagen armorer, Errol. It provides greater p",
-    "id": "134"
-  },
-  {
-    "description": "rotection than plate mail armor.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserved",
-    "id": "135"
-  },
-  {
-    "description": "",
-    "id": "136"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map showing the location of the G",
-    "id": "137"
-  },
-  {
-    "description": "old Mask.",
-    "id": "138"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map showing the location of the Jade Table.",
-    "id": "139"
-  },
-  {
-    "description": "",
-    "id": "140"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000An old map showing where the Statue with Eyes is located.",
-    "id": "141"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map marking the b",
-    "id": "142"
-  },
-  {
-    "description": "uried location of the Obsidian Lithograph.",
-    "id": "143"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map showing where the Crystal of Darkness is",
-    "id": "144"
-  },
-  {
-    "description": "buried.",
-    "id": "145"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map showing the rumored location of the Pot of Fire.",
-    "id": "146"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old m",
-    "id": "147"
-  },
-  {
-    "description": "ap marking where the Sword of Fate is buried.",
-    "id": "148"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map for the Gold Medallion, t",
-    "id": "149"
-  },
-  {
-    "description": "he treasure rumored to come from El Dorado.",
-    "id": "150"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An old map for the Staff of Poseidon, a symbol of the power of t",
-    "id": "151"
-  },
-  {
-    "description": "he lost civilization of Atlantis.",
-    "id": "152"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Reserve",
-    "id": "153"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000Gold mask once used",
-    "id": "154"
-  },
-  {
-    "description": "for festivals in a kingdom that disappeared 2000 years ago.",
-    "id": "155"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A small table made of jade. Measuring 12 inches",
-    "id": "156"
-  },
-  {
-    "description": "long and wide, rumor has it that long ago it was owned by a mad king.",
-    "id": "157"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A mysterious looking statue with three eerie eyes made of ruby, sapphire, an",
-    "id": "158"
-  },
-  {
-    "description": "d diamond.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A se",
-    "id": "159"
-  },
-  {
-    "description": "mi-transluscent black lithographed slate inscribed with indecipherable ancient letters. Possibly, it",
-    "id": "160"
-  },
-  {
-    "description": " was used for magic.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A crystal ball with a blue shado",
-    "id": "161"
-  },
-  {
-    "description": "w in the center, measured 6 inches in diameter. Though it seems to have been used for astrology, its",
-    "id": "162"
-  },
-  {
-    "description": " true purpose is unknown.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An ancient earthenware pot decorated with a pattern of flame",
-    "id": "163"
-  },
-  {
-    "description": "s on the outside.",
-    "id": "164"
-  },
-  {
-    "description": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000An obsidian sword with a gold handle inset with gems. Nicks mar the surface of its blade",
-    "id": "165"
-  },
-  {
-    "description": ", but it's still incredibly powerful.\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000A golden medalli",
-    "id": "166"
-  },
-  {
-    "description": "on that may prove the existence of the legendary land of gold, El Dorado. It has a distinctive gold",
-    "id": "167"
-  },
-  {
-    "description": "relief, crafted by the skillful hands of Incan artists.\u0000A staff representing the power of the lost c",
-    "id": "168"
-  },
-  {
-    "description": "ontinent of Atlantis.",
-    "id": "169"
-  },
-  {
-    "description": "",
-    "id": "170"
-  },
-  {
-    "description": "",
-    "id": "171"
+    "id": "98",
+    "text": "A staff representing the power of the lost continent of Atlantis."
   }
 ]

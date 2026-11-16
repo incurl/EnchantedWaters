@@ -26,6 +26,8 @@ func (w *World) Snapshot(seed uint64) *save.File {
 		DayFraction:     w.dayFraction,
 		MinuteOfDay:     w.minuteOfDay,
 		Treasury:        w.treasury,
+		BankDeposited:   w.bankDeposited,
+		BankDebt:        w.bankDebt,
 		DiscoveredCount: w.discoveredCount,
 		PlayerEntity:    uint64(w.playerEntity),
 		WeatherEntity:   uint64(w.weatherEntity),
@@ -155,6 +157,8 @@ func (w *World) Restore(f *save.File) error {
 	}
 	w.lastWindMinute = w.minuteOfDay
 	w.treasury = f.Treasury
+	w.bankDeposited = f.BankDeposited
+	w.bankDebt = f.BankDebt
 	w.discoveredCount = f.DiscoveredCount
 	w.speed = f.Speed
 	w.playerEntity = ecs.ID(f.PlayerEntity)

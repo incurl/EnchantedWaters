@@ -10,9 +10,9 @@
     {
       "name": "original_item_descriptions",
       "description": "One description per item of the original game.",
-      "kind": "fixed_text",
+      "kind": "nul_list",
       "offset": 0,
-      "record_size": 100,
+      "record_size": 0,
       "id_field": "id",
       "string_trim": true,
       "string_decode": "ascii",
@@ -21,7 +21,7 @@
           "name": "description",
           "type": "str",
           "offset": 0,
-          "length": 100
+          "length": 0
         }
       ]
     }

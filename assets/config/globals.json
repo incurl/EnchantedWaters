@@ -33,5 +33,7 @@
   "action_minutes": "40;60;80",
   "wind_refresh_minutes": 240,
   "daylight_start_minute": 240,
-  "daylight_end_minute": 1200
+  "daylight_end_minute": 1200,
+  "start_lumber": 20,
+  "start_shot": 30
 }

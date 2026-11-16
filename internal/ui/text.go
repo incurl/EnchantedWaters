@@ -156,7 +156,7 @@ func (t *Text) ItemDescription(id int) string {
 	if !ok {
 		return ""
 	}
-	return item.Description
+	return item.DescriptionOf()
 }
 
 // Dialogues returns the dialogue lines of a scenario of the original

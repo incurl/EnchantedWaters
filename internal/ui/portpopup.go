@@ -90,6 +90,7 @@ func (p *PortPopup) menu() []PortMenuEntry {
 	}
 
 	entries = append(entries,
+		PortMenuEntry{Label: "Supply", Enabled: true, Action: "supply"},
 		PortMenuEntry{Label: "Set Sail", Enabled: true, Action: "sail"},
 		PortMenuEntry{Label: "Leave", Enabled: true, Action: "leave"},
 	)
@@ -116,9 +117,21 @@ func (p *PortPopup) facilityEnabled(label string, port *config.Port) bool {
 		return port.ChurchLevel > 0
 	case "Lodge":
 		return port.InnLevel > 0
+	case "Bank":
+		return port.BankLevel > 0
+	case "Guild":
+		return port.GuildLevel > 0
+	case "Item Shop":
+		return port.ShopLevel > 0
+	case "Fortune":
+		return port.FortuneLevel > 0
+	case "Harbor":
+		return true
 	default:
-		// The other facilities of the original game (Harbor, Guild, NPC,
-		// Bank, Item Shop, Fortune) are not implemented yet.
+		// The facilities that the original game declares but that this
+		// project does not implement yet are shown as disabled: the
+		// player sees the structure of the original game without being
+		// led into a dead end. The NPC house is the only one left.
 		return false
 	}
 }
@@ -141,6 +154,16 @@ func (p *PortPopup) facilityAction(label string) string {
 		return "church"
 	case "Lodge":
 		return "inn"
+	case "Bank":
+		return "bank"
+	case "Guild":
+		return "guild"
+	case "Item Shop":
+		return "shop"
+	case "Fortune":
+		return "fortune"
+	case "Harbor":
+		return "harbor"
 	default:
 		return "none"
 	}
@@ -188,8 +211,20 @@ func (p *PortPopup) activate(action string) {
 		p.ui.popups.Push(NewChurchPopup(p.ui, p.portID))
 	case "inn":
 		p.ui.popups.Push(NewInnPopup(p.ui, p.portID))
+	case "bank":
+		p.ui.popups.Push(NewBankPopup(p.ui, p.portID))
+	case "guild":
+		p.ui.popups.Push(NewGuildPopup(p.ui, p.portID))
+	case "shop":
+		p.ui.popups.Push(NewShopPopup(p.ui, p.portID))
+	case "fortune":
+		p.ui.popups.Push(NewFortunePopup(p.ui, p.portID))
+	case "harbor":
+		p.ui.popups.Push(NewHarborPopup(p.ui, p.portID))
 	case "sail":
 		p.ui.popups.Push(NewSailPopup(p.ui, p.portID))
+	case "supply":
+		p.ui.popups.Push(NewSupplyPopup(p.ui, p.portID))
 	case "leave":
 		p.ui.popups.Pop()
 	}

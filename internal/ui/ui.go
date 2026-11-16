@@ -367,6 +367,15 @@ func (u *UI) OpenScreen(name string) bool {
 	return true
 }
 
+// spendPortTime charges an action inside a port to the clock.
+//
+// The original game draws the cost of an action from 40, 60 and 80
+// minutes, and the clock of the session moves on by that much.
+func (u *UI) spendPortTime() {
+	minutes := u.world.SpendActionTime()
+	u.Message("... %d minutes pass", minutes)
+}
+
 // Message sets the transient status line.
 func (u *UI) Message(format string, args ...any) {
 	u.message = fmt.Sprintf(format, args...)

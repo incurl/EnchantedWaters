@@ -401,3 +401,94 @@ func wrap(text string, width int) string {
 // unusedConfig keeps the config import referenced; the type is used by
 // the callers of this file through the UI struct.
 var _ = config.PortCity
+
+// SupplyPopup is the screen where the four supplies of the original game
+// are bought: water, food, lumber for the repairs and shot for the guns.
+//
+// The menu of the original game numbers the four in that order (menu 21).
+type SupplyPopup struct {
+	// ui is the parent interface.
+	ui *UI
+	// portID is the port the supply screen belongs to.
+	portID string
+	// selected is the index of the highlighted supply.
+	selected int
+}
+
+// NewSupplyPopup creates the supply screen.
+func NewSupplyPopup(u *UI, portID string) *SupplyPopup {
+	return &SupplyPopup{ui: u, portID: portID}
+}
+
+// Title implements Popup.
+func (s *SupplyPopup) Title() string { return "Supply" }
+
+// supplyEntries are the four supplies, in the order of the original game.
+var supplyEntries = []string{"Water 10", "Food 10", "Lumber 10", "Shot 10"}
+
+// Update implements Popup.
+func (s *SupplyPopup) Update() bool {
+	if inpututil.IsKeyJustPressed(ebiten.KeyUp) {
+		s.selected = (s.selected - 1 + len(supplyEntries)) % len(supplyEntries)
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyDown) {
+		s.selected = (s.selected + 1) % len(supplyEntries)
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
+		return false
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyEnter) {
+		s.buy()
+	}
+	return true
+}
+
+// buy buys ten of the selected supply.
+func (s *SupplyPopup) buy() {
+	const amount = 10
+	fleetID := s.ui.world.PlayerEntity()
+	var err error
+	var cost float64
+	switch s.selected {
+	case 0:
+		cost, err = s.ui.world.BuyFood(fleetID, s.portID, 0, amount)
+	case 1:
+		cost, err = s.ui.world.BuyFood(fleetID, s.portID, amount, 0)
+	case 2:
+		cost, err = s.ui.world.BuyLumber(fleetID, s.portID, amount)
+	case 3:
+		cost, err = s.ui.world.BuyShot(fleetID, s.portID, amount)
+	}
+	if err != nil {
+		s.ui.Message("%v", err)
+		return
+	}
+	s.ui.Message("bought for %d gold", int(cost))
+	s.ui.spendPortTime()
+}
+
+// Draw implements Popup.
+func (s *SupplyPopup) Draw(canvas *render.Canvas) {
+	w, h := 340, 180
+	x := (LogicalWidth - w) / 2
+	y := (LogicalHeight - h) / 2
+	render.DrawShadow(canvas, x, y, w, h)
+	render.DrawPanel(canvas, x, y, w, h, render.ColorPanel)
+
+	render.DrawText(canvas, "Supply", x+12, y+10, render.ColorTextBright)
+	render.DrawText(canvas, "enter: buy   esc: back", x+12, y+22, render.ColorTextDim)
+
+	fleet := s.ui.world.SnapshotFleet(s.ui.world.PlayerEntity())
+	render.DrawText(canvas, fmt.Sprintf("Water %d   Food %d   Lumber %d   Shot %d",
+		int(fleet.FreshWater), int(fleet.Food), fleet.Lumber, fleet.Shot), x+12, y+40, render.ColorText)
+
+	for i, label := range supplyEntries {
+		rowY := y + 62 + i*render.LineHeight
+		colour := render.ColorText
+		if i == s.selected {
+			render.DrawSelectionMarker(canvas, x+6, rowY)
+			colour = render.ColorTextBright
+		}
+		render.DrawText(canvas, label, x+16, rowY, colour)
+	}
+}

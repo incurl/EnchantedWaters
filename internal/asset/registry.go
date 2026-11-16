@@ -25,6 +25,8 @@ const (
 	fileRumors      = "rumors.csv"
 	fileTitles      = "titles.csv"
 	fileAIProfiles  = "ai_profiles.csv"
+	fileItems       = "items.csv"
+	filePortItems   = "port_items.csv"
 	fileGlobals     = "globals.json"
 )
 
@@ -101,6 +103,28 @@ func loadRegistry(dir string, log logr.Logger) (*config.Registry, error) {
 		reg.SetPortPrice(&prices[i])
 	}
 	log.Info("loaded port prices", "count", len(prices))
+
+	// --- items ------------------------------------------------------
+	// The table of the items is optional: a data set without it simply
+	// has no shop.
+	if items, err := LoadCSVTable[config.Item](filepath.Join(dir, fileItems)); err == nil {
+		for i := range items {
+			reg.SetItem(&items[i])
+		}
+		log.Info("loaded items", "count", len(items))
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+
+	// --- the items of every port -------------------------------------
+	if portItems, err := LoadCSVTable[config.PortItems](filepath.Join(dir, filePortItems)); err == nil {
+		for i := range portItems {
+			reg.PortItems[portItems[i].PortID] = portItems[i].Items
+		}
+		log.Info("loaded port items", "count", len(portItems))
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
 
 	// --- ships -------------------------------------------------------
 	ships, err := LoadCSVTable[config.Ship](filepath.Join(dir, fileShips))

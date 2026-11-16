@@ -140,12 +140,74 @@ type Port struct {
 	GovernorLevel int `csv:"governor_level"`
 	ChurchLevel   int `csv:"church_level"`
 	InnLevel      int `csv:"inn_level"`
+	// BankLevel is the level of the bank of the port. A bank offers a
+	// credit line, and the level decides how large the line is.
+	BankLevel int `csv:"bank_level,opt"`
+	// GuildLevel is the level of the guild of the port. The guild hires
+	// out work and pays for the results.
+	GuildLevel int `csv:"guild_level,opt"`
+	// ShopLevel is the level of the item shop of the port. The shop sells
+	// the items that the port keeps in stock.
+	ShopLevel int `csv:"shop_level,opt"`
+	// FortuneLevel is the level of the fortune teller of the port.
+	FortuneLevel int `csv:"fortune_level,opt"`
+	// Industry is the industrial capacity of the port. The shipyard of the
+	// original game only lays down the hulls that the industry of the
+	// port can build.
+	Industry int `csv:"industry,opt"`
+	// IndustryID names the shipbuilding tradition of the port, one of
+	// the eleven traditions of the original game.
+	IndustryID string `csv:"industry_id,opt"`
+	// Ownership holds the share of the port that each of the six
+	// nations holds, as a vector of six percentages that sums to a
+	// hundred.
+	//
+	// The shares are held as a string of semicolon separated numbers
+	// because the loader of the CSV tables only knows how to read a list
+	// of strings.
+	Ownership string `csv:"ownership,opt"`
 	// PriceMemoryFactor controls how strongly local stock influences price
 	// (0 = prices ignore inventory, 1 = full scarcity response).
 	PriceMemoryFactor float64 `csv:"price_memory_factor"`
 	// SupplyPort marks an anchorage: a harbour and nothing else. The
 	// original port table ends with thirty of them.
 	SupplyPort bool `csv:"supply_port,opt"`
+}
+
+// Item is a thing that a port keeps in stock and that the player may buy.
+//
+// The items of the original game are the ones of the second generation:
+// they are listed in the file of the items, and their price and their
+// effect are the ones of the reference implementation.
+type Item struct {
+	// ID is the stable primary key, e.g. "items.knife".
+	ID string `csv:"id"`
+	// Name is the display name (English).
+	Name string `csv:"name"`
+	// Description is the description of the item.
+	Description string `csv:"description,opt"`
+	// Price is what the shop asks for the item.
+	Price float64 `csv:"price"`
+	// Effect is the effect of the item on the fleet that carries it:
+	// "morale", "health", "speed" or "luck".
+	Effect string `csv:"effect,opt"`
+	// Value is the size of the effect.
+	Value float64 `csv:"value,opt"`
+	// Category is the kind of the item, used to group the shop.
+	Category string `csv:"category,opt"`
+}
+
+// PortItems is the list of the items that a port keeps in stock.
+//
+// The list is written as a semicolon separated list of item identifiers,
+// because the CSV loader of the project only knows how to read a list of
+// strings.
+type PortItems struct {
+	// PortID references Port.ID.
+	PortID string `csv:"port_id"`
+	// Items holds the identifiers of the items, in the order of the
+	// original game. The last item of the list is the secret of the port.
+	Items []string `csv:"items,multi"`
 }
 
 // PortPrice is the static per-port multiplier of a commodity.
@@ -480,6 +542,11 @@ type GlobalParams struct {
 	StartFood float64 `csv:"start_food"`
 	// StartWater is the initial fresh water stock (tons).
 	StartWater float64 `csv:"start_water"`
+	// StartLumber is the number of planks that the hold starts with.
+	StartLumber int `csv:"start_lumber,opt"`
+	// StartShot is the number of charges of shot that the hold starts
+	// with.
+	StartShot int `csv:"start_shot,opt"`
 	// MapWidth / MapHeight are the world map dimensions in pixels.
 	MapWidth  int `csv:"map_width"`
 	MapHeight int `csv:"map_height"`

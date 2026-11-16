@@ -46,6 +46,15 @@ type FleetComponent struct {
 	Food float64
 	// FreshWater is the fresh water stock in tons.
 	FreshWater float64
+	// Lumber is the number of planks that the hold carries. The planks
+	// are the material of the repairs of the hull.
+	//
+	// The original game holds four kinds of supply and not two: water,
+	// food, lumber for the repairs and shot for the guns.
+	Lumber int
+	// Shot is the number of charges that the hold carries. The shot is
+	// the ammunition of the guns.
+	Shot int
 	// Sailors is the current crew size.
 	Sailors int
 	// Loyalty is the average crew loyalty (0..100).

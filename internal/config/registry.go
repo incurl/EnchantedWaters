@@ -73,6 +73,12 @@ type Registry struct {
 	OriginalColonies map[int]*OriginalColony
 	// OriginalItems holds the item descriptions of the original game.
 	OriginalItems map[int]*OriginalItemDescription
+	// Items holds the items that the shops of the ports sell.
+	Items map[string]*Item
+	// PortItems holds the items that every port keeps in stock, in the
+	// order of the original game. The last item of a list is the secret
+	// of the port.
+	PortItems map[string][]string
 	// OriginalMenuItems holds the menu tree of the original game.
 	OriginalMenuItems map[int]*OriginalMenuItem
 	// Terrain is the land and sea mask of the world map. It is nil when
@@ -94,6 +100,7 @@ type Registry struct {
 	RumorOrder     []string
 	TitleOrder     []string
 	AIProfileOrder []string
+	ItemOrder      []string
 
 	// PortSourceOrder holds the ports in the order of the table they were
 	// read from.
@@ -136,6 +143,8 @@ func NewRegistry() *Registry {
 		OriginalColonies:  make(map[int]*OriginalColony),
 		OriginalItems:     make(map[int]*OriginalItemDescription),
 		OriginalMenuItems: make(map[int]*OriginalMenuItem),
+		Items:             make(map[string]*Item),
+		PortItems:         make(map[string][]string),
 	}
 }
 
@@ -148,6 +157,23 @@ func priceKey(portID, commodityID string) string {
 func (r *Registry) SetCommodity(c *Commodity) {
 	r.Commodities[c.ID] = c
 	r.CommodityOrder = append(r.CommodityOrder, c.ID)
+}
+
+// SetItem registers an item and records its deterministic order.
+func (r *Registry) SetItem(i *Item) {
+	r.Items[i.ID] = i
+	r.ItemOrder = append(r.ItemOrder, i.ID)
+}
+
+// Item returns the item with the given identifier, or nil.
+func (r *Registry) Item(id string) *Item { return r.Items[id] }
+
+// ItemsOfPort returns the items that a port keeps in stock.
+//
+// The list is empty when the port has no shop or when the table of the
+// items has not been imported.
+func (r *Registry) ItemsOfPort(portID string) []string {
+	return r.PortItems[portID]
 }
 
 // SetPort registers a port and records its deterministic order.

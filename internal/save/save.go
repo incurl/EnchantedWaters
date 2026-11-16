@@ -43,6 +43,10 @@ type File struct {
 	MinuteOfDay int `json:"minute_of_day"`
 	// Treasury is the player's money.
 	Treasury float64 `json:"treasury"`
+	// BankDeposited is the money that the player has put into a bank.
+	BankDeposited float64 `json:"bank_deposited"`
+	// BankDebt is the money that the player has borrowed from a bank.
+	BankDebt float64 `json:"bank_debt"`
 	// DiscoveredCount is the number of discoveries made so far.
 	DiscoveredCount int `json:"discovered_count"`
 	// PlayerEntity is the entity ID of the player's fleet.

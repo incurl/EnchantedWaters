@@ -19,8 +19,12 @@ in Go with [Ebitengine](https://ebitengine.org), targeting modern Linux (X11 / W
 | Business cycle, seasonality, scarcity and stochastic price noise | done |
 | Regional price gaps and local specialties | done |
 | Sailing physics (wind angle efficiency, currents, weather penalty) | done |
-| Food / water consumption, fatigue, loyalty, mutiny probability | done |
+| **The wind and the currents of the original release, on a 30 × 15 grid** | done |
+| **The clock of the original game: 20-minute steps, 1440-minute days, daylight** | done |
+| Food / water / **lumber** / **shot** consumption, fatigue, loyalty, mutiny | done |
 | Port exchange, shipyard, tavern, governor, church, inn | done |
+| **Bank, guild, item shop, fortune teller and harbour** | done |
+| **Naval combat, and pirates in the waters of the sea zones** | done |
 | NPC AI fleets with parallel batch evaluation | done |
 | Three-axis reputation (Adventure / Trade / Naval) with titles | done |
 | Table-driven event system with optional Lua scripting | done |
@@ -382,7 +386,9 @@ runs from 04:00 to 20:00, and the people of a port appear at dawn and vanish at
 dusk.
 
 **The provisions.** A hold carries four kinds of supply, not two: water, food,
-**lumber** for repairs and **shot** for the guns. This project models the first two.
+**lumber** for repairs and **shot** for the guns. All four are modelled: the
+lumber is the material of the repairs and the shot is the ammunition of the
+guns, so a fleet without shot cannot fight.
 
 **The shipyard.** A port has an `industry` value and an `industryId` naming one of
 eleven shipbuilding traditions. The tradition decides which hulls the yard can lay
@@ -405,8 +411,11 @@ Veracruz is held by nobody at all. Each port also carries an `economy` and an
 
 **What the reference does not have.** The market, the palace, the guild and the
 fortune teller are declared in the building table with their menus but are not
-implemented, so there is no trade price formula to compare against this project's
-own. The same is true of naval combat.
+implemented **in the reference implementation**, so the reference gives no trade
+price formula to compare against this project's own, and no combat formula
+either. This project implements them from the menus of the original game and
+from the rules that the rest of the data establishes; where a number is not in
+the release, it is derived here and written down next to the code that uses it.
 
 ### The graphics layout
 

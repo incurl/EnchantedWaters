@@ -98,6 +98,10 @@ type World struct {
 	playerEntity ecs.ID
 	// treasury is the player's money.
 	treasury float64
+	// bankDeposited is the money that the player has put into a bank.
+	bankDeposited float64
+	// bankDebt is the money that the player has borrowed from a bank.
+	bankDebt float64
 	// discovered maps discovery IDs to the day they were found.
 	discovered map[string]int
 	// discoveredCount counts the discoveries made so far.

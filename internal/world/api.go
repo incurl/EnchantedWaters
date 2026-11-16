@@ -85,6 +85,10 @@ type FleetSnapshot struct {
 	Food float64
 	// FreshWater is the fresh water stock in tons.
 	FreshWater float64
+	// Lumber is the planks in the hold.
+	Lumber int
+	// Shot is the charges of shot in the hold.
+	Shot int
 	// InPort is the port the fleet is docked at.
 	InPort string
 	// X / Y is the map position.
@@ -110,6 +114,8 @@ func (w *World) SnapshotFleet(fleetID ecs.ID) FleetSnapshot {
 	s.Morale = fleet.Morale
 	s.Food = fleet.Food
 	s.FreshWater = fleet.FreshWater
+	s.Lumber = fleet.Lumber
+	s.Shot = fleet.Shot
 	s.InPort = fleet.InPort
 	if ship := w.cfg.Ship(fleet.ShipID); ship != nil {
 		s.ShipName = ship.Name

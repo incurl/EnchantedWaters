@@ -41,11 +41,27 @@ type OriginalColony struct {
 //
 // The identifier of an item is its index in the original table; the item
 // itself is not part of the imported data, only its description.
+//
+// The file of the items holds the descriptions as a list of strings that
+// are separated by NUL bytes, so the importer writes them in the "text"
+// column.
 type OriginalItemDescription struct {
 	// ID is the index of the item in the original table.
 	ID int `csv:"id"`
-	// Description is the description of the item.
+	// Description is the description of the item. It is optional,
+	// because the original table contains empty records.
 	Description string `csv:"description,opt"`
+	// Text is the description in the column of a list of strings.
+	Text string `csv:"text,opt"`
+}
+
+// DescriptionOf returns the description of the item, whichever column
+// holds it.
+func (o *OriginalItemDescription) DescriptionOf() string {
+	if o.Description != "" {
+		return o.Description
+	}
+	return o.Text
 }
 
 // WorldTerrain is the land and sea mask of the world map.

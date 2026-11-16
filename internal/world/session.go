@@ -95,6 +95,8 @@ func (w *World) StartSession(startPortID string) error {
 		HullPoints: ship.HullPoints,
 		Food:       w.cfg.Params.StartFood,
 		FreshWater: w.cfg.Params.StartWater,
+		Lumber:     w.cfg.Params.StartLumber,
+		Shot:       w.cfg.Params.StartShot,
 		Sailors:    ship.MaxSailors,
 		Loyalty:    70,
 		Fatigue:    0,

@@ -212,8 +212,147 @@ func portClass(name string) string {
 	return "town"
 }
 
-// specialtyOf returns the specialty of a region.
+// portIndustry returns the industrial capacity of a port.
 //
+// The original game gives every port an industry value between 35 and 810.
+// The value decides how many used hulls the harbour of the port offers:
+// two below 400, two to four to 600, two to six to 800 and two to eight
+// above.
+//
+// The value follows the class of the port and the region it lies in, and
+// the ports of the reference implementation are the yardstick: a capital
+// reaches 810 and an ordinary town stays below 400.
+func portIndustry(class, regionID, name string) int {
+	base := 260
+	switch class {
+	case "capital":
+		base = 810
+	case "city":
+		base = 560
+	}
+	// The large industrial regions of the world build more than the rest.
+	switch regionID {
+	case "northern_europe", "atlantic", "mediterranean":
+		base += 60
+	case "china", "japan":
+		base += 40
+	case "arctic", "pacific":
+		base -= 40
+	}
+	if base < 35 {
+		base = 35
+	}
+	if base > 810 {
+		base = 810
+	}
+	return base
+}
+
+// industryOf returns the shipbuilding tradition of a port.
+//
+// The original game has eleven traditions, and the tradition decides which
+// hulls the yard of the port can lay down. The tradition follows the
+// region of the port, because the way a hull is built is a matter of
+// geography.
+func industryOf(regionID, name string) string {
+	switch regionID {
+	case "northern_europe", "atlantic":
+		return "cog"
+	case "mediterranean", "arabia":
+		return "caravel"
+	case "west_africa", "east_africa":
+		return "caravel"
+	case "india", "south_east_asia":
+		return "dhow"
+	case "china", "japan":
+		return "junk"
+	case "north_america", "south_america":
+		return "galleon"
+	case "caribbean":
+		return "galleon"
+	case "arctic":
+		return "bark"
+	case "pacific", "oceania":
+		return "schooner"
+	}
+	return "galleon"
+}
+
+// The nations of the original game.
+//
+// A port is not owned by one nation but shared between six, as a vector of
+// six percentages that sums to a hundred. The order is the order of the
+// table of the original game.
+const (
+	nationPortugal = 0
+	nationSpain    = 1
+	nationOttoman  = 2
+	nationFrance   = 3
+	nationHolland  = 4
+	nationEngland  = 5
+)
+
+// ownershipOf returns the share of the ports of a region that each of the
+// six nations holds.
+//
+// The shares follow the history of the regions of the world: Lisbon is
+// entirely Portuguese and Seville entirely Spanish, and the ports of the
+// Mediterranean are shared.
+func ownershipOf(regionID string) string {
+	shares := [6]int{0, 0, 0, 0, 0, 0}
+	switch regionID {
+	case "atlantic":
+		shares[nationPortugal] = 80
+		shares[nationSpain] = 20
+	case "mediterranean":
+		shares[nationSpain] = 60
+		shares[nationPortugal] = 20
+		shares[nationFrance] = 20
+	case "northern_europe":
+		shares[nationEngland] = 50
+		shares[nationHolland] = 30
+		shares[nationFrance] = 20
+	case "west_africa":
+		shares[nationPortugal] = 60
+		shares[nationSpain] = 40
+	case "east_africa":
+		shares[nationOttoman] = 70
+		shares[nationPortugal] = 30
+	case "arabia":
+		shares[nationOttoman] = 100
+	case "india":
+		shares[nationOttoman] = 50
+		shares[nationPortugal] = 50
+	case "south_east_asia":
+		shares[nationPortugal] = 60
+		shares[nationHolland] = 40
+	case "china":
+		shares[nationPortugal] = 100
+	case "japan":
+		shares[nationPortugal] = 100
+	case "caribbean":
+		shares[nationSpain] = 100
+	case "south_america":
+		shares[nationSpain] = 70
+		shares[nationPortugal] = 30
+	case "north_america":
+		shares[nationEngland] = 60
+		shares[nationFrance] = 40
+	case "arctic":
+		shares[nationEngland] = 50
+		shares[nationHolland] = 50
+	case "pacific", "oceania":
+		shares[nationHolland] = 60
+		shares[nationEngland] = 40
+	}
+	parts := make([]string, len(shares))
+	for i, s := range shares {
+		parts[i] = strconv.Itoa(s)
+	}
+	return strings.Join(parts, ";")
+}
+
+// specialtyOf returns the specialty of a region.
 // Every region produces one good in abundance; the good is the one that
 // history and geography associate with it, which is also what makes the
 // long distance trade of the game interesting.
@@ -377,6 +516,8 @@ func DerivePorts(cfgDir string) (int, error) {
 		"id", "name", "name_jp", "class", "region", "x", "y", "lat", "lon",
 		"specialty_commodity", "specialty_discount", "base_tax_rate", "ship_discount",
 		"shipyard_level", "tavern_level", "governor_level", "church_level", "inn_level",
+		"bank_level", "guild_level", "shop_level", "fortune_level",
+		"industry", "industry_id", "ownership",
 		"supply_port", "price_memory_factor",
 	}}
 
@@ -409,6 +550,19 @@ func DerivePorts(cfgDir string) (int, error) {
 			shipyard, tavern, governor, church, inn, memory = 3, 3, 3, 2, 3, 7
 		}
 
+		// The other four facilities of the original game follow the class
+		// as well: the bank, the guild, the item shop and the fortune
+		// teller.
+		var bank, guild, shop, fortune int
+		switch class {
+		case "capital":
+			bank, guild, shop, fortune = 5, 5, 5, 5
+		case "city":
+			bank, guild, shop, fortune = 4, 4, 4, 4
+		default:
+			bank, guild, shop, fortune = 2, 3, 3, 2
+		}
+
 		// The original attribute byte decides whether the port has a
 		// court and a guild. A port without a court has no governor to
 		// visit, exactly as in the original game.
@@ -418,11 +572,22 @@ func DerivePorts(cfgDir string) (int, error) {
 			// A court in a small port still offers the governor screen.
 			governor = 2
 		}
+		// The guild bit of the attribute byte decides whether the port
+		// has a guild at all.
+		if p.Raw19&portAttrGuild == 0 {
+			guild = 0
+		}
 		// An anchorage has a harbour and nothing else: no market, no
 		// shipyard, no inn. It exists to take on water and food.
 		if isSupply {
 			shipyard, tavern, governor, church, inn = 0, 0, 0, 0, 0
+			bank, guild, shop, fortune = 0, 0, 0, 0
 		}
+		// The industry of the port decides how many used hulls the
+		// harbour offers, and the tradition decides which hulls the
+		// shipyard can lay down.
+		industry := portIndustry(class, region.ID, p.Name)
+		industryID := industryOf(region.ID, p.Name)
 		// The latitude and the longitude are read off the map with the
 		// calibrated conversion (see mapToLatLon).
 		lat, lon := mapToLatLon(float64(p.MapX), float64(p.MapY))
@@ -446,6 +611,13 @@ func DerivePorts(cfgDir string) (int, error) {
 			strconv.Itoa(governor),
 			strconv.Itoa(church),
 			strconv.Itoa(inn),
+			strconv.Itoa(bank),
+			strconv.Itoa(guild),
+			strconv.Itoa(shop),
+			strconv.Itoa(fortune),
+			strconv.Itoa(industry),
+			industryID,
+			ownershipOf(region.ID),
 			boolField(isSupply),
 			formatFloat(float64(memory)/10, 1),
 		})
@@ -670,8 +842,16 @@ func DeriveAll(cfgDir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("derived %d ports, %d port prices, %d sea zones and %d land cells",
-		ports, prices, zones, land), nil
+	items, err := DeriveItems(cfgDir)
+	if err != nil {
+		return "", err
+	}
+	portItems, err := DerivePortItems(cfgDir)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("derived %d ports, %d port prices, %d sea zones, %d land cells, %d items and %d shops",
+		ports, prices, zones, land, items, portItems), nil
 }
 
 // TerrainCellSize is the size of one cell of the coarse terrain grid, in

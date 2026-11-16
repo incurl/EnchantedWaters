@@ -440,6 +440,231 @@ func TestActionTimeCosts(t *testing.T) {
 	}
 }
 
+// TestBankCreditLine checks the credit line of the bank.
+//
+// The original game lends the player up to 1000 gold, and the debt may not
+// exceed that limit.
+func TestBankCreditLine(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+
+	// Find a port with a bank.
+	portID := ""
+	for _, id := range reg.PortOrder {
+		if p := reg.Port(id); p != nil && p.BankLevel > 0 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no port has a bank")
+	}
+	if err := w.StartSession(portID); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+
+	quote, err := w.QuoteBank(portID)
+	if err != nil {
+		t.Fatalf("quoting the bank: %v", err)
+	}
+	if quote.CreditLimit != 1000 {
+		t.Errorf("the credit line is %v, want 1000", quote.CreditLimit)
+	}
+
+	// The whole credit line may be borrowed, and no more.
+	if _, err := w.BorrowBank(portID, 1000); err != nil {
+		t.Fatalf("borrowing the whole credit line: %v", err)
+	}
+	if _, err := w.BorrowBank(portID, 1); err == nil {
+		t.Error("the bank lent more than the credit line")
+	}
+
+	// Repaying the debt restores the credit line.
+	if _, err := w.RepayBank(portID, 1000); err != nil {
+		t.Fatalf("repaying the debt: %v", err)
+	}
+	quote, err = w.QuoteBank(portID)
+	if err != nil {
+		t.Fatalf("quoting the bank: %v", err)
+	}
+	if quote.Debt != 0 || quote.Available != 1000 {
+		t.Errorf("after the repayment the debt is %v and %v is available", quote.Debt, quote.Available)
+	}
+}
+
+// TestShopHalfPrice checks the prices of the item shop.
+//
+// The original game sells at the listed price and buys at half of it.
+func TestShopHalfPrice(t *testing.T) {
+	reg := testRegistry(t)
+	if len(reg.ItemOrder) == 0 {
+		t.Skip("the table of the items has not been imported")
+	}
+	w := NewWorld(reg, 12345)
+
+	portID := ""
+	for _, id := range reg.PortOrder {
+		if p := reg.Port(id); p != nil && p.ShopLevel > 0 && len(reg.ItemsOfPort(id)) > 0 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no port has a shop with a stock")
+	}
+	if err := w.StartSession(portID); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+
+	itemID := reg.ItemsOfPort(portID)[0]
+	item := reg.Item(itemID)
+	if item == nil {
+		t.Fatalf("the item %q is not in the table", itemID)
+	}
+	quote, err := w.QuoteShop(portID, itemID)
+	if err != nil {
+		t.Fatalf("quoting the shop: %v", err)
+	}
+	if quote.Price != item.Price {
+		t.Errorf("the shop asks %v for %s, want %v", quote.Price, item.Name, item.Price)
+	}
+
+	// Selling returns half of the listed price.
+	before := w.Treasury()
+	got, err := w.SellItem(portID, itemID)
+	if err != nil {
+		t.Fatalf("selling an item: %v", err)
+	}
+	if want := item.Price / 2; got != want {
+		t.Errorf("the shop paid %v, want %v", got, want)
+	}
+	if w.Treasury() != before+got {
+		t.Error("the treasury did not grow by the price of the sale")
+	}
+}
+
+// TestSecretItemHours checks that the secret item of a port is only on the
+// shelf between 02:00 and 03:00.
+func TestSecretItemHours(t *testing.T) {
+	reg := testRegistry(t)
+	if len(reg.ItemOrder) == 0 {
+		t.Skip("the table of the items has not been imported")
+	}
+	w := NewWorld(reg, 12345)
+
+	portID := ""
+	for _, id := range reg.PortOrder {
+		if p := reg.Port(id); p != nil && p.ShopLevel > 0 && len(reg.ItemsOfPort(id)) > 0 {
+			portID = id
+			break
+		}
+	}
+	if portID == "" {
+		t.Skip("no port has a shop with a stock")
+	}
+	if err := w.StartSession(portID); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	items := reg.ItemsOfPort(portID)
+	secret := items[len(items)-1]
+
+	w.minuteOfDay = 9 * 60
+	q, err := w.QuoteShop(portID, secret)
+	if err != nil {
+		t.Fatalf("quoting the shop: %v", err)
+	}
+	if q.Secret {
+		t.Error("the secret item is on the shelf at 09:00")
+	}
+
+	w.minuteOfDay = 2*60 + 30
+	q, err = w.QuoteShop(portID, secret)
+	if err != nil {
+		t.Fatalf("quoting the shop: %v", err)
+	}
+	if !q.Secret {
+		t.Error("the secret item is not on the shelf at 02:30")
+	}
+}
+
+// TestCombat proves the shape of a battle.
+//
+// A fleet with shot and guns hurts the other side, a fleet without shot
+// cannot fire, and a battle always ends with a victor.
+func TestCombat(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+
+	player := w.PlayerEntity()
+	playerFleet := getFleetComponent(w.ecs, player)
+	if playerFleet == nil {
+		t.Fatal("the player has no fleet")
+	}
+	// Put the player at sea with a full magazine.
+	pos := getPositionComponent(w.ecs, player)
+	playerFleet.InPort = ""
+	playerFleet.Shot = 40
+	if pos == nil {
+		t.Fatal("the player has no position")
+	}
+
+	pirate := w.spawnPirateFleet(pos.X, pos.Y)
+	if pirate == 0 {
+		t.Fatal("the pirates could not be spawned")
+	}
+	defer w.despawnFleet(pirate)
+
+	before := playerFleet.HullPoints
+	battle, err := w.StartBattle(pirate, player)
+	if err != nil {
+		t.Fatalf("starting the battle: %v", err)
+	}
+	if battle.Attacker.strength() <= 0 {
+		t.Fatal("the pirates cannot fire")
+	}
+	w.FightToTheEnd(battle)
+	if !battle.Over {
+		t.Fatal("the battle never ended")
+	}
+	if battle.Victor == 0 {
+		t.Fatal("the battle ended in a draw")
+	}
+	if len(battle.Log) == 0 {
+		t.Fatal("the battle has no rounds")
+	}
+	// The player must have taken some damage, because the pirates fire.
+	if playerFleet.HullPoints >= before {
+		t.Errorf("the player took no damage: %v -> %v", before, playerFleet.HullPoints)
+	}
+}
+
+// TestCombatNeedsShot proves that a fleet without shot cannot start a
+// battle, because the shot is the ammunition of the guns.
+func TestCombatNeedsShot(t *testing.T) {
+	reg := testRegistry(t)
+	w := NewWorld(reg, 12345)
+	if err := w.StartSession(reg.PortOrder[0]); err != nil {
+		t.Fatalf("starting the session: %v", err)
+	}
+	player := w.PlayerEntity()
+	fleet := getFleetComponent(w.ecs, player)
+	pos := getPositionComponent(w.ecs, player)
+	fleet.InPort = ""
+	fleet.Shot = 0
+
+	pirate := w.spawnPirateFleet(pos.X, pos.Y)
+	defer w.despawnFleet(pirate)
+
+	// The player is the one who cannot fire, so the player must be the
+	// attacker of the battle.
+	if _, err := w.StartBattle(player, pirate); err == nil {
+		t.Error("a battle started without a charge of shot")
+	}
+}
+
 // TestSailingModel verifies the shape of the sailing model of the original
 // game: running before the wind is fastest, beating costs the tacking
 // share, and a lateen rig holds the wind far better than a square rig.

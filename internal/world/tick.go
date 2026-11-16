@@ -280,11 +280,144 @@ func (w *World) advanceEvents() {
 			return
 		}
 
+		// --- pirates ---
+		// The sea zones of the original game carry the chance of a pirate
+		// encounter, and the pirates of the zone attack a fleet that flies
+		// the flag of another nation.
+		if w.rng.Float64() < w.pirateChanceAt(id) {
+			w.triggerPirates(id, f)
+			return
+		}
+
 		// --- discovery ---
 		if w.rng.Float64() < params.DiscoveryPerDayChance {
 			w.triggerDiscovery(id, f)
 		}
 	})
+}
+
+// pirateChanceAt returns the chance of a pirate encounter at the position
+// of a fleet.
+//
+// The chance comes from the sea zone that holds the fleet, so the waters of
+// the Caribbean are more dangerous than those of the Arctic.
+func (w *World) pirateChanceAt(id ecs.ID) float64 {
+	pos := getPositionComponent(w.ecs, id)
+	if pos == nil {
+		return 0
+	}
+	zoneID := w.zoneAt(pos.X, pos.Y)
+	zone := w.cfg.SeaZones[zoneID]
+	if zone == nil {
+		return 0
+	}
+	return zone.PirateProbability
+}
+
+// triggerPirates resolves a pirate encounter.
+//
+// The pirates fight the fleet with the combat model. A fleet that wins
+// takes a part of the cargo of the pirates as a prize; a fleet that loses
+// gives up a part of its own cargo and a part of its money.
+func (w *World) triggerPirates(id ecs.ID, f *ecs.FleetComponent) {
+	pos := getPositionComponent(w.ecs, id)
+	if pos == nil {
+		return
+	}
+	pirate := w.spawnPirateFleet(pos.X, pos.Y)
+	if pirate == 0 {
+		return
+	}
+	battle, err := w.StartBattle(pirate, id)
+	if err != nil {
+		w.Log("pirates shadow %s but do not close in", f.Name)
+		w.despawnFleet(pirate)
+		return
+	}
+	w.FightToTheEnd(battle)
+	w.despawnFleet(pirate)
+	pos.Speed = 0
+
+	if battle.Victor == id {
+		prize := w.cfg.Params.StartMoney * 0.02
+		if f.IsPlayer {
+			w.treasury += prize
+			w.Log("%s beats off the pirates and takes %.0f gold in prize", f.Name, prize)
+			w.AddReputation(FactionPlayer, AxisNaval, 1)
+		}
+		w.emit("battle", map[string]any{"fleet": f.Name, "victor": f.Name, "prize": prize})
+		return
+	}
+	// The fleet was beaten: a part of the cargo and a part of the money
+	// go to the pirates.
+	cargo := getCargoComponent(w.ecs, id)
+	lost := 0.0
+	if cargo != nil {
+		for cid, qty := range cargo.Manifest {
+			loss := qty * 0.5
+			cargo.Manifest[cid] = math.Max(0, qty-loss)
+			lost += loss
+		}
+		w.updateCargoUsage(id)
+	}
+	ransom := 0.0
+	if f.IsPlayer {
+		ransom = w.treasury * 0.1
+		w.treasury -= ransom
+	}
+	w.Log("%s is beaten by the pirates: %.1f tons of cargo and %.0f gold lost", f.Name, lost, ransom)
+	w.emit("battle", map[string]any{"fleet": f.Name, "victor": "pirates", "lost": lost})
+}
+
+// pirateShipID returns the hull that the pirates of the world sail.
+//
+// The pirates sail the middle hull of the table, so that they are a threat
+// to a small ship and no threat to a large one.
+func (w *World) pirateShipID() string {
+	if len(w.cfg.ShipOrder) == 0 {
+		return ""
+	}
+	return w.cfg.ShipOrder[len(w.cfg.ShipOrder)/2]
+}
+
+// spawnPirateFleet creates a fleet of pirates at a position.
+func (w *World) spawnPirateFleet(x, y float64) ecs.ID {
+	shipID := w.pirateShipID()
+	ship := w.cfg.Ship(shipID)
+	if ship == nil {
+		return 0
+	}
+	fleetStore := ecs.ComponentArrayOf[ecs.FleetComponent](w.ecs)
+	posStore := ecs.ComponentArrayOf[ecs.PositionComponent](w.ecs)
+	cargoStore := ecs.ComponentArrayOf[ecs.CargoComponent](w.ecs)
+	if fleetStore == nil || posStore == nil || cargoStore == nil {
+		return 0
+	}
+	id := w.ecs.CreateEntity()
+	fleetStore.Set(w.ecs, id, ecs.FleetComponent{
+		ShipID:     shipID,
+		Name:       "Pirates",
+		Owner:      "pirates",
+		HullPoints: ship.HullPoints,
+		Food:       float64(ship.MaxSailors) * ship.FoodPerSailorPerDay * 10,
+		FreshWater: float64(ship.MaxSailors) * ship.WaterPerSailorPerDay * 10,
+		Sailors:    ship.MaxSailors,
+		Loyalty:    60,
+		Morale:     70,
+		Shot:       ship.MaxGuns * 3,
+	})
+	posStore.Set(w.ecs, id, ecs.PositionComponent{X: x, Y: y, ZoneID: w.zoneAt(x, y)})
+	cargoStore.Set(w.ecs, id, ecs.CargoComponent{Manifest: make(map[string]float64, 4)})
+	return id
+}
+
+// despawnFleet removes a fleet from the world.
+//
+// It is used for the pirates, which exist only for the length of one
+// encounter. DestroyEntity detaches every component of the entity, so the
+// storages do not have to be cleared by hand.
+func (w *World) despawnFleet(id ecs.ID) {
+	w.ecs.DestroyEntity(id)
 }
 
 // triggerMutiny resolves a mutiny on a fleet.
