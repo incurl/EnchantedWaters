@@ -127,7 +127,8 @@ So the destination of a row of a patch is
 
     dest(row) = base + 12 * (36 * cell + sub) + 36 * row
 
-and the arithmetic has three consequences that are still open, listed below.
+and the one consequence of that arithmetic that is still open is set out
+below.
 
 ## The one thing that is still open
 
