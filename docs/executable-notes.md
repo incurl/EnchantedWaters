@@ -129,8 +129,10 @@ The record of a cell is compressed. The decoder at 0x46BA reads the record
 as three sub-records. Each sub-record begins with a control byte:
 
 - the low seven bits, when they are 0x78 or more, select one of eight
-  144-byte base patterns of twelve by twelve pixels at `DS:0x6C94`, entry
-  `low - 0x78`;
+  144-byte base patterns of twelve by twelve pixels at `DS:0xB014`, entry
+  `low - 0x78`; the code computes `DS:0x6C94 + low * 144`, so the address
+  in the instruction is the base of the arithmetic and not the first
+  pattern;
 - bit 7 set means that the whole patch is the base pattern and nothing more
   follows;
 - bit 7 clear means that eighteen bytes of a mask follow, and then one
@@ -256,12 +258,54 @@ is about two of the eight points, where the small random change that the
 remake admits to would only move the direction by one. The tables of the
 remake are a reconstruction, and the file of the release is the truth.
 
+## The cell decoder of the world map
+
+The routine at the offset 0x46BA of segment 7775 decodes one cell of the
+world map. It is the key to `WORLDMAP.LZW`, and what it does is now settled
+except for the placement of the patches in a cell.
+
+The base patterns are addressed at 0x4722 and 0x4727:
+
+    0x4722  mov cx, 0x90        ; 144
+    0x4725  imul cx
+    0x4727  add ax, 0x6c94      ; the base of the patterns
+
+The index of the pattern is the low seven bits of the control byte, and the
+control bytes of the base patterns are `0x78` to `0x7F`. So the first
+pattern is at `DS:0x6C94 + 0x78 * 144 = DS:0xB014`, and the eight patterns
+are 144 bytes apart from there. The earlier note that the table was at
+`DS:0x6C94` was wrong by exactly that offset: the address in the code is the
+base of the arithmetic, not the address of the first pattern.
+
+The mask of a patch is eighteen bytes. The loop at 0x4737 runs to 0x12, and
+the pixel loop at 0x47ba shifts the mask and counts to eight before it moves
+on to the next byte of it, so the mask is one continuous bitstream of 144
+bits and not one byte per row of the patch.
+
+The destination of a row of a patch is computed at 0x476E:
+
+    0x476e  mov ax, 0x24        ; 36
+    0x4771  imul word ptr [bp - 0x16]   ; the cell of the group
+    0x4774  add ax, word ptr [bp - 0x14] ; the sub-record
+    0x4777  mov cx, 0x0c
+    0x477a  imul cx             ; times twelve
+    0x477c  add ax, word ptr [bp - 0x30] ; the base of the buffer
+
+so the destination is `base + 12 * (36 * cell + sub)`, and the row advances
+by 0x18 at 0x47d4, on top of the twelve bytes of the pixels themselves. The
+stride of a row is therefore 36 bytes, not 24. The three sub-records of a
+cell are 12 bytes apart, and the decoder reads three of them at 0x47e0 and
+three cells of a group at 0x47f3, with the cells of a group thirty apart in
+the offset table, that is, three rows of the strip apart.
+
+The full working of this decoder, and what is still open in it, is in
+`docs/worldmap-handoff.md`.
+
 ## What is still missing
 
-- The eight base patterns of the cell decoder are filled in at run time and
-  the place where they come from has not been found.
-- The placement of the three twenty-four-pixel patches inside a cell is not
-  settled.
+- The placement of the patches inside a cell is not settled. The stride of a
+  row of the buffer is 36 bytes, and it does not fit a cell of 24 by 24
+  pixels without more work; see `docs/worldmap-handoff.md`.
 - The tile index of a cell, if the map has one at all, is not in
   `WORLDMAP.LZW`; the file holds the picture of the cell and nothing that
   names a tile of a tileset.

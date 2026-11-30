@@ -116,11 +116,12 @@ the table entry and reads through the far pointer `[0x8ce]`/`[0x8d0]`.
 
 A cell record is compressed into three sub-records. Each begins with a
 control byte: a low seven bits value of 0x78 or more picks one of eight
-144-byte base patterns at `DS:0x6C94`; bit 7 set means the whole patch is
-the pattern; bit 7 clear means 18 mask bytes follow, then one literal byte
-per set mask bit. Open sea is a one-byte record (`0xFC` or `0xFD`, base
-patterns 4 and 5). The placement of the three patches in the 24 × 24 cell
-is still open, and so is the origin of the base patterns.
+144-byte base patterns at `DS:0xB014`, because the code computes
+`DS:0x6C94 + low * 144`; bit 7 set means the whole patch is the pattern;
+bit 7 clear means 18 mask bytes follow, then one literal byte per set mask
+bit. Open sea is a one-byte record (`0xFC` or `0xFD`, base patterns 4 and
+5). The placement of the three patches in the 24 × 24 cell is still open,
+and it is written up in `docs/worldmap-handoff.md`.
 
 The 540-byte bitmap at `DS:0xF6C` is not the terrain: it is the explored
 area, cleared by segment 4036 offset `0x66CA` and filled as the fleet
@@ -196,19 +197,15 @@ items of the reference implementation.
 
 ## Still open
 
-1. **The eight base patterns of the cell decoder.** The decoder reads them
-   at `DS:0x6C94`, but the image of the data segment holds ordinary text
-   there, so the program must fill the table at run time. Finding where is
-   the next step, and it would let the whole of `WORLDMAP.LZW` be decoded
-   to pixels.
-2. **The placement of the three patches in a cell.** The decoder adds
-   `12 * (0x24 * outer + sub)` to the destination and writes 12 rows with a
-   stride of 24 bytes; which corner each `sub` belongs to is not settled.
-3. **The graphics of `DATA1.LZW`.** Blocks 2 and 3 are read into the same
+1. **The geometry of a cell of the world map.** The base patterns are found
+   and the mask is settled, so the file decodes; what is left is the
+   placement of the three patches inside a cell. This is written up in
+   `docs/worldmap-handoff.md`, which supersedes the world map items here.
+2. **The graphics of `DATA1.LZW`.** Blocks 2 and 3 are read into the same
    buffer as block 0 and drawn with the same rectangle routine; their
    format has not been worked out. `ZA_DAT.DAT`, `GRAPH.DAT` and
    `PORTMAP.LZW` are unexamined.
-4. **The tile index.** `WORLDMAP.LZW` holds the picture of a cell, not a
+3. **The tile index.** `WORLDMAP.LZW` holds the picture of a cell, not a
    tile number, so the tileset of the big map, if there is one, is
    somewhere else.
 
@@ -238,14 +235,11 @@ authority on the data.
 
 ## A suggested first move for the next session
 
-Find the code that fills the eight base patterns at `DS:0x6C94`. It is the
-last piece of the cell decoder: with the patterns, `WORLDMAP.LZW` can be
-decoded cell by cell into a 2160 × 1080 picture, and that picture is the
-real world map. Compare the result against the 130 port coordinates, which
-are known to be correct, and against the two sea shades `0xFC` and `0xFD`.
+Read the consumer of the cell decoder at the offset 0x496F of segment 7775,
+which copies the decoded buffer to the screen two bytes at a time and adds
+0x78 to the destination after every row. It knows the true width of the
+buffer, and it will settle the one question that the world map still asks:
+the placement of the three patches inside a cell of twenty four pixels.
 
-The patterns are 1,152 bytes, eight blocks of 144. The image of the data
-segment holds ordinary text at that offset, so either the table is written
-at run time or the decoder runs with a different DS; look for a routine
-that writes a run of 0x480 bytes through a pointer, most likely from the
-decoded `WORLDMAP.LZW` itself or from `DATA1.LZW`.
+`docs/worldmap-handoff.md` has the whole of the state of that work, the
+disassembly of the decoder, and the seven steps that follow.
