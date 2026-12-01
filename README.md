@@ -28,6 +28,8 @@ in Go with [Ebitengine](https://ebitengine.org), targeting modern Linux (X11 / W
 | NPC AI fleets with parallel batch evaluation | done |
 | Three-axis reputation (Adventure / Trade / Naval) with titles | done |
 | Table-driven event system with optional Lua scripting | done |
+| **The story of the original game: the logic of its seven scenarios** | done |
+| **The dialogues of the original game, with the choices and the waits** | done |
 | Save / load of the dynamic state only | done |
 | The town of every port, drawn from the tiles of the original game | done |
 | The 128 portraits and the twelve facilities of the original game | done |
