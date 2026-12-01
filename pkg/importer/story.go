@@ -71,9 +71,20 @@ const (
 )
 
 // The sub-codes of the two opcodes that carry the text.
+//
+// The sub-code says what the operand of the instruction means. The two
+// that carry the text name a line of the dialogue, and the two that do
+// not name a number of the story: a condition that the story waits for
+// and a quantity that it keeps.
 const (
+	// storySubCondition is a condition of the story.
+	storySubCondition = 0x14
+	// storySubQuantity is a quantity of the story.
+	storySubQuantity = 0x15
+	// storySubLine is a line of the dialogue.
+	storySubLine = 0x16
+	// storySubSpeaker is the speaker of a line.
 	storySubSpeaker = 0x17
-	storySubText    = 0x14
 )
 
 // StoryScene is one scene of a scenario.
@@ -97,10 +108,47 @@ type StoryInstruction struct {
 	Operand []byte
 }
 
+// Sub returns the sub-code of the instruction.
+//
+// The sub-code is the first operand byte, and it says what the rest of the
+// operand means. It is only meaningful for the opcodes that take an
+// operand at all.
+func (i StoryInstruction) Sub() byte {
+	if len(i.Operand) == 0 {
+		return 0
+	}
+	return i.Operand[0]
+}
+
+// Value returns the number that the operand of the instruction carries.
+//
+// The number is of sixteen bits and big endian, and it is the offset of
+// the entry of a line of the dialogue in the table of the text file, or a
+// number of the story.
+func (i StoryInstruction) Value() int {
+	if len(i.Operand) < 3 {
+		return 0
+	}
+	return int(i.Operand[1])<<8 | int(i.Operand[2])
+}
+
+// LineIndex returns the number of the line of the dialogue that the
+// instruction names.
+//
+// The instruction names the line by the offset of its entry in the table
+// of the text file, and the table holds four byte offsets, so the number
+// of the line is the offset divided by four.
+func (i StoryInstruction) LineIndex() int {
+	return i.Value() / 4
+}
+
 // StoryText is the text of the lines of a scenario.
 //
-// The index of a line is the number that the instructions of the story use.
-type StoryText []string
+// The lines are named by the offset of their entry in the table of the
+// offsets of the text file of the release.
+type StoryText struct {
+	data []byte
+}
 
 // StoryScenario is the whole of one scenario of the release.
 //
@@ -112,7 +160,7 @@ type StoryScenario struct {
 	// Scenes holds the scenes of the scenario.
 	Scenes []StoryScene
 	// Text holds the lines of the dialogue of the scenario.
-	Text StoryText
+	Text *StoryText
 }
 
 // storyOperandLengths holds the number of the operand bytes of every
@@ -155,10 +203,13 @@ func storyOperandLength(opcode byte) int {
 // ReadStoryText reads the text of the dialogues of a scenario.
 //
 // The file is a table of four byte offsets into itself, big endian, and
-// the strings that they point at are the lines of the dialogue. The line
-// that the instructions of the story name by the index 0 is the first of
-// them.
-func ReadStoryText(path string) (StoryText, error) {
+// the strings that they point at are the lines of the dialogue.
+//
+// The instructions of the story name a line by the offset of its entry in
+// that table, and not by the number of the line, so the text keeps the
+// table as it is: the method Line takes the offset and returns the line
+// under it.
+func ReadStoryText(path string) (*StoryText, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("reading %s: %w", path, err)
@@ -167,27 +218,62 @@ func ReadStoryText(path string) (StoryText, error) {
 }
 
 // parseStoryText reads the text of the dialogues out of its bytes.
-func parseStoryText(data []byte) (StoryText, error) {
-	var text StoryText
+func parseStoryText(data []byte) (*StoryText, error) {
+	t := &StoryText{data: data}
+	// The table of the offsets ends with an offset that is past the end of
+	// the file.
 	for i := 0; ; i++ {
 		off := 4 * i
 		if off+4 > len(data) {
 			return nil, fmt.Errorf("the table of the lines ends at %d of %d bytes", off, len(data))
 		}
-		start := binary.BigEndian.Uint32(data[off : off+4])
-		if int(start) >= len(data) {
-			// The table ends with a number that is past the end of the
-			// file, and that is the end of the table.
-			return text, nil
+		if int(binary.BigEndian.Uint32(data[off:off+4])) >= len(data) {
+			return t, nil
 		}
-		end := int(start)
-		for end < len(data) && data[end] != 0 {
-			end++
+	}
+}
+
+// Line returns the line of the dialogue that the given offset names.
+//
+// The offset is the one that the instructions of the story carry: it is
+// the offset of the entry of the line in the table of the offsets of the
+// text file, and the table holds four byte offsets, so the number of the
+// line is the offset divided by four.
+//
+// The result is empty when the offset names no line.
+func (t *StoryText) Line(offset int) string {
+	if t == nil || offset < 0 {
+		return ""
+	}
+	index := offset / 4
+	if 4*index+4 > len(t.data) {
+		return ""
+	}
+	start := int(binary.BigEndian.Uint32(t.data[4*index : 4*index+4]))
+	if start >= len(t.data) {
+		return ""
+	}
+	end := start
+	for end < len(t.data) && t.data[end] != 0 {
+		end++
+	}
+	return string(t.data[start:end])
+}
+
+// Count returns the number of the lines of the dialogue.
+func (t *StoryText) Count() int {
+	if t == nil {
+		return 0
+	}
+	n := 0
+	for {
+		if 4*n+4 > len(t.data) {
+			return n
 		}
-		if end > len(data) {
-			return nil, fmt.Errorf("the line %d runs past the end of the file", i)
+		if int(binary.BigEndian.Uint32(t.data[4*n:4*n+4])) >= len(t.data) {
+			return n
 		}
-		text = append(text, string(data[start:end]))
+		n++
 	}
 }
 
