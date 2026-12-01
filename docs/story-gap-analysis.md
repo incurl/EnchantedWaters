@@ -3,9 +3,14 @@
 This is the state of the story and of the gameplay of this project, written
 down so that a session that ends without a warning leaves a record of it.
 
-The short answer: **the simulation is complete and the story does not
-exist at all.** The game can be played as a trading and sailing
-simulation, and there is nothing in it that tells a story.
+The short answer: **the simulation is complete and the story now runs.**
+The game can be played as a trading and sailing simulation, and the
+story of the original game plays in it as well, with the lines of the
+dialogue, the choices and the waits for the world of the game.
+
+What is left of the story is the glue: the orders that the story gives
+to the world, the objectives that the player is given, and the fame that
+unlocks the chapters.
 
 ## What is there
 
@@ -95,30 +100,49 @@ of the original game. The interface of this project is its own.
 
 ### 6. The logic of the story of the release
 
-**This is now largely recovered.** The importer reads it, in
+**This is now recovered and it runs.** The importer reads it, in
 `pkg/importer/story.go`, and the work is in `docs/story-work-log.md`.
 
 What is read:
 
-- the head of the file of the logic, and the table of its blocks;
+- the head of the file of the logic, and the table of its blocks, which
+  begins at the offset 0x10 of the file;
 - the instruction of the release, which is an opcode byte and a number of
-  operand bytes, and the table of the lengths of the operands;
+  operand bytes, and the table of the lengths of the operands, which the
+  code of the release states for the forty commands of the fourth kind
+  of block;
+- the kind of the block of an instruction, which is the field of the
+  bits 6 and 7 of the opcode, and the two other fields of the opcode;
 - the five opcodes that name a line of the dialogue, and the operand of
   such an instruction, which is the offset of the entry of the line in
   the table of the text file;
-- the conversation of every scene, with the speaker of every sentence.
+- the **choices** of the story, which the instruction with the opcode
+  0x8C and the sub-code 0x09 or 0x0A offers, and the place that the
+  story goes to when the player picks one;
+- the **conditions** of the story, which are the bits of the mask at
+  `DS:0xEE4`, and the **numbers** of the story, which are the places of
+  the table at `DS:0xEEC`;
+- the **branches** of the story, which the third kind of block makes when
+  two numbers of the state differ, and the **jumps**, which the command
+  0xFE makes to a place of the block.
+
+The runner is in `internal/story`, and the window of the conversation is
+in `internal/ui/storypopup.go`. The key T opens it.
+
+The proof of the reading is the test `TestStoryScenarios`: the thousand
+six hundred and twenty lines that the story names are all the lines of
+the file of the dialogue of the importer, and not one of them differs.
+The runner shows two hundred and forty six of them, and every one of
+them is the line that the text of the release holds.
 
 What is not read yet:
 
-- the **commands** of the steps of a scene, that is, which of the choices
-  of a scene is taken and what the story does when it is taken. The
-  conditions of the story are a bit mask at `DS:0xEE4` and the numbers of
-  the story are a table at `DS:0xEEC`, and the routine that fills the
-  latter is at 0x470A.
-
-The proof of the reading is the test `TestStoryScenarios`: the thousand
-two hundred and fifty three lines that the story names are all the lines
-of the file of the dialogue of the importer, and not one of them differs.
+- the **orders to the world** that the fourth kind of block gives. The
+  forty commands of the table at 0x563B are known by their number, and
+  the ones that are known by name are the end of a block (0xF2), the end
+  of a scene (0xFF), the jump (0xFE) and the two that set and clear a
+  number of the story (0xF9 and 0xF8). The other thirty six are orders
+  to the world, and they are not named yet.
 
 ### 6a. What the earlier note said about this
 
