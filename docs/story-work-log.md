@@ -356,6 +356,37 @@ the text looking for the dollar sign, and the letters after it name the
 variable: `n` is the name of the player, `s` the name of the ship, `r` a
 port of a number and `d` a number of the story.
 
+### The sub-codes that name a number and not a line
+
+The sub-codes that name a line of the dialogue are the ones that the test
+of the importer names, and there are twenty four of them. The other two
+that carry three operand bytes are
+
+    0x0C 0x15   a quantity of the story
+    0x0C 0x16   a line of the dialogue
+
+and the sub-code `0x0D` is one that names a number of the story: of the
+sixty nine times that it appears, fifty six of them name a number that is
+too large to be a line, and the values are the large ones, 19468, 24321,
+56330, 59163, 61944 and 61950.
+
+### The loop of the interpreter
+
+The main loop of the interpreter is at the offset 0x5AE9 of the segment
+0x2DFF, and it reads an instruction in three steps:
+
+    0x5aea  call 0x4cc7     the opcode byte
+    0x5af1  call 0x4cc7     the second byte of the opcode
+    0x5af8  call 0x4cdb     the operand, two bytes, big endian
+
+and it stops when the opcode byte is 0xFF.
+
+The two bytes of the opcode are the operation and the sub-code, and the
+operation is the low two bits of the first byte and the sub-code is the
+second byte. The four handlers of the blocks all take the opcode byte
+apart into fields, and the field of the bits two and three is the one
+that says how many operand bytes the instruction has.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to
