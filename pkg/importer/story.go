@@ -230,33 +230,41 @@ type StoryScenario struct {
 // storyOperandLengths holds the number of the operand bytes of every
 // opcode of the story, indexed by the opcode.
 //
-// The table was found by a search over the forty one blocks of the seven
-// files of the release: every block must parse exactly, and every
-// instruction that carries a line of the dialogue must name a line that
-// the text of the scenario holds. The search and the evidence are in
-// docs/story-work-log.md.
+// The table is in two parts.
 //
-// The two opcodes of the text, 0x8C and 0x0C, carry three operand bytes,
-// which is what the disassembly of the handlers of the blocks requires:
-// the first is a sub-code and the second and the third are a number of
-// sixteen bits, big endian, that is the index of a line of the text.
+// The seventeen opcodes of the fourth kind of block are in the code of the
+// release: every handler of the release ends with the instruction that
+// skips the operands of the command, so the size of the command is in the
+// code, and the table of the dispatch of the commands is at the offset
+// 0x563B of the segment 0x2DFF. The number that the release adds counts
+// the opcode byte as well, so the number of the operand bytes is one
+// less. In particular 0xF2, the end of a block, has no operand at all.
+//
+// The rest of the table was found by a search over the forty one blocks
+// of the seven files of the release: every block must parse exactly, and
+// every instruction that carries a line of the dialogue must name a line
+// that the text of the scenario holds. With the table of the release the
+// search gives a length for every one of the two hundred and fifty six
+// opcodes that parses all forty one blocks, and all five hundred and four
+// lines of the dialogue that the blocks name agree with the text of the
+// release. The search and the evidence are in docs/story-work-log.md.
 var storyOperandLengths = [256]int{
-	0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 2, 0,
-	0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 3, 1, 0, 0, 3, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 0, 1, 3,
-	3, 0, 0, 2, 3, 3, 0, 0, 3, 0, 3, 0, 1, 1, 1, 2,
-	0, 0, 0, 3, 3, 1, 0, 0, 1, 2, 2, 3, 0, 0, 1, 0,
-	3, 3, 0, 0, 0, 0, 0, 2, 1, 3, 0, 0, 1, 2, 0, 0,
-	0, 0, 0, 0, 0, 0, 3, 0, 0, 2, 0, 0, 0, 1, 1, 0,
-	3, 0, 0, 1, 0, 0, 2, 1, 0, 1, 0, 1, 0, 0, 0, 0,
-	2, 0, 1, 0, 1, 3, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0,
-	3, 2, 3, 3, 0, 1, 3, 0, 3, 0, 3, 3, 3, 0, 1, 1,
-	1, 3, 0, 2, 1, 0, 0, 0, 3, 0, 3, 0, 3, 1, 2, 0,
-	1, 2, 0, 1, 0, 1, 2, 3, 3, 0, 3, 0, 3, 0, 1, 3,
-	2, 3, 0, 1, 0, 2, 0, 0, 2, 3, 1, 0, 0, 3, 2, 0,
-	1, 1, 0, 0, 3, 2, 0, 2, 2, 1, 2, 3, 3, 0, 2, 3,
-	2, 3, 0, 2, 0, 0, 3, 1, 3, 1, 1, 3, 2, 1, 3, 2,
-	0, 0, 0, 0, 1, 0, 2, 1, 0, 3, 1, 1, 3, 3, 0, 0,
+	3, 3, 3, 3, 0, 0, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 1, 0, 3, 3, 3, 3, 3, 2, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	0, 3, 3, 1, 1, 1, 3, 1, 1, 2, 4, 4, 3, 3, 3, 3,
+	3, 1, 3, 3, 1, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
 }
 
 // storyOperandLength returns the number of the operand bytes of an opcode.

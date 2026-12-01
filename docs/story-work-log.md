@@ -507,6 +507,57 @@ The two that do not parse end with the command `0xF2`, and the last byte
 of the block is the command itself with no operand after it, which the
 search cannot know.
 
+### The opcode is a field, not a number
+
+The handler of the first kind of block, at 0x514E, does not treat the
+opcode as a command. It takes the opcode apart into fields:
+
+    0x5167  mov al, byte ptr [0xbc7e]   the opcode
+    0x516a  and al, 3                    the kind, from 0 to 3
+    0x5171  mov dl, byte ptr [0xbc7e]
+    0x5175  and dl, 0x30
+    0x5178  shr dl, cl                   the field of 0 to 3 of the bits 4 and 5
+    0x517d  mov cl, byte ptr [0xbc7e]
+    0x5181  and cl, 0xc
+    0x5184  shr cl, 1
+    0x5186  shr cl, 1                   the field of 0 to 3 of the bits 2 and 3
+
+and the table of the dispatch on the field of the bits 2 and 3 is at the
+offset 0x51FD of the segment, and it has eight entries.
+
+The four kinds are at 0x514E, 0x534E, 0x5488 and 0x5617, and the last
+of them has a table of sixty four entries at the offset 0x563B.
+
+### The two kinds of operand
+
+The first kind of block reads the sub-code with the call at 0x4CC7, which
+reads one byte, and the number with the call at 0x4CDB, which reads two
+bytes, big endian. The operand is therefore
+
+    the sub-code, one byte
+    the number, two bytes, big endian
+
+and the instruction is three bytes long with its opcode.
+
+The second kind of block reads the sub-code with the call at 0x4CC7 and
+the value with a second call to 0x4CC7, so the value is one byte and the
+instruction is two bytes long with its opcode.
+
+### The four spaces of the numbers of the story
+
+The handler of the second kind passes the field of the bits 4 and 5 and
+the sub-code to the routine at 0x5107, and that routine looks in one of
+four spaces:
+
+    0x511C  the space 0:  si = field * 2 + the word at 0x612
+    0x512B  the space 1:  si = the word of the table at 0x612 that the
+                          field names
+    0x513A  the space 2:  the word at si = 1 << (sub-code and 7)
+    0x5147  the space 3:  the default
+
+The space 2 is a mask of bits, and it is the condition of the story: the
+story waits for a bit of a word to be set.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to
