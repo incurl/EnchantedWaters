@@ -110,6 +110,51 @@ The routine that opens the files of the story is the one at the offset
 The files of the scenario are held at `DS:0x722` and `DS:0x724`, and the
 code that runs the story is the routine at the offset 0x4D18.
 
+### The interpreter of the release
+
+The interpreter of the story is in the segment 0x2DFF, and the parts of it
+that are known:
+
+| Offset | What it does |
+| ------ | ------------ |
+| 0x4CC7 | fetch one byte of the code, the opcode |
+| 0x4CDB | fetch two bytes of the code, a number of sixteen bits, big endian |
+| 0x4D18 | fetch four bytes of the code, a number of thirty two bits, big endian |
+| 0x4FA3 | run the story of one scenario |
+| 0x514E, 0x534E, 0x5488, 0x5617 | the four kinds of block of a scene |
+| 0x595F | read the head of a scene and pick its blocks |
+| 0x5A95 | run one block |
+
+The reader of the head of a scene is at 0x595F. It reads one byte and
+shifts it right six bits, and the value of the top two bits chooses one of
+four kinds of block:
+
+    0x5994  call 0x514E
+    0x599c  call 0x534E
+    0x59a2  call 0x5488
+    0x59a8  call 0x5617
+
+The kind of the block of the first scene of the first file is 0, because
+the first byte of the block is `0x00`, and the kind of the second is 1,
+because the first byte of it is `0x40`.
+
+### The meaning of the two opcodes that are known
+
+The opcode `0x8C` with the operand `0x17` and the opcode `0x0C` with the
+operand `0x14` are both followed by a number of sixteen bits, big endian,
+and the numbers are the indices of the lines of the text of the dialogue.
+
+The first block of the first file begins
+
+    00 06 01 03  ff ff  a3 00 00 08  ff ff ff ff  0f 07 05 80 ...
+
+and the first pair of lines of the story of the scenario 0 is at the offset
+0x37 of the block:
+
+    8c 17 00 00    the speaker, the line 0: |Old Guild Worker|
+    42             something
+    0c 14 00 01    the text, the line 1: I've got a job for you...
+
 ## The steps, and where they stand
 
 | # | The step | The state |
