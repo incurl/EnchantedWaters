@@ -30,6 +30,21 @@ arithmetic:
 | 13915   | 244656      | 48624 | the global data segment           |
 | 16954   | 293280      | 257   | a last, short unit                |
 
+The segment numbers of this table are **decimal**. The disassembly prints
+them in hexadecimal, and the two numberings are the same segments:
+
+| Decimal | Hexadecimal | Decimal | Hexadecimal |
+| ------- | ----------- | ------- | ----------- |
+| 0       | 0x0000      | 11775   | 0x2DFF      |
+| 4036    | 0x0FC4      | 13915   | 0x365B      |
+| 7775    | 0x1E5F      | 16954   | 0x423A      |
+
+The data segment is therefore the segment 0x365B, and the decoder of the
+world map is in the segment 0x1E5F. Mixing the two numberings is easy and
+cost time in this work: a search that uses the decimal number of a segment
+and the hexadecimal offset of another finds nothing and looks like a dead
+end.
+
 The data segment is at paragraph 0x3657. The start-up of segment 0 holds the
 word 0x3657 at the offset 0x3352, and the relocation table has an entry for
 exactly that word, so the value is patched to `load + 0x3657` and later
@@ -260,9 +275,9 @@ remake are a reconstruction, and the file of the release is the truth.
 
 ## The cell decoder of the world map
 
-The routine at the offset 0x46BA of segment 7775 decodes one cell of the
-world map. It is the key to `WORLDMAP.LZW`, and what it does is now settled
-except for the placement of the patches in a cell.
+The routine at the offset 0x46BA of segment 0x1E5F decodes the world map.
+What it does is now settled, and the notes of the earlier sessions about it
+were wrong in one important respect.
 
 The base patterns are addressed at 0x4722 and 0x4727:
 
@@ -298,14 +313,39 @@ cell are 12 bytes apart, and the decoder reads three of them at 0x47e0 and
 three cells of a group at 0x47f3, with the cells of a group thirty apart in
 the offset table, that is, three rows of the strip apart.
 
-The full working of this decoder, and what is still open in it, is in
-`docs/worldmap-handoff.md`.
+### The correction: a cell is one patch, and it is doubled
+
+The stride of 36 bytes is the width of the buffer of the decoder and not
+the width of a cell of the map. The buffer holds a block of three by three
+cells, and each cell of it is one patch of twelve by twelve pixels.
+
+What settles this is not the arithmetic but the data. The release draws a
+marker on every one of its hundred and thirty ports, and the decoded map
+holds a hundred and thirty markers, one on every port and on no other
+pixel. The markers are one pixel of the data, and the picture of the
+release doubles every pixel in both directions, so a marker is a two by two
+block of the picture of 2160 by 1080 pixels.
+
+The picture of the release therefore holds ninety columns of cells of
+twenty four by twenty four pixels and forty five rows of them, and the
+data of a cell is the twelve by twelve pixels that the doubling turns into
+it.
+
+The record of the offset table holds exactly one patch: walking the records
+of all three strips, from the offset of a cell in the table over the
+control byte, the eighteen mask bytes and the literals that the mask calls
+for, ends at the offset of the next cell in the table, for all four
+thousand and fifty cells. The earlier reading, in which a record held
+three patches of the quadrants of a cell of twenty four pixels, is wrong.
+
+The full working of this decoder is in `docs/worldmap-work-log.md`.
 
 ## What is still missing
 
-- The placement of the patches inside a cell is not settled. The stride of a
-  row of the buffer is 36 bytes, and it does not fit a cell of 24 by 24
-  pixels without more work; see `docs/worldmap-handoff.md`.
+- The colour of the map of the release is not in a file of the release:
+  the game builds the palette of the VGA adapter at run time. The format
+  settles only the meaning of the colours, and the picture that this
+  project writes follows that meaning.
 - The tile index of a cell, if the map has one at all, is not in
   `WORLDMAP.LZW`; the file holds the picture of the cell and nothing that
   names a tile of a tileset.

@@ -197,17 +197,18 @@ items of the reference implementation.
 
 ## Still open
 
-1. **The geometry of a cell of the world map.** The base patterns are found
-   and the mask is settled, so the file decodes; what is left is the
-   placement of the three patches inside a cell. This is written up in
-   `docs/worldmap-handoff.md`, which supersedes the world map items here.
-2. **The graphics of `DATA1.LZW`.** Blocks 2 and 3 are read into the same
+1. **The graphics of `DATA1.LZW`.** Blocks 2 and 3 are read into the same
    buffer as block 0 and drawn with the same rectangle routine; their
    format has not been worked out. `ZA_DAT.DAT`, `GRAPH.DAT` and
    `PORTMAP.LZW` are unexamined.
-3. **The tile index.** `WORLDMAP.LZW` holds the picture of a cell, not a
+2. **The tile index.** `WORLDMAP.LZW` holds the picture of a cell, not a
    tile number, so the tileset of the big map, if there is one, is
    somewhere else.
+3. **The palette of the world map.** The colour of the map of the release
+   is built at run time by the game, and the routine that builds it has
+   not been found. The picture that the importer writes follows the
+   meaning of the colours, which the format does settle. This is written
+   up in `docs/worldmap-work-log.md`.
 
 ## Do not trust the second remake's data
 
@@ -235,11 +236,25 @@ authority on the data.
 
 ## A suggested first move for the next session
 
-Read the consumer of the cell decoder at the offset 0x496F of segment 7775,
-which copies the decoded buffer to the screen two bytes at a time and adds
-0x78 to the destination after every row. It knows the true width of the
-buffer, and it will settle the one question that the world map still asks:
-the placement of the three patches inside a cell of twenty four pixels.
+The world map is done: the decoder is in `pkg/importer/worldmap.go`, the
+picture and the coastline are written by the importer, and the tests of
+`pkg/importer/worldmap_test.go` prove the decode against the hundred and
+thirty ports of the release. The whole of that work, including the paths
+that failed, is in `docs/worldmap-work-log.md`.
 
-`docs/worldmap-handoff.md` has the whole of the state of that work, the
-disassembly of the decoder, and the seven steps that follow.
+The next thing worth doing is the **palette of the world map**. The colour
+of the map of the release is built at run time by the game, and the routine
+that builds it has not been found. The places to look are the routine at
+0x6856 of segment 0xFC4, which fills the 768 byte buffer at `DS:0xE12`
+with white and then calls the four routines at 0x6762, 0x67F8, 0x6728 and
+0x66CA, and the routine at 0x156B of segment 0, which sets sixteen colours
+into the VGA DAC.
+
+Two things that this session learned the hard way, and that a new session
+should not have to learn again:
+
+- the segment numbers of the disassembly are hexadecimal, and the table of
+  `docs/executable-notes.md` gives them in decimal; the two numberings are
+  side by side in that document now;
+- a linear disassembly from the start of a segment does not work, because
+  each unit interleaves code and data.

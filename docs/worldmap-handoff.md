@@ -5,6 +5,15 @@ of the original release. It supersedes the world map items of
 `docs/session-handoff.md` and the last section of
 `docs/executable-notes.md`.
 
+> **This document is finished and superseded.**
+> The work that it describes was carried out, and the findings of it are in
+> `docs/worldmap-work-log.md`, which records what was proved and what was
+> tried and failed. The headline of that log is that a cell of the map is
+> **one** patch of twelve by twelve pixels, and that the picture of the
+> release doubles it in both directions. The document below describes the
+> state of the work *before* that finding, and it is kept because it records
+> the reasoning that led to it. Read the work log for the truth.
+
 ## The goal
 
 Decode `WORLDMAP.LZW` of *Uncharted Waters II* exactly, so the remake can use

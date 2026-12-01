@@ -42,8 +42,8 @@ buffer.
 | 2 | Write the strong validation test of the 130 ports | done |
 | 3 | Export `worldmap.png` and wire it into the importer | done |
 | 4 | Replace the guessed `world_terrain.csv` with the real coastline | done |
-| 5 | Correct `docs/executable-notes.md` and `docs/session-handoff.md` | pending |
-| 6 | Build, vet, test, format, validate, screenshot, commit | pending |
+| 5 | Correct `docs/executable-notes.md` and `docs/session-handoff.md` | done |
+| 6 | Build, vet, test, format, validate, screenshot, commit | done |
 
 ## The coastline of the release
 
@@ -327,3 +327,46 @@ release has colours of its own, and they are set by the game when the map
 is drawn. Finding that routine is the work that is left, and it does not
 change the geometry.
 
+
+## The tools, which were lost on every reboot
+
+The disassembler of the last session lived in `/tmp` and was lost with it.
+It is now in the repository, at `tools/disasm/disasm.py`, and it takes the
+path of the executable as an argument, so it works on any machine.
+
+Two things that it taught this session, and that its first version got
+wrong:
+
+- the table of the relocations is at the offset that the header gives at
+  0x18, and not at `e_lfarlc`, which is 0x1E; the size of the table is
+  `0x1c + count * 4` and the table follows the header, so the offset of
+  the table is the size of the header in paragraphs less that size;
+- the segment numbers of the disassembly are hexadecimal, and the table of
+  the notes gives them in decimal. The two tables are side by side in
+  `docs/executable-notes.md` now, so that a search does not mix them.
+
+## What this session settled, in one place
+
+- A cell of the world map is **one** patch of twelve by twelve pixels, and
+  the picture of the release doubles it in both directions, so a cell is
+  twenty four by twenty four pixels of a picture of 2160 by 1080.
+- The record of the offset table holds exactly one patch, and the walk
+  over the records of all three strips ends at the offset of the next
+  cell of the table for all four thousand and fifty cells.
+- The colour 0x00 is the sea and the colour 0x0F is the land, and the
+  colours 0x10 and 0x12 are the markers of the ports.
+- The map holds a hundred and thirty markers, one on every port of the
+  release and on no other pixel.
+- The picture of the map is written by the importer, and so is the
+  coastline, and the coastline is the land of the release and not a guess
+  from the positions of the ports.
+
+## What this session did not settle
+
+- The palette of the map of the release. The game builds it at run time,
+  and the routine that builds it has not been found. The places to look
+  are written up in `docs/session-handoff.md`.
+- Whether the map of the release has colours of its own beyond the
+  sixteen of the game. The decoded map holds a hundred and twenty eight
+  distinct colours, and the game has sixteen, so it has, and they are set
+  when the map is drawn.

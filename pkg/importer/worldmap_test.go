@@ -18,15 +18,6 @@ const releaseDir = "/home/peter/Downloads/Uncharted2"
 // The configuration of this repository, which holds the ports.
 const configDir = "../../assets/config"
 
-// The two colours of the marker of a port in the picture of the release.
-//
-// The release draws the ports in two colours, and the data of the map holds
-// them as the palette indices 0x10 and 0x12.
-const (
-	worldMapMarkerA = 0x10
-	worldMapMarkerB = 0x12
-)
-
 // TestWorldMapPatterns checks the eight base patterns of the cell decoder.
 //
 // The patterns are read out of the data segment of MAIN.EXE, and their
