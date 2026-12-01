@@ -93,7 +93,34 @@ no sign in the original game.
 entries of the menus of the release, which is the shape of the interface
 of the original game. The interface of this project is its own.
 
-### 6. The logic of the story of the release has not been recovered
+### 6. The logic of the story of the release
+
+**This is now largely recovered.** The importer reads it, in
+`pkg/importer/story.go`, and the work is in `docs/story-work-log.md`.
+
+What is read:
+
+- the head of the file of the logic, and the table of its blocks;
+- the instruction of the release, which is an opcode byte and a number of
+  operand bytes, and the table of the lengths of the operands;
+- the five opcodes that name a line of the dialogue, and the operand of
+  such an instruction, which is the offset of the entry of the line in
+  the table of the text file;
+- the conversation of every scene, with the speaker of every sentence.
+
+What is not read yet:
+
+- the **commands** of the steps of a scene, that is, which of the choices
+  of a scene is taken and what the story does when it is taken. The
+  conditions of the story are a bit mask at `DS:0xEE4` and the numbers of
+  the story are a table at `DS:0xEEC`, and the routine that fills the
+  latter is at 0x470A.
+
+The proof of the reading is the test `TestStoryScenarios`: the thousand
+two hundred and fifty three lines that the story names are all the lines
+of the file of the dialogue of the importer, and not one of them differs.
+
+### 6a. What the earlier note said about this
 
 This is the deepest of the gaps and the one that is not a matter of
 plumbing.
@@ -144,6 +171,11 @@ the one that has not been found.
 So the order of the scenes, the condition that each of them waits for and
 the reward that each of them gives are all still in the bytecode of the
 release, and they have to be read out of it before the story can be told.
+
+> **This note was written before the work was done, and the work has
+> settled the two halves.** The text is in the `SNR` files and the logic
+> is in the `SNR*.DAT` files and not in the `EVENT*.DAT` files, and both
+> are now read. See `docs/story-work-log.md`.
 
 **The two halves do fit together, and this is proved.** The bytecode of a
 scene holds the numbers of the lines of the dialogue, and the numbers are
