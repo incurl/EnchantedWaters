@@ -494,6 +494,45 @@ and the end of the block is at 0x56C7, where the code clears the pointer
 of the scene and jumps to 0x5953, which is the instruction that steps to
 the next one.
 
+### The size of the instructions, the second time
+
+The size of an instruction of the fourth kind of block is in the code of
+the release, but it was read wrongly at first. The instruction that skips
+the operands is
+
+    0x5708  add word ptr [0x614], 3
+
+and the number that it adds counts the opcode byte as well, so the number
+of the operand bytes is one less than it. The handlers of the release
+share their tails, and the tail that carries the number says which of the
+commands has that size:
+
+    0x56D4  add word ptr [0x614], 2     one byte of operand
+    0x5708  add word ptr [0x614], 3     two bytes of operand
+    0x5728  add word ptr [0x614], 4     three bytes of operand
+    0x5757  add word ptr [0x614], 6     five bytes of operand
+
+and the handler of the command 0xC8, which the data uses more than any
+other, shows the rule in full:
+
+    0x56fc  push cs
+    0x56fd  call 0x4cdb       read two bytes, big endian
+    0x5700  push cs
+    0x5701  call 0x4db5
+    0x5704  push cs
+    0x5705  call 0x4330
+    0x5708  add word ptr [0x614], 3
+
+The command 0xC8 has two bytes of operand, the opcode and the two bytes
+are three bytes in all.
+
+With the forty sizes of the release as the fixed part of the table, the
+search over the forty one blocks gives a length for every one of the two
+hundred and fifty six opcodes that parses every block of every scenario
+exactly, and all nine hundred and twenty two lines of the dialogue that
+the blocks name agree with the text of the release, and not one of them
+differs.
+
 ### The correction of the table of the lengths
 
 The table of the lengths that the search found was **wrong for the opcodes

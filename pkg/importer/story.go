@@ -136,8 +136,15 @@ var storyTextSubCodes = map[byte]bool{
 //
 // They are the condition that the story waits for and the quantity that it
 // keeps, and their operand is not an index of a line.
+//
+// The list was found by the evidence of the seven scenarios of the release:
+// a sub-code that names a number never names a line of the dialogue in any
+// of them, and the operand of such an instruction is a place in one of the
+// four spaces of the state of the story.
 var storyNumberSubCodes = map[byte]bool{
-	0x15: true, 0x16: true,
+	0x06: true, 0x11: true, 0x12: true, 0x15: true, 0x18: true,
+	0x19: true, 0x4f: true, 0x62: true, 0x8c: true, 0xc7: true,
+	0xd0: true, 0xeb: true, 0xee: true, 0xf0: true,
 }
 
 // StoryScene is one scene of a scenario.
@@ -232,7 +239,7 @@ type StoryScenario struct {
 //
 // The table is in two parts.
 //
-// The seventeen opcodes of the fourth kind of block are in the code of the
+// The forty opcodes of the fourth kind of block are in the code of the
 // release: every handler of the release ends with the instruction that
 // skips the operands of the command, so the size of the command is in the
 // code, and the table of the dispatch of the commands is at the offset
@@ -245,26 +252,27 @@ type StoryScenario struct {
 // every instruction that carries a line of the dialogue must name a line
 // that the text of the scenario holds. With the table of the release the
 // search gives a length for every one of the two hundred and fifty six
-// opcodes that parses all forty one blocks, and all five hundred and four
-// lines of the dialogue that the blocks name agree with the text of the
-// release. The search and the evidence are in docs/story-work-log.md.
+// opcodes that parses all forty one blocks, and all nine hundred and
+// twenty two lines of the dialogue that the blocks name agree with the
+// text of the release. The search and the evidence are in
+// docs/story-work-log.md.
 var storyOperandLengths = [256]int{
-	3, 3, 3, 3, 0, 0, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 1, 0, 3, 3, 3, 3, 3, 2, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	0, 3, 3, 1, 1, 1, 3, 1, 1, 2, 4, 4, 3, 3, 3, 3,
-	3, 1, 3, 3, 1, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	1, 3, 3, 0, 0, 1, 3, 0, 2, 3, 1, 5, 2, 1, 3, 3,
+	4, 1, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 4, 3, 3, 3,
+	3, 3, 2, 2, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 1, 3,
+	0, 0, 0, 3, 1, 3, 3, 3, 0, 2, 3, 1, 2, 3, 2, 1,
 }
 
 // storyOperandLength returns the number of the operand bytes of an opcode.
