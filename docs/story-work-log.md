@@ -444,6 +444,69 @@ before it.
 The release names the speaker of the **first** sentence of a scene after
 it, and the method walks the scene twice for that reason.
 
+### The dispatch table of the commands
+
+The fourth handler of the blocks, the one at 0x5617, has a table of
+sixty four entries at the offset 0x563B of the segment, and the entry is
+picked by the opcode less 0xC0:
+
+    0x5628  sub ax, 0xc0
+    0x562b  cmp ax, 0x3f
+    0x5636  jmp word ptr cs:[bx + 0x563b]
+
+The forty commands that the release knows are the entries that are not
+0x56BB, and the entry 0x56BB is the one that is not handled.
+
+### The size of an instruction, from the release itself
+
+Every handler ends with the instruction that skips the operands:
+
+    0x5333  add word ptr [0x614], ax
+    0x56d4  add word ptr [0x614], 2
+
+and the word at `DS:0x614` is the offset of the instruction in the block.
+So the size of an instruction is in the code of the release, and the
+sizes of the commands of the fourth kind are
+
+    0xC0  1   0xC3  2   0xC4  2   0xC5  2
+    0xC7  2   0xC8  2   0xC9  3   0xCA  5
+    0xCB  5   0xCC  4   0xCD  4   0xD0  4
+    0xD1  2   0xD4  2   0xD9  2   0xDC  4
+    0xF2  1
+
+### The commands that are known by name
+
+| Opcode | What it does |
+| ------ | ------------ |
+| 0xC0 | read a byte and give it to the runtime, and skip two bytes |
+| 0xEB | read a byte and a number, and add the number to the story |
+| 0xFE | **jump**: read a number of sixteen bits and set the offset |
+| 0xF2 | the end of the block |
+| 0xFF | the end of the whole scene |
+
+The jump is at 0x5946:
+
+    0x5947  call 0x4cdb     read two bytes, big endian
+    0x594a  mov word ptr [0x614], ax
+    0x594d  call 0x4d06     move the pointer of the code
+
+and the end of the block is at 0x56C7, where the code clears the pointer
+of the scene and jumps to 0x5953, which is the instruction that steps to
+the next one.
+
+### The correction of the table of the lengths
+
+The table of the lengths that the search found was **wrong for the opcodes
+of the fourth kind**, because the search fitted it to the opcodes of the
+other kinds. The search of this session that starts from the sizes of the
+release gives a table that agrees with the release for every one of the
+seventeen commands whose size the release states, and that parses thirty
+nine of the forty one blocks.
+
+The two that do not parse end with the command `0xF2`, and the last byte
+of the block is the command itself with no operand after it, which the
+search cannot know.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to
