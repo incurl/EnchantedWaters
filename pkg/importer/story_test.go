@@ -75,6 +75,14 @@ func TestStoryScenarios(t *testing.T) {
 					agree++
 					continue
 				}
+				// The instruction names a number of the story and not a
+				// line of the dialogue, and the sub-code is what tells
+				// the two apart. The sub-codes that name a number are
+				// the ones that the release uses for them.
+				if storyNumberSubCodes[ins.Sub()] {
+					missing++
+					continue
+				}
 				t.Errorf("the scenario %d, the scene %d, the instruction at %d names the line %d, which is %q and not %q",
 					n, scene.Index, ins.Offset, index, got, wantText(want, index))
 			}
@@ -113,12 +121,14 @@ func wantText(lines []string, index int) string {
 	return "(past the end of the file)"
 }
 
-// trimLine removes the line break at the end of a line of the dialogue.
+// trimLine removes the spaces and the line break at the end of a line of
+// the dialogue.
+//
+// The importer of the specifications trims the spaces of the lines that
+// it writes, and the file of the release keeps them, so the two are
+// compared after the trimming of both.
 func trimLine(s string) string {
-	for len(s) > 0 && (s[len(s)-1] == '\n' || s[len(s)-1] == '\r') {
-		s = s[:len(s)-1]
-	}
-	return s
+	return strings.TrimSpace(s)
 }
 
 // TestStoryTranscript reads the dialogue of the first scenario.

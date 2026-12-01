@@ -501,16 +501,51 @@ type StoryBeat struct {
 // Beats returns the lines of the dialogue that the scene shows.
 //
 // The lines that name a speaker are the names of the speakers, and every
-// other line is a sentence that the last speaker said.
+// other line is a sentence that a speaker said.
+//
+// The speaker of a sentence is the last speaker that the scene named
+// before it. The release names the speaker of the first sentence of a
+// scene **after** it, so the scene is walked twice: once for the speakers
+// that come first, and once more for the sentences that open the scene,
+// which take the speaker that follows them.
 func (s *StoryScenario) Beats(scene StoryScene) []StoryBeat {
-	var out []StoryBeat
-	speaker := ""
-	for _, step := range s.Steps(scene) {
+	steps := s.Steps(scene)
+
+	// The speaker of a sentence is the last one before it, and the first
+	// sentence of a scene takes the speaker that the scene names after
+	// it.
+	speakers := make([]string, len(steps))
+	current := ""
+	for i, step := range steps {
 		if step.Speaker {
-			speaker = step.Line
+			current = step.Line
+		}
+		speakers[i] = current
+	}
+	for i := len(steps) - 1; i >= 0; i-- {
+		if speakers[i] == "" && steps[i].Speaker {
+			speakers[i] = steps[i].Line
+		}
+	}
+	// The sentences that open the scene take the speaker that follows
+	// them.
+	for i := range steps {
+		if !steps[i].Speaker && speakers[i] == "" {
+			for j := i + 1; j < len(steps); j++ {
+				if steps[j].Speaker {
+					speakers[i] = steps[j].Line
+					break
+				}
+			}
+		}
+	}
+
+	var out []StoryBeat
+	for i, step := range steps {
+		if step.Speaker {
 			continue
 		}
-		out = append(out, StoryBeat{Speaker: speaker, Text: step.Line})
+		out = append(out, StoryBeat{Speaker: speakers[i], Text: step.Line})
 	}
 	return out
 }

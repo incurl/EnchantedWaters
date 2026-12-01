@@ -290,7 +290,7 @@ line and so it names no text.
 | # | The step | The state |
 | - | -------- | -------- |
 | 1 | Find the routine that reads the story | done |
-| 2 | Read the language of the scenes | half done |
+| 2 | Read the language of the scenes | the lines are done, the commands are not |
 | 3 | Model a scene in the importer | done |
 | 4 | Give the player a goal | pending |
 | 5 | Show a conversation | pending |
@@ -434,6 +434,15 @@ times.
 
 So the scene is a conversation, and the speaker of a line is the last
 speaker that the scene named before it.
+
+### The conversation of a scene
+
+The importer gives the conversation of a scene with the method `Beats`,
+and the speaker of a sentence is the last speaker that the scene named
+before it.
+
+The release names the speaker of the **first** sentence of a scene after
+it, and the method walks the scene twice for that reason.
 
 ## The next thing to do
 
