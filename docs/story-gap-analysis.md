@@ -1,0 +1,166 @@
+# What is missing for the story and the gameplay
+
+This is the state of the story and of the gameplay of this project, written
+down so that a session that ends without a warning leaves a record of it.
+
+The short answer: **the simulation is complete and the story does not
+exist at all.** The game can be played as a trading and sailing
+simulation, and there is nothing in it that tells a story.
+
+## What is there
+
+The simulation is finished and well tested. The world ticks the clock,
+the weather, the wind and the currents, the fleets sail and the AI trades,
+the economy of the ports moves, the pirates attack, the crew mutinies,
+the reputation decays and the fame spreads. The map of the world is the
+genuine coastline of the release, and the ports are the ports of the
+release.
+
+The interface is complete as well: the town, the exchange, the shipyard,
+the tavern, the governor, the church, the inn and the sail, with the
+facilities, the supplies, the investments and the bank of the original
+game.
+
+## What is missing, and why
+
+### 1. There is no story system
+
+The whole of `internal/event` is the *sea* event system: the storm, the
+sickness, the mutiny, the pirate and the discovery that a fleet meets on
+its way. The twenty events of `assets/config/events.csv` are the events
+of the original game, and every one of them is a hazard of the sea.
+
+There is no quest, no objective, no chapter and no scene anywhere in the
+code. The search for those words finds nothing but the name of an
+interface of the AI.
+
+### 2. The dialogues of the original game are imported and never read
+
+The importer has recovered the whole of the text of the seven scenarios of
+the release:
+
+| Scenario | Lines |
+| -------- | ----- |
+| 0        | 272   |
+| 1        | 1242  |
+| 2        | 932   |
+| 3        | 561   |
+| 4        | 266   |
+| 5        | 346   |
+| 6        | 971   |
+
+That is four thousand five hundred and ninety nine lines of dialogue, with
+the speakers, the story NPCs of the release and the variables that the
+text refers to:
+
+    $n   460     the name of the player
+    $s    87     the name of the ship
+    $r32   5     the name of a port
+    $d12  20     a number
+
+The only Go code that reads any of it is `Text.Dialogues`, and the only
+call of that function is in the test of it. Nothing in the game shows a
+line of dialogue to the player.
+
+### 3. The story NPCs of the release are imported and never read
+
+`assets/config/original_story_npcs.csv` holds the twenty one characters
+of the story of the release, with the scenario that each of them belongs
+to:
+
+    Butler Marco, Count Morie, Ranajame, Duke of Modena,
+    Professor Mordes, Giovanni Verrazano, Gerard de Jode,
+    Diogo Ribeiro, Olives, Mercator, Manuel I, Carlos I,
+    Suleiman II, Henry VIII, Governor-General, Paula, Sapha,
+    Professor Juliano, Dr. Wolf, Carlotta
+
+The file is loaded into the registry by the importer, and no code reads it.
+The characters of the story are named in the dialogues of the release, so
+the two files belong together: the dialogue says who is speaking, and the
+table of the NPCs says what that character is.
+
+### 4. The named officers of the release are imported and never read
+
+`assets/config/original_characters.csv` holds the hundred and twenty
+officers of the release, each with the name, the age and the nine
+attributes of the original game. The playable `assets/config/characters.csv`
+holds nine generic templates of this project instead, of which there is
+no sign in the original game.
+
+### 5. The menu tree of the release is imported and never read
+
+`assets/config/original_menu.csv` holds the two hundred and seventy
+entries of the menus of the release, which is the shape of the interface
+of the original game. The interface of this project is its own.
+
+### 6. The logic of the story of the release has not been recovered
+
+This is the deepest of the gaps and the one that is not a matter of
+plumbing.
+
+The text of the story is only half of it. A line of dialogue says what a
+character says; it does not say **when** the game shows it, what the
+player must do to make the story move on, and what happens if the player
+does something else. That logic lives in the executable of the release, in
+the code that reads `EVENT0.DAT` to `EVENT2.DAT`, and the routine that
+reads them has not been found yet.
+
+The files of the release that hold it are known:
+
+    EVENT0.DAT   8541 bytes
+    EVENT1.DAT  49059 bytes
+    EVENT2.DAT  49855 bytes
+
+`docs/executable-notes.md` says of them: "The texts of the story are in
+`EVENT*.DAT`, `ITEM.MES` and `NAME.TBL`, and the routine that reads them
+has not been found yet."
+
+So the order of the scenes, the condition that each of them waits for and
+the reward that each of them gives are all still in the executable, and
+they have to be read out of it before the story can be told.
+
+### 7. The story is not told in the interface either
+
+Even with the text in hand, the interface has no way to show a
+conversation. A dialogue line of the release is a speaker and a sentence,
+and the player needs to be able to read it, to answer it and to see the
+scene change. The interface of this project has no screen for that.
+
+## What is missing for the gameplay, as opposed to the story
+
+The gameplay itself is not missing. What is missing is the reason to
+play it: the game has no goal, so it is a sandbox.
+
+The one thing that the original game has and this project has not is the
+**fame that unlocks the story**. The fame of the adventure axis of this
+project exists and decays, and the notes of the code say that it
+"unlocks titles and story events", but there are no story events for it
+to unlock. The hook is there and the thing on the end of the hook is not.
+
+## The order that the work wants
+
+1. **Find the routine that reads `EVENT*.DAT`.** It is the root of
+   everything else: it is the shape of the story, and without it the rest
+   is guesswork. The text of the release gives the clues: the names of
+   the NPCs of the story, the numbers of the dialogue lines and the
+   variables that the text refers to.
+2. **Model the scene.** A scenario is a list of scenes, and a scene is a
+   speaker, a sentence, the condition that shows it and the effect that
+   follows it. The four thousand five hundred and ninety nine lines of
+   the release are the sentences; the executable holds the rest.
+3. **Give the player a goal.** The story system needs a way to say what
+   the player must do, and the fame of the adventure axis is the hook
+   that the original game uses for it.
+4. **Show a conversation.** The interface needs a screen that shows the
+   speaker and the line, and that lets the player answer.
+5. **Use the people of the release.** The twenty one NPCs of the story
+   and the hundred and twenty officers of the release are in the
+   repository and unused.
+
+## What is not missing
+
+The world map is done, and it was the last of the big pieces of the
+groundwork: the coastline is the genuine one, and the ports sit on it.
+The wind and the currents are the genuine ones. The prices of the ports
+come from the release. The palette of the world map is still open, and it
+is a matter of colour and not of play.
