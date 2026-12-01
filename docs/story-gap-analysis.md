@@ -144,9 +144,29 @@ the one that has not been found.
 So the order of the scenes, the condition that each of them waits for and
 the reward that each of them gives are all still in the bytecode of the
 release, and they have to be read out of it before the story can be told.
+
+**The two halves do fit together, and this is proved.** The bytecode of a
+scene holds the numbers of the lines of the dialogue, and the numbers are
+the indices of the table of the `SNR` file. The scene 1 of `EVENT1.DAT`
+holds seventy such numbers, and the first of them are 3, 4, 10, 34 and 56.
+The lines of `SNR1.MES` under those numbers are:
+
+    3   Besides, me thinks there's trouble brewing between the Captain,
+        I mean the Duke,
+    4   I agree. He's had several arguments with that noble, Martinez.
+    10  There's nothing better than a hardy stint at sea to toughen a
+        lad up.
+    34  You must be kidding.
+    56  Righto Cap'n, I mean, Duke, sir.
+
 The bytecode is a small language and the text of the dialogues names the
 variables that it uses, so the two halves fit together: the text says
 what is said and the bytecode says when it is said.
+
+What is left of the work is therefore to read the language of the
+scenes. It is a small one: the first scene of `EVENT1.DAT` runs from the
+offset 10556 to the offset 22276, and its opcodes are of a handful of
+kinds.
 
 ### 7. The story is not told in the interface either
 
