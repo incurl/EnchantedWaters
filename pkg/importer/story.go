@@ -399,15 +399,73 @@ func parseStoryBlock(block []byte) ([]StoryInstruction, error) {
 	return out, nil
 }
 
-// The lines of a scene, in the order in which the game shows them.
+// StoryStep is one step of a scene.
 //
-// The scene is a list of instructions, and most of them name a line of
-// the dialogue. A line that the scene shows is a pair of the speaker and
-// the line itself, and the speaker is empty when the scene does not name
-// one.
+// A step is a command of the story with the line that it acts on. The
+// command is the sub-code of the instruction, and the line is the text of
+// the dialogue that the instruction names.
+type StoryStep struct {
+	// Command is the sub-code of the instruction, and it says what the
+	// story does with the line.
+	Command byte
+	// Line is the line of the dialogue that the instruction names.
+	Line string
+	// Speaker is true when the line is the name of a speaker.
+	//
+	// A line of the dialogue that begins and ends with a bar is the name
+	// of a speaker, and every other line is a sentence.
+	Speaker bool
+}
+
+// IsSpeaker reports whether a line of the dialogue is the name of a
+// speaker.
+//
+// The lines of the release that name a speaker begin and end with a bar,
+// and every other line is a sentence.
+func IsSpeaker(line string) bool {
+	trimmed := trimRight(line)
+	return len(trimmed) > 1 && trimmed[0] == '|' && trimmed[len(trimmed)-1] == '|'
+}
+
+// trimRight removes the line break at the end of a line of the dialogue.
+func trimRight(s string) string {
+	for len(s) > 0 && (s[len(s)-1] == '\n' || s[len(s)-1] == '\r') {
+		s = s[:len(s)-1]
+	}
+	return s
+}
+
+// Steps returns the steps of the scene.
+//
+// The steps are the commands of the scene with the lines that they act on,
+// in the order in which the game runs them. The commands that name no
+// line of the dialogue are left out, because they are the numbers of the
+// story and not its words.
+func (s *StoryScenario) Steps(scene StoryScene) []StoryStep {
+	var out []StoryStep
+	for _, ins := range scene.Instructions {
+		if !ins.NamesLine() {
+			continue
+		}
+		line := trimRight(s.Text.Line(ins.Value()))
+		if line == "" {
+			continue
+		}
+		out = append(out, StoryStep{
+			Command: ins.Sub(),
+			Line:    line,
+			Speaker: IsSpeaker(line),
+		})
+	}
+	return out
+}
+
+// StoryBeat is one line of the dialogue of a scene, with its speaker.
+//
+// The speaker of a line is the last speaker that the scene named before
+// it, so the beats of a scene are the conversation of the scene in order.
 type StoryBeat struct {
-	// Speaker is the name of the speaker of the line, and it is empty
-	// when the scene does not name one.
+	// Speaker is the name of the speaker of the line.
 	Speaker string
 	// Text is the line of the dialogue.
 	Text string
@@ -415,28 +473,17 @@ type StoryBeat struct {
 
 // Beats returns the lines of the dialogue that the scene shows.
 //
-// The instructions are in the order in which the game runs them, and the
-// speaker of a line is the last speaker that the scene named before it,
-// so the beats of a scene are the conversation of the scene in order.
-//
-// The lines that the scene names with the sub-code 0x0D are the numbers
-// of the story and not lines of the dialogue, and they are left out.
+// The lines that name a speaker are the names of the speakers, and every
+// other line is a sentence that the last speaker said.
 func (s *StoryScenario) Beats(scene StoryScene) []StoryBeat {
 	var out []StoryBeat
 	speaker := ""
-	for _, ins := range scene.Instructions {
-		if !ins.NamesLine() {
+	for _, step := range s.Steps(scene) {
+		if step.Speaker {
+			speaker = step.Line
 			continue
 		}
-		line := s.Text.Line(ins.Value())
-		if line == "" {
-			continue
-		}
-		if ins.Opcode == storyOpSpeaker && ins.Sub() == storySubSpeaker {
-			speaker = line
-			continue
-		}
-		out = append(out, StoryBeat{Speaker: speaker, Text: line})
+		out = append(out, StoryBeat{Speaker: speaker, Text: step.Line})
 	}
 	return out
 }
