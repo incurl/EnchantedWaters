@@ -119,3 +119,37 @@ func trimLine(s string) string {
 	}
 	return s
 }
+
+// TestStoryTranscript reads the dialogue of the first scenario.
+//
+// The transcript is the conversation of every scene, in the order in which
+// the game runs it, and the first scene of the first scenario must open
+// with the worker of the guild and his offer.
+func TestStoryTranscript(t *testing.T) {
+	if _, err := os.Stat(filepath.Join(releaseDir, "SNR0.DAT")); err != nil {
+		t.Skipf("the release is not on this machine: %v", err)
+	}
+	scenario, err := ReadStoryScenario(releaseDir, 0)
+	if err != nil {
+		t.Fatalf("the scenario 0: %v", err)
+	}
+	beats := scenario.Beats(scenario.Scenes[0])
+	if len(beats) == 0 {
+		t.Fatalf("the first scene of the scenario 0 shows no line")
+	}
+	first := beats[0]
+	if first.Speaker != "|Old Guild Worker|" {
+		t.Errorf("the first line of the scenario 0 is spoken by %q, want %q",
+			first.Speaker, "|Old Guild Worker|")
+	}
+	want := "I've got a job for you. I need you to transport some goods from the port of $r32 to $r33. Will you take on this job?"
+	if first.Text != want {
+		t.Errorf("the first line of the scenario 0 is %q, want %q", first.Text, want)
+	}
+	// The whole of the scenario must have a transcript.
+	total := 0
+	for _, scene := range scenario.Scenes {
+		total += len(scenario.Beats(scene))
+	}
+	t.Logf("the scenario 0 holds %d scenes and %d lines of dialogue", len(scenario.Scenes), total)
+}

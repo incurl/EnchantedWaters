@@ -398,3 +398,59 @@ func parseStoryBlock(block []byte) ([]StoryInstruction, error) {
 	}
 	return out, nil
 }
+
+// The lines of a scene, in the order in which the game shows them.
+//
+// The scene is a list of instructions, and most of them name a line of
+// the dialogue. A line that the scene shows is a pair of the speaker and
+// the line itself, and the speaker is empty when the scene does not name
+// one.
+type StoryBeat struct {
+	// Speaker is the name of the speaker of the line, and it is empty
+	// when the scene does not name one.
+	Speaker string
+	// Text is the line of the dialogue.
+	Text string
+}
+
+// Beats returns the lines of the dialogue that the scene shows.
+//
+// The instructions are in the order in which the game runs them, and the
+// speaker of a line is the last speaker that the scene named before it,
+// so the beats of a scene are the conversation of the scene in order.
+//
+// The lines that the scene names with the sub-code 0x0D are the numbers
+// of the story and not lines of the dialogue, and they are left out.
+func (s *StoryScenario) Beats(scene StoryScene) []StoryBeat {
+	var out []StoryBeat
+	speaker := ""
+	for _, ins := range scene.Instructions {
+		if !ins.NamesLine() {
+			continue
+		}
+		line := s.Text.Line(ins.Value())
+		if line == "" {
+			continue
+		}
+		if ins.Opcode == storyOpSpeaker && ins.Sub() == storySubSpeaker {
+			speaker = line
+			continue
+		}
+		out = append(out, StoryBeat{Speaker: speaker, Text: line})
+	}
+	return out
+}
+
+// Transcript returns the whole of the dialogue of the scenario, scene by
+// scene.
+//
+// The result is for reading and for the tests, and it is not the story
+// itself: the conditions of the story decide which of the lines are
+// shown, and that is not read yet.
+func (s *StoryScenario) Transcript() [][]StoryBeat {
+	out := make([][]StoryBeat, 0, len(s.Scenes))
+	for _, scene := range s.Scenes {
+		out = append(out, s.Beats(scene))
+	}
+	return out
+}

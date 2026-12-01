@@ -356,6 +356,26 @@ the text looking for the dollar sign, and the letters after it name the
 variable: `n` is the name of the player, `s` the name of the ship, `r` a
 port of a number and `d` a number of the story.
 
+### The sub-code is a command and not a kind of line
+
+The sub-code does **not** say whether the line that the instruction names
+is a speaker or a text: the same sub-code names both. The sub-code is a
+**command** of the story, and the command says what to do with the line.
+
+The evidence is the shape of the scenes. The command `0x0C 0x32` is
+followed by the command `0x8C 0x37` in twenty eight of the thirty times
+that it appears, and the command `0x0C 0x0B` is followed by the command
+`0x05` in fifty of the fifty times that it appears. A command and the
+command that follows it are the two halves of one step of the story.
+
+So the model of a scene is a list of steps, and a step is a command with
+its operand, and the operand of the command that names a line is the
+offset of the entry of the line in the table of the text file.
+
+Whether a line is a speaker is a property of the **text** and not of the
+command: a line that begins and ends with a bar is the name of a speaker,
+and every other line is a sentence.
+
 ### The sub-codes that name a number and not a line
 
 The sub-codes that name a line of the dialogue are the ones that the test
