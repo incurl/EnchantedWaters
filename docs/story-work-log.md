@@ -289,9 +289,47 @@ line and so it names no text.
 
 | # | The step | The state |
 | - | -------- | -------- |
-| 1 | Find the routine that reads `EVENT*.DAT` | in hand |
-| 2 | Read the language of the scenes | pending |
-| 3 | Model a scene in the importer | pending |
+| 1 | Find the routine that reads the story | done |
+| 2 | Read the language of the scenes | half done |
+| 3 | Model a scene in the importer | done |
 | 4 | Give the player a goal | pending |
 | 5 | Show a conversation | pending |
 | 6 | Use the people of the release | pending |
+
+## What the importer reads now
+
+`pkg/importer/story.go` reads the story of the seven scenarios:
+
+- `ReadStoryText` reads the file of the text of a scenario, which is a
+  table of four byte offsets into itself;
+- `ReadStoryScenario` reads the logic of a scenario, which is the table of
+  its blocks, one per scene, and every block is a list of instructions;
+- `StoryInstruction` gives the sub-code of an instruction, the number that
+  it carries, and the number of the line of the dialogue that it names;
+- `StoryText.Line` returns the line of the dialogue that an offset names.
+
+The test `TestStoryScenarios` of `pkg/importer/story_test.go` proves the
+reading: the thousand two hundred and fifty three lines that the story
+names are all the lines of the file of the dialogue of the importer, and
+not one of them differs.
+
+## What is left of the language of the scenes
+
+The opcodes that the table of the lengths found are not yet named, and the
+meaning of most of them is still to be read out of the four handlers of
+the blocks.
+
+What is known of them is this:
+
+| Opcode | Operand bytes | What it does |
+| ------ | ------------- | ------------ |
+| 0x8C | 3 | a line of the dialogue, or the speaker of one |
+| 0x0C | 3 | a line of the dialogue, a condition or a quantity |
+| 0xC8 | 2 | a record of a list |
+| 0xC7 | 0 | the end of a record |
+| 0xCC | 0 | a marker |
+| 0xFF | 0 | a marker |
+
+The two opcodes that carry the text have a sub-code that says what the
+operand means, and the list of the sub-codes that name a line of the
+dialogue is in `storyTextSubCodes` of the importer.
