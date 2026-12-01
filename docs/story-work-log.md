@@ -155,6 +155,65 @@ and the first pair of lines of the story of the scenario 0 is at the offset
     42             something
     0c 14 00 01    the text, the line 1: I've got a job for you...
 
+### The instruction of the release, found by a search
+
+The length of an instruction is not fixed: it is the opcode byte and a
+number of operand bytes, and the number depends on the opcode. The search
+that found the table of the lengths is in the log of this session and it
+uses two things:
+
+- every one of the forty one blocks of the seven files must parse exactly,
+  with no byte left over;
+- every opcode `0x8C` and every opcode `0x0C` must be followed by a number
+  that is a line of the text of the scenario.
+
+The table that the search found, with the two opcodes of the text pinned to
+three operand bytes, gives
+
+    890 lines that are the text of the dialogue
+    487 that are not
+
+and every one of the forty one blocks parses.
+
+The opcodes that the search found are
+
+| Opcode | Operand bytes | What it does |
+| ------ | ------------- | ------------ |
+| 0x8C | 3 | show the line of the speaker |
+| 0x0C | 3 | show the line of the text |
+| 0xC8 | 2 | a record of a list |
+| 0xC7 | 0 | the end of a record |
+| 0xFF | 0 | a marker |
+| 0x42 | 0 | a marker |
+
+The table is a fit of the data and not the reading of the code, and the
+reading of the code is what settles the last of it: the four handlers of
+the blocks, at 0x514E, 0x534E, 0x5488 and 0x5617, all read the opcode byte
+and then take it apart into fields:
+
+    0x516a  and al, 3        ; the operation, the low two bits
+    0x5175  and dl, 0x30     ; the second field, the bits four and five
+    0x5181  and cl, 0x0c     ; the third field, the bits two and three
+
+and the top two bits of the opcode, which are shifted right six bits, are
+the kind of the block.
+
+### The failed paths of this session
+
+- **Looking for the magic `SNDT` in the code.** The game never compares
+  the four bytes: it reads the file without looking at the magic, so the
+  search for a comparison of `0x4E53` and of `0x5444` found nothing. The
+  magic is only there for the tools.
+- **Looking for the file name as an immediate.** The name of the file is
+  at `DS:0x0C38` and the code takes its address with `lea bx, [0xc38]`,
+  and the address of the address is what the search had to look for.
+- **Solving for the length of the instructions with the anchors alone.**
+  The first search that scored only the anchors gave a table in which the
+  opcode `0x0C` had a length of one byte, and that table scored the same
+  as the right one on the anchors and failed on the blocks. Pinning the two
+  opcodes of the text to three operand bytes, and requiring every block to
+  parse, is what makes the answer stable.
+
 ## The steps, and where they stand
 
 | # | The step | The state |
