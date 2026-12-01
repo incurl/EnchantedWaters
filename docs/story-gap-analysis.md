@@ -101,23 +101,52 @@ plumbing.
 The text of the story is only half of it. A line of dialogue says what a
 character says; it does not say **when** the game shows it, what the
 player must do to make the story move on, and what happens if the player
-does something else. That logic lives in the executable of the release, in
-the code that reads `EVENT0.DAT` to `EVENT2.DAT`, and the routine that
-reads them has not been found yet.
+does something else.
 
-The files of the release that hold it are known:
+The two halves are in different files of the release, and the importer has
+already read one of them:
 
-    EVENT0.DAT   8541 bytes
-    EVENT1.DAT  49059 bytes
-    EVENT2.DAT  49855 bytes
+| File | Holds | Recovered |
+| ---- | ----- | --------- |
+| `SNR0.MES` to `SNR6.MES` | the text of the dialogues | yes, all four thousand five hundred and four lines |
+| `EVENT0.DAT` to `EVENT2.DAT` | the logic of the scenes | no |
+
+The `SNR` files hold nothing but text. Each one is a table of four byte
+offsets into itself, and the strings that they point at are the lines of
+the dialogue:
+
+    SNR0.MES   17598 bytes    271 lines
+    SNR1.MES   78095 bytes   1188 lines
+    SNR2.MES   52249 bytes    928 lines
+    SNR3.MES   35989 bytes    550 lines
+    SNR4.MES   19822 bytes    263 lines
+    SNR5.MES   26143 bytes    343 lines
+    SNR6.MES   67034 bytes    961 lines
+
+The `EVENT` files are the other half, and they are the part that is
+missing. The head of each one is a count and the offsets of the scenes:
+
+    EVENT0.DAT    8541 bytes    4 scenes
+    EVENT1.DAT   49059 bytes   20 scenes
+    EVENT2.DAT   62878 bytes   24 scenes
+
+and after that head the file is bytecode, not text. The first scene of
+`EVENT1.DAT` runs from the offset 10556 to the offset 22276, and it holds
+the order of the lines of the scene, the condition that each of them waits
+for and the effect that follows it.
 
 `docs/executable-notes.md` says of them: "The texts of the story are in
 `EVENT*.DAT`, `ITEM.MES` and `NAME.TBL`, and the routine that reads them
-has not been found yet."
+has not been found yet." The text is in the `SNR` files and it is already
+read; the `EVENT` files hold the logic, and the routine that runs them is
+the one that has not been found.
 
 So the order of the scenes, the condition that each of them waits for and
-the reward that each of them gives are all still in the executable, and
-they have to be read out of it before the story can be told.
+the reward that each of them gives are all still in the bytecode of the
+release, and they have to be read out of it before the story can be told.
+The bytecode is a small language and the text of the dialogues names the
+variables that it uses, so the two halves fit together: the text says
+what is said and the bytecode says when it is said.
 
 ### 7. The story is not told in the interface either
 
