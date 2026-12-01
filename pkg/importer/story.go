@@ -141,10 +141,12 @@ var storyTextSubCodes = map[byte]bool{
 // a sub-code that names a number never names a line of the dialogue in any
 // of them, and the operand of such an instruction is a place in one of the
 // four spaces of the state of the story.
+//
+// The list is short, because the numbers of the story are in the opcodes
+// of the first three kinds of block, and only the instructions of the
+// fourth kind that carry the text name a line of the dialogue at all.
 var storyNumberSubCodes = map[byte]bool{
-	0x06: true, 0x11: true, 0x12: true, 0x15: true, 0x18: true,
-	0x19: true, 0x4f: true, 0x62: true, 0x8c: true, 0xc7: true,
-	0xd0: true, 0xeb: true, 0xee: true, 0xf0: true,
+	0xee: true, 0xff: true,
 }
 
 // StoryScene is one scene of a scenario.
@@ -248,27 +250,37 @@ type StoryScenario struct {
 // less. In particular 0xF2, the end of a block, has no operand at all.
 //
 // The rest of the table was found by a search over the forty one blocks
-// of the seven files of the release: every block must parse exactly, and
-// every instruction that carries a line of the dialogue must name a line
-// that the text of the scenario holds. With the table of the release the
-// search gives a length for every one of the two hundred and fifty six
-// opcodes that parses all forty one blocks, and all nine hundred and
-// twenty two lines of the dialogue that the blocks name agree with the
-// text of the release. The search and the evidence are in
-// docs/story-work-log.md.
+// of the seven files of the release, with three conditions:
+//
+//	every block must parse exactly,
+//	every instruction that carries a line of the dialogue must name a
+//	line that the text of the scenario holds,
+//	every jump must go to the start of an instruction.
+//
+// The third condition is the one that settles the table, because the
+// target of a jump is the offset of an instruction in the block of the
+// scene, and no other condition says where the instructions are.
+//
+// With these three conditions the search gives a length for every one of
+// the two hundred and fifty six opcodes that parses all forty one blocks,
+// that sends every one of the one hundred and forty jumps to the start of
+// an instruction, and that makes all one thousand and ninety five lines
+// of the dialogue that the blocks name agree with the text of the
+// release, and not one of them differ. The search and the evidence are
+// in docs/story-work-log.md.
 var storyOperandLengths = [256]int{
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3,
+	1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 6, 6, 3, 3, 3, 3,
+	2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
+	1, 1, 1, 1, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1,
+	2, 2, 2, 2, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3,
+	2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	4, 4, 4, 4, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3,
+	1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
 	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+	2, 2, 2, 2, 5, 5, 5, 5, 1, 1, 1, 1, 2, 2, 2, 2,
+	3, 3, 3, 3, 5, 5, 5, 5, 1, 1, 1, 1, 1, 1, 1, 1,
+	5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4,
+	5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4,
 	1, 3, 3, 0, 0, 1, 3, 0, 2, 3, 1, 5, 2, 1, 3, 3,
 	4, 1, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 4, 3, 3, 3,
 	3, 3, 2, 2, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 1, 3,
@@ -392,9 +404,12 @@ func parseStoryLogic(data []byte, number int) ([]StoryScene, error) {
 		return nil, fmt.Errorf("the code of the scenario begins at %d of %d bytes", codeStart, len(data))
 	}
 	// The table of the blocks ends with a number that is past the end of
-	// the file.
+	// the file. The table begins at the offset 0x10, and the loader of
+	// the release reads the entry of the block that it wants at the
+	// offset 4 plus four times the number of the block, which is the
+	// same place.
 	var offsets []int
-	for i := 0x14; ; i += 4 {
+	for i := 0x10; ; i += 4 {
 		if i+4 > len(data) {
 			return nil, fmt.Errorf("the table of the blocks ends at %d of %d bytes", i, len(data))
 		}

@@ -7,14 +7,44 @@ package importer
 //
 // The evidence for every statement here is in docs/story-work-log.md.
 
-// StoryOpKind says what an instruction of the story does.
+// The kinds of block of the story.
 //
-// The opcode of an instruction is not a command but a field of three parts:
-// the kind of the block from the bits 0 and 1, a field of the bits 2 and
-// 3, and a field of the bits 4 and 5. The four kinds of block are at
-// 0x514E, 0x534E, 0x5488 and 0x5617 in the segment 0x2DFF of the release,
-// and the last of them has a table of sixty four commands at the offset
-// 0x563B.
+// The opcode of an instruction is not a command but a field of three
+// parts: the kind of the block from the bits 6 and 7, a field of the bits
+// 4 and 5, and a field of the bits 2 and 3. The main loop of the release
+// takes the opcode apart at the offset 0x597F of the segment 0x2DFF and
+// sends it to one of four handlers, at 0x514E, 0x534E, 0x5488 and 0x5617.
+const (
+	// storyKindText is the kind of the instructions that carry the text
+	// of the dialogue and the state of the story.
+	storyKindText = 0
+	// storyKindMath is the kind of the instructions that do the
+	// arithmetic of the story.
+	storyKindMath = 1
+	// storyKindBranch is the kind of the instructions that wait for a
+	// condition of the story and branch.
+	storyKindBranch = 2
+	// storyKindCommand is the kind of the instructions that give the
+	// orders to the world.
+	storyKindCommand = 3
+)
+
+// The kinds of the arithmetic of the story.
+//
+// The handler of the second kind chooses the operation with the sub-code
+// of the instruction, at the offset 0x53FC of the segment 0x2DFF.
+const (
+	// storyMathAdd adds.
+	storyMathAdd = 0
+	// storyMathSubtract takes away.
+	storyMathSubtract = 1
+	// storyMathMultiply multiplies.
+	storyMathMultiply = 2
+	// storyMathDivide divides.
+	storyMathDivide = 3
+)
+
+// StoryOpKind says what an instruction of the story does.
 type StoryOpKind int
 
 const (
@@ -26,7 +56,7 @@ const (
 	StoryOpChoice
 	// StoryOpBranch is a jump to another place of the scene.
 	StoryOpBranch
-	// StoryOpEnd is the end of a scene.
+	// StoryOpEnd is the end of a block or of a scene.
 	StoryOpEnd
 	// StoryOpSet is a change that the story makes to a number of its state.
 	StoryOpSet
@@ -36,44 +66,58 @@ const (
 	StoryOpAction
 )
 
+// String returns the name of the kind of an instruction.
+func (k StoryOpKind) String() string {
+	switch k {
+	case StoryOpSpeech:
+		return "speech"
+	case StoryOpChoice:
+		return "choice"
+	case StoryOpBranch:
+		return "branch"
+	case StoryOpEnd:
+		return "end"
+	case StoryOpSet:
+		return "set"
+	case StoryOpWait:
+		return "wait"
+	case StoryOpAction:
+		return "action"
+	}
+	return "unknown"
+}
+
 // StoryOp is the meaning of one instruction of the story.
 type StoryOp struct {
 	// Kind says what the instruction does.
 	Kind StoryOpKind
-	// Command is the number of the command in the table of the kind of the
-	// block of the instruction.
-	//
-	// For the fourth kind of block the command is the opcode less 0xC0,
-	// and for the other kinds it is the field of the bits 2 and 3.
-	Command int
+	// KindOfBlock is the kind of the block of the instruction, from 0 to
+	// 3, and it is the field of the bits 6 and 7 of the opcode.
+	KindOfBlock int
 	// Field is the field of the bits 4 and 5 of the opcode.
 	//
 	// The field says in which of the four spaces of the numbers of the
 	// story the operand of the instruction is to be found.
 	Field int
+	// Command is the command of the instruction.
+	//
+	// For the fourth kind of block the command is the opcode less 0xC0,
+	// and for the other kinds it is the field of the bits 0 and 1.
+	Command int
 	// Sub is the sub-code of the instruction.
 	Sub byte
 	// Value is the number of the operand of the instruction.
 	//
 	// The number is the offset of the entry of a line of the dialogue in
 	// the table of the text of the release when the instruction names a
-	// line, and it is the number of the story when it does not.
+	// line, and it is a number of the story when it does not.
 	Value int
 	// Line is the line of the dialogue that the instruction names, and it
 	// is empty when the instruction names no line.
 	Line string
-	// Number is the number of the story that the instruction names, and it
-	// is minus one when the instruction names no number.
-	//
-	// A number of the story is a place in one of the four spaces of the
-	// state of the story, and the number of the space and the place in it
-	// are in Space and Index.
-	Number int
-	// Space is the space of the state of the story in which the number of
-	// the story is, from 0 to 3.
-	Space int
-	// Index is the place of the number of the story in its space.
-	Index int
+	// Target is the place in the scene that a jump goes to, and it is
+	// minus one when the instruction is no jump.
+	Target int
 }
 
 // StoryNumber is a number of the state of the story.
@@ -126,18 +170,47 @@ func itoa(n int) string {
 	return string(b[i:])
 }
 
-// storyNumberSubCodeSpaces holds the space of each sub-code that names a
-// number of the story.
+// storyKind returns the kind of the block of an instruction.
 //
-// The sub-codes that name a number of the story are the ones whose
-// operand does not name a line of the dialogue in any of the seven
-// scenarios of the release. The evidence is in
-// docs/story-work-log.md.
-var storyNumberSubCodeSpaces = map[byte]int{
-	0x06: 0, 0x11: 0, 0x12: 0, 0x15: 0, 0x18: 0, 0x19: 0,
-	0x4f: 0, 0x62: 0, 0x8c: 0, 0xc7: 0, 0xd0: 0, 0xeb: 0,
-	0xee: 0, 0xf0: 0,
+// The kind is in the two bits of the opcode from 6 to 7.
+func storyKind(opcode byte) int {
+	return int(opcode >> 6)
 }
+
+// storyField returns the field of the bits 4 and 5 of an opcode.
+//
+// The field says in which of the four spaces of the numbers of the story
+// the operand of the instruction is to be found.
+func storyField(opcode byte) int {
+	return int(opcode&0x30) >> 4
+}
+
+// storyCommand returns the command of the bits 0 and 1 of an opcode.
+//
+// The first kind of block uses this field to choose its command, and the
+// other kinds use the field of the bits 2 and 3.
+func storyCommand(opcode byte) int {
+	return int(opcode & 3)
+}
+
+// The commands of the fourth kind of block that the model knows.
+//
+// The table of the sixty four commands is at the offset 0x563B of the
+// segment 0x2DFF of the release, and the command is the opcode less 0xC0,
+// but the opcodes themselves are written here, because the model compares
+// them with the opcode of an instruction.
+const (
+	// storyCmdEndBlock ends a block of a scene.
+	storyCmdEndBlock = 0xf2
+	// storyCmdEndScene ends a scene.
+	storyCmdEndScene = 0xff
+	// storyCmdJump jumps to another place of the scene.
+	storyCmdJump = 0xfe
+	// storyCmdClearNumber clears a number of the story.
+	storyCmdClearNumber = 0xf8
+	// storyCmdSetNumber sets a number of the story.
+	storyCmdSetNumber = 0xf9
+)
 
 // Classify gives the meaning of an instruction of the story.
 //
@@ -145,22 +218,16 @@ var storyNumberSubCodeSpaces = map[byte]int{
 // the text is empty when the instruction names no line.
 func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 	op := StoryOp{
-		Kind:    StoryOpUnknown,
-		Command: int(ins.Opcode&0x3f) >> 2,
-		Field:   int(ins.Opcode&0x30) >> 4,
-		Sub:     ins.Sub(),
-		Value:   ins.Value(),
-		Number:  -1,
+		Kind:        StoryOpUnknown,
+		KindOfBlock: storyKind(ins.Opcode),
+		Field:       storyField(ins.Opcode),
+		Command:     storyCommand(ins.Opcode),
+		Sub:         ins.Sub(),
+		Value:       ins.Value(),
+		Target:      -1,
 	}
 
-	// The fourth kind of block has its own table of sixty four commands,
-	// and the command is the opcode less 0xC0.
-	if ins.Opcode >= 0xc0 {
-		op.Command = int(ins.Opcode) - 0xc0
-	}
-
-	// The instructions of the kinds 0, 1 and 2 that carry a text name a
-	// line of the dialogue.
+	// The instructions that carry the text name a line of the dialogue.
 	if ins.NamesLine() {
 		op.Line = s.Text.Line(ins.Value())
 		if op.Line != "" {
@@ -169,15 +236,59 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 		}
 		// The operand names no line, so it is a number of the story.
 		op.Kind = StoryOpSet
+		return op
 	}
 
-	// The sub-codes that name a number of the story.
-	if space, ok := storyNumberSubCodeSpaces[op.Sub]; ok && ins.Opcode < 0xc0 {
+	switch op.KindOfBlock {
+	case storyKindMath:
+		// The arithmetic of the story works on the numbers of its state.
 		op.Kind = StoryOpSet
-		op.Space = space
-		op.Index = op.Value
-		op.Number = op.Value
+	case storyKindBranch:
+		// The third kind waits for a condition and branches.
+		op.Kind = StoryOpWait
+		op.Target = ins.BranchTarget()
+	case storyKindCommand:
+		switch ins.Opcode {
+		case storyCmdEndBlock, storyCmdEndScene:
+			op.Kind = StoryOpEnd
+		case storyCmdJump:
+			op.Kind = StoryOpBranch
+			op.Target = ins.Jump()
+		case storyCmdClearNumber, storyCmdSetNumber:
+			op.Kind = StoryOpSet
+		default:
+			op.Kind = StoryOpAction
+		}
 	}
 
 	return op
+}
+
+// Jump returns the place in the scene that a jump goes to.
+//
+// The jump is the command 0xFE of the fourth kind of block, and the
+// release sets the offset of the instruction to the number of the
+// operand, so the number is the offset of the place in the block of the
+// scene.
+//
+// The result is minus one when the instruction is no jump.
+func (i StoryInstruction) Jump() int {
+	if i.Opcode != 0xfe || len(i.Operand) < 2 {
+		return -1
+	}
+	return int(i.Operand[0])<<8 | int(i.Operand[1])
+}
+
+// BranchTarget returns the place in the scene that a branch goes to.
+//
+// The branch is the third kind of block, and the release reads the number
+// of the target with the call at 0x4CDB, which reads two bytes, big
+// endian.
+//
+// The result is minus one when the instruction is no branch.
+func (i StoryInstruction) BranchTarget() int {
+	if storyKind(i.Opcode) != storyKindBranch || len(i.Operand) < 2 {
+		return -1
+	}
+	return int(i.Operand[len(i.Operand)-2])<<8 | int(i.Operand[len(i.Operand)-1])
 }

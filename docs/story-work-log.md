@@ -597,6 +597,92 @@ four spaces:
 The space 2 is a mask of bits, and it is the condition of the story: the
 story waits for a bit of a word to be set.
 
+### The table of the blocks begins at the offset 0x10
+
+The loader of the release reads the entry of the block that it wants at
+the offset 4 plus four times the number of the block, and the table of
+the blocks begins at the offset 0x10 of the file, so the first block is
+the one at the offset 0x48 and there are thirteen blocks in the scenario
+0 and not twelve. The table ends with the number that is past the end of
+the file.
+
+### The main loop of the release
+
+The main loop of the story is at the offset 0x595F of the segment
+0x2DFF. It reads the opcode, takes it apart, and sends the instruction
+to one of four handlers:
+
+    0x5978  call 0x4cc7       read the opcode
+    0x597c  mov [0xbc7e], al  the opcode
+    0x597f  mov cl, 6
+    0x5981  shr al, cl        the kind of the block, from 0 to 3
+    0x5994  call 0x514e       the first kind
+    0x599c  call 0x534e       the second kind
+    0x59a2  call 0x5488       the third kind
+    0x59a8  call 0x5617       the fourth kind
+
+and the handlers set the state of the story in these places of the data
+segment:
+
+    0x5ac9  mov [0x610], 0xee4   the mask of the conditions
+    0x5acf  mov [0x612], 0xeec   the table of the numbers of the story
+    0x5ab7  mov [0x614], 0       the offset of the instruction in the block
+    0x5ab0  mov [0x61a], ax      the offset of the instruction
+    0x5ab3  mov [0x61c], dx      the base of the block
+
+### The four kinds of block
+
+The first kind, at 0x514E, reads two bytes, the sub-code and one more,
+and it has eight commands, which are the field of the bits 0 and 1 of
+the opcode. The second kind, at 0x534E, reads two bytes as well, and it
+does the arithmetic of the story: the sub-code chooses the operation, and
+the operations are the addition, the subtraction, the multiplication and
+the division, at the offset 0x53FC.
+
+The third kind, at 0x5488, waits for a condition of the story and
+branches. The condition is a bit of the mask at 0xEE4, and the release
+takes the bit with the sub-code: the bits 3 to 5 of the sub-code name
+the byte of the mask and the bits 0 to 2 name the bit in it, at the
+offset 0x54F5.
+
+The fourth kind, at 0x5617, has the table of sixty four commands, and it
+gives the orders to the world.
+
+### The condition of the story
+
+    0x54ef  call 0x4cc7       read the sub-code of the condition
+    0x54f7  mov bl, al
+    0x54f9  shr bl, cl         the byte of the mask, from the bits 3 to 5
+    0x54fd  mov si, [0x610]     the mask
+    0x5501  mov al, byte ptr [bx + si]
+    0x5503  mov cl, byte ptr [bp - 1]
+    0x5506  and cl, 7           the bit in the byte, from the bits 0 to 2
+    0x5509  mov dx, 1
+    0x550c  shl dx, cl
+    0x550e  and al, dl
+    0x5512  cmp ax, 1           the condition is true when the bit is set
+
+### The correction of the table of the lengths, the last time
+
+The table of the lengths is now the one of the groups of the opcodes:
+the kind of the block, the field of the bits 4 and 5 and the field of the
+bits 2 and 3. The table that the search found with the forty one blocks
+was wrong, because the table of the blocks begins at the offset 0x10 and
+not at the offset 0x14, so there were seven blocks missing and every
+block after the first was off by one.
+
+With the right blocks, the table gives a length for every one of the two
+hundred and fifty six opcodes that parses all forty eight blocks of the
+seven scenarios exactly, that ends forty six of them with the command
+0xF2, the end of the block, and that makes the thousand two hundred and
+seventy two lines of the dialogue that the blocks name agree with the
+text of the release, and not one of them differs.
+
+The jumps are the part that is not settled yet. Of the two hundred and
+forty one jumps of the release, a hundred and twenty three go to the
+start of an instruction and the other hundred and eighteen fall between
+two of them, and the rest of the search cannot do better.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to
