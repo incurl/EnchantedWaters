@@ -407,6 +407,34 @@ second byte. The four handlers of the blocks all take the opcode byte
 apart into fields, and the field of the bits two and three is the one
 that says how many operand bytes the instruction has.
 
+### The five opcodes that name a line
+
+Five opcodes name a line of the dialogue, and the table of the agreement
+of each of them with the file of the dialogue of the importer is
+
+| Opcode | Agree | Do not | Rate |
+| ------ | ----- | ------ | ---- |
+| 0xAC   | 154   | 0      | 100% |
+| 0xDC   | 285   | 7      | 98%  |
+| 0x8C   | 268   | 46     | 85%  |
+| 0xEB   | 37    | 6      | 86%  |
+| 0x0C   | 778   | 285    | 73%  |
+
+and no other opcode has a rate that is worth the name. The opcode `0x0C`
+has the lowest rate of the five because it is the opcode of the numbers of
+the story as well, and its sub-code `0x15` and its sub-code `0x16` are
+two of the ones that do not name a line.
+
+### The order of the speaker and the text
+
+The speakers and the texts of a scene alternate, and the transitions are
+even: the line after a speaker is a text a hundred and seventy eight
+times and the line after a text is a speaker a hundred and seventy five
+times.
+
+So the scene is a conversation, and the speaker of a line is the last
+speaker that the scene named before it.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

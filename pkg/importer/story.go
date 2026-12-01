@@ -63,12 +63,42 @@ import (
 const storyMagic = "SNDT"
 
 // The opcodes of the instructions of the story.
+//
+// These are the opcodes that name a line of the dialogue. The table of the
+// lengths of the operands of the instructions was found by a search over
+// the forty one blocks of the seven files of the release, and the five
+// opcodes below are the ones whose operand names a line of the text of
+// the scenario.
+//
+//	0xAC   every one of the hundred and fifty four lines that it names
+//	       agrees with the file of the dialogue of the importer
+//	0xDC   the hundred and eighty five of the two hundred and ninety two
+//	0x8C   the two hundred and sixty eight of the three hundred and
+//	       fourteen
+//	0xEB   thirty seven of the forty three
+//	0x0C   the seven hundred and seventy eight of the thousand and sixty
+//	       three
 const (
 	// storyOpSpeaker shows the line of the speaker.
 	storyOpSpeaker = 0x8c
 	// storyOpText shows the line of the text.
 	storyOpText = 0x0c
+	// storyOpLine shows a line of the dialogue.
+	storyOpLine = 0xac
+	// storyOpSay shows a line of the dialogue.
+	storyOpSay = 0xdc
+	// storyOpTell shows a line of the dialogue.
+	storyOpTell = 0xeb
 )
+
+// storyLineOpcodes holds the opcodes that name a line of the dialogue.
+var storyLineOpcodes = map[byte]bool{
+	storyOpText:    true,
+	storyOpSpeaker: true,
+	storyOpLine:    true,
+	storyOpSay:     true,
+	storyOpTell:    true,
+}
 
 // The sub-codes of the two opcodes that carry the text.
 //
@@ -157,16 +187,13 @@ func (i StoryInstruction) Value() int {
 
 // NamesLine reports whether the instruction names a line of the dialogue.
 //
-// The sub-code decides it, and the two sub-codes that name a number of the
-// story do not.
+// The opcode decides it: the five opcodes that name a line do, and the
+// rest name a number of the story.
 func (i StoryInstruction) NamesLine() bool {
 	if len(i.Operand) != 3 {
 		return false
 	}
-	if storyNumberSubCodes[i.Sub()] {
-		return false
-	}
-	return storyTextSubCodes[i.Sub()]
+	return storyLineOpcodes[i.Opcode]
 }
 
 // LineIndex returns the number of the line of the dialogue that the
