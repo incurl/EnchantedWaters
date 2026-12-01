@@ -57,15 +57,16 @@ func TestStoryScenarios(t *testing.T) {
 		// the specifications reads them.
 		want := readDialogueLines(t, n)
 
-		lines, agree := 0, 0
+		lines, agree, missing := 0, 0, 0
 		for _, scene := range scenario.Scenes {
 			for _, ins := range scene.Instructions {
-				if !ins.carriesText() {
+				if !ins.NamesLine() {
 					continue
 				}
 				lines++
 				got := trimLine(scenario.Text.Line(ins.Value()))
 				if got == "" {
+					missing++
 					continue
 				}
 				index := ins.LineIndex()
@@ -77,23 +78,9 @@ func TestStoryScenarios(t *testing.T) {
 					n, scene.Index, ins.Offset, index, got, wantText(want, index))
 			}
 		}
-		t.Logf("the scenario %d holds %d scenes and %d lines of dialogue, and %d of them agree with the file of the importer",
-			n, len(scenario.Scenes), lines, agree)
+		t.Logf("the scenario %d holds %d scenes and %d lines of dialogue, %d of them agree with the file of the importer and %d name no line",
+			n, len(scenario.Scenes), lines, agree, missing)
 	}
-}
-
-// carriesText reports whether the instruction names a line of the dialogue.
-func (i StoryInstruction) carriesText() bool {
-	if len(i.Operand) != 3 {
-		return false
-	}
-	switch i.Opcode {
-	case storyOpText:
-		return i.Sub() == storySubLine
-	case storyOpSpeaker:
-		return i.Sub() == storySubSpeaker
-	}
-	return false
 }
 
 // readDialogueLines reads the lines of the dialogue of a scenario out of

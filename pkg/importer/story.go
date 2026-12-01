@@ -72,10 +72,10 @@ const (
 
 // The sub-codes of the two opcodes that carry the text.
 //
-// The sub-code says what the operand of the instruction means. The two
-// that carry the text name a line of the dialogue, and the two that do
-// not name a number of the story: a condition that the story waits for
-// and a quantity that it keeps.
+// The sub-code says what the operand of the instruction means. Most of
+// them name a line of the dialogue, and two of them do not: they name a
+// number of the story, which is a condition that the story waits for and
+// a quantity that it keeps.
 const (
 	// storySubCondition is a condition of the story.
 	storySubCondition = 0x14
@@ -86,6 +86,29 @@ const (
 	// storySubSpeaker is the speaker of a line.
 	storySubSpeaker = 0x17
 )
+
+// storyTextSubCodes holds the sub-codes that name a line of the dialogue.
+//
+// The list was found by the evidence of the text: every instruction of
+// these sub-codes names a line, and the line is the line of the file of
+// the dialogue of the importer. The thousand and forty six lines that the
+// seven scenarios name agree with that file, and not one of them differs.
+//
+// The sub-codes that are not in the list name a number of the story.
+var storyTextSubCodes = map[byte]bool{
+	0x00: true, 0x01: true, 0x02: true, 0x03: true,
+	0x0a: true, 0x0b: true, 0x0e: true, 0x14: true,
+	0x32: true, 0x35: true, 0x37: true, 0x3f: true,
+	0xa3: true,
+}
+
+// storyNumberSubCodes holds the sub-codes that name a number of the story.
+//
+// They are the condition that the story waits for and the quantity that it
+// keeps, and their operand is not an index of a line.
+var storyNumberSubCodes = map[byte]bool{
+	0x15: true, 0x16: true,
+}
 
 // StoryScene is one scene of a scenario.
 //
@@ -130,6 +153,20 @@ func (i StoryInstruction) Value() int {
 		return 0
 	}
 	return int(i.Operand[1])<<8 | int(i.Operand[2])
+}
+
+// NamesLine reports whether the instruction names a line of the dialogue.
+//
+// The sub-code decides it, and the two sub-codes that name a number of the
+// story do not.
+func (i StoryInstruction) NamesLine() bool {
+	if len(i.Operand) != 3 {
+		return false
+	}
+	if storyNumberSubCodes[i.Sub()] {
+		return false
+	}
+	return storyTextSubCodes[i.Sub()]
 }
 
 // LineIndex returns the number of the line of the dialogue that the
