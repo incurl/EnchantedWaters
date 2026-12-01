@@ -133,17 +133,35 @@ func (s *StoryPopup) Draw(c *render.Canvas) {
 		return
 	}
 
-	y := top + 12
+	y := top + 10
 	if s.line.Speaker != "" {
-		render.DrawText(c, s.line.Speaker, left+12, y, storySpeakerColour)
-		y += 14
+		render.DrawText(c, speakerName(s.line.Speaker), left+12, y, storySpeakerColour)
+		y += 13
 	}
 	// The line of the dialogue may be long, so it is broken into the
 	// lines that fit in the window.
-	for _, part := range wrapText(s.line.Text, c.TextWidth(""), (right-left-24)/6) {
+	for _, part := range wrapText(s.line.Text, right-left-24) {
+		if y > top+boxHeight-14 {
+			break
+		}
 		render.DrawText(c, part, left+12, y, storyTextColour)
-		y += 12
+		y += 11
 	}
+}
+
+// speakerName gives the name of a speaker without the bars.
+//
+// The lines of the release that name a speaker begin and end with a bar,
+// and the game shows the name and not the bars.
+func speakerName(line string) string {
+	name := line
+	if len(name) > 0 && name[0] == '|' {
+		name = name[1:]
+	}
+	if len(name) > 0 && name[len(name)-1] == '|' {
+		name = name[:len(name)-1]
+	}
+	return name
 }
 
 // drawChoices draws the choices that the story offers.
@@ -163,22 +181,62 @@ func (s *StoryPopup) drawChoices(c *render.Canvas, x, y int) {
 // wrapText breaks a line of the dialogue into the lines that fit in a
 // width of the given number of pixels.
 //
-// The width of a character of the font of the game is six pixels, and the
-// width that is given is in characters.
-func wrapText(s string, _, chars int) []string {
-	if chars <= 0 {
+// The words are kept whole, and a word that is too long for the width is
+// broken in the middle.
+func wrapText(s string, width int) []string {
+	if width <= 0 {
 		return []string{s}
 	}
 	var out []string
 	for _, paragraph := range splitLines(s) {
-		for len(paragraph) > chars {
-			out = append(out, paragraph[:chars])
-			paragraph = paragraph[chars:]
+		line := ""
+		for _, word := range splitWords(paragraph) {
+			candidate := word
+			if line != "" {
+				candidate = line + " " + word
+			}
+			if render.TextWidth(candidate) <= width {
+				line = candidate
+				continue
+			}
+			if line != "" {
+				out = append(out, line)
+				line = ""
+			}
+			for render.TextWidth(word) > width {
+				// The word is too long for the width, and it is
+				// broken in the middle.
+				split := 1
+				for render.TextWidth(word[:split+1]) <= width {
+					split++
+				}
+				out = append(out, word[:split])
+				word = word[split:]
+			}
+			line = word
 		}
-		out = append(out, paragraph)
+		out = append(out, line)
 	}
 	if len(out) == 0 {
 		out = append(out, "")
+	}
+	return out
+}
+
+// splitWords breaks a text at the spaces that it holds.
+func splitWords(s string) []string {
+	var out []string
+	start := 0
+	for i := 0; i < len(s); i++ {
+		if s[i] == ' ' {
+			if i > start {
+				out = append(out, s[start:i])
+			}
+			start = i + 1
+		}
+	}
+	if start < len(s) {
+		out = append(out, s[start:])
 	}
 	return out
 }
