@@ -107,6 +107,18 @@ func Run(opts Options, log Logger) (*Result, error) {
 		result.Problems = append(result.Problems, p)
 		log.Problem("%s", p)
 	}
+
+	// --- the world map of the original game ---
+	//
+	// The world map is a picture of its own, and it needs the executable
+	// of the release for the eight base patterns of the decoder, which
+	// live in its data segment and not in a file of the release.
+	mapFiles, mapProblems := ExportWorldMapFile(opts.RawDir, spritesDir(opts), log)
+	result.Files = append(result.Files, mapFiles...)
+	for _, p := range mapProblems {
+		result.Problems = append(result.Problems, p)
+		log.Problem("%s", p)
+	}
 	return result, nil
 }
 

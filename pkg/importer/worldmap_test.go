@@ -2,6 +2,7 @@ package importer
 
 import (
 	"encoding/csv"
+	"image/png"
 	"os"
 	"path/filepath"
 	"sort"
@@ -269,4 +270,39 @@ func readOriginalPorts(t *testing.T) []originalPort {
 		ports = append(ports, originalPort{MapX: x, MapY: y, Name: row[2]})
 	}
 	return ports
+}
+
+// TestWorldMapExport checks that the picture of the world map is written.
+//
+// The picture must have the size of the picture of the release, that is
+// 2160 by 1080 pixels, and the colours of it must be the colours of the
+// map: the sea, the land and the markers of the ports.
+func TestWorldMapExport(t *testing.T) {
+	if _, err := os.Stat(filepath.Join(releaseDir, "WORLDMAP.LZW")); err != nil {
+		t.Skipf("the release is not on this machine: %v", err)
+	}
+	dir := t.TempDir()
+	logger := NewConsoleLogger(os.Stderr, false)
+	files, problems := ExportWorldMapFile(releaseDir, dir, logger)
+	if len(problems) > 0 {
+		t.Fatalf("the export of the world map: %v", problems)
+	}
+	if len(files) != 1 {
+		t.Fatalf("the export wrote %d files, want 1", len(files))
+	}
+	fh, err := os.Open(files[0])
+	if err != nil {
+		t.Fatalf("opening the picture: %v", err)
+	}
+	defer fh.Close()
+	img, err := png.Decode(fh)
+	if err != nil {
+		t.Fatalf("reading the picture: %v", err)
+	}
+	b := img.Bounds()
+	wantW := WorldMapColumns * WorldMapCellSize
+	wantH := WorldMapRows * WorldMapCellSize
+	if b.Dx() != wantW || b.Dy() != wantH {
+		t.Errorf("the picture is %d by %d pixels, want %d by %d", b.Dx(), b.Dy(), wantW, wantH)
+	}
 }

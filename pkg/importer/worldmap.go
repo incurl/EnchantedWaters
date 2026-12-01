@@ -333,11 +333,35 @@ func (m *WorldMap) decodeCell(rec []byte) (WorldMapCell, int, error) {
 	return cell, p, nil
 }
 
+// ExportWorldMapFile decodes the world map and writes it as a picture.
+//
+// The function needs the executable of the release, because the eight base
+// patterns of the decoder live in its data segment and not in a file of the
+// release. The picture is written as a PNG into the directory of the
+// pictures.
+//
+// The function returns the paths of the written files and the problems that
+// stopped it, in the manner of the other exporters.
+func ExportWorldMapFile(rawDir, outDir string, log Logger) (files, problems []string) {
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		return nil, []string{fmt.Sprintf("create %s: %v", outDir, err)}
+	}
+	mainEXE, err := os.ReadFile(filepath.Join(rawDir, "MAIN.EXE"))
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the world map: %v", err)}
+	}
+	path, err := ExportWorldMap(rawDir, outDir, mainEXE, log)
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the world map: %v", err)}
+	}
+	return []string{path}, nil
+}
+
 // ExportWorldMap decodes the world map and writes it as a picture.
 //
 // The function needs the palette of the original game, and it writes the
 // picture as a PNG.
-func ExportWorldMap(rawDir, outDir string, mainEXE []byte, pal *Palette, log Logger) (string, error) {
+func ExportWorldMap(rawDir, outDir string, mainEXE []byte, log Logger) (string, error) {
 	data, err := os.ReadFile(filepath.Join(rawDir, "WORLDMAP.LZW"))
 	if err != nil {
 		return "", fmt.Errorf("reading WORLDMAP.LZW: %w", err)
@@ -352,12 +376,7 @@ func ExportWorldMap(rawDir, outDir string, mainEXE []byte, pal *Palette, log Log
 	}
 	img := image.NewPaletted(
 		image.Rect(0, 0, WorldMapColumns*WorldMapCellSize, WorldMapRows*WorldMapCellSize),
-		make(color.Palette, 256))
-	if pal != nil {
-		for i := 0; i < len(pal.Colors) && i < len(img.Palette); i++ {
-			img.Palette[i] = pal.Colors[i]
-		}
-	}
+		worldMapPalette(m))
 	// The cells of the data are twelve by twelve pixels, and the picture
 	// of the release doubles them in both directions, so a cell covers
 	// twenty four by twenty four pixels of the picture.
@@ -387,7 +406,116 @@ func ExportWorldMap(rawDir, outDir string, mainEXE []byte, pal *Palette, log Log
 		return "", err
 	}
 	log.Info("the world map: %d cells of %d by %d pixels, %d by %d pixels in all",
-		len(m.Cells), WorldMapCellSize, WorldMapCellSize,
+		len(m.Cells), WorldMapPatchSize, WorldMapPatchSize,
 		WorldMapColumns*WorldMapCellSize, WorldMapRows*WorldMapCellSize)
 	return path, nil
 }
+
+// The colours of the picture of the world map.
+//
+// The colour of the map of the release is not in a file of the release: the
+// game builds the palette of the VGA adapter at run time and draws the map
+// with it. What the format does settle is the meaning of the colours, and
+// the picture of this project follows that meaning.
+//
+// The colour 0x00 is the sea and the colour 0x0F is the land: the Sahara,
+// Greenland and the Amazon hold the second and the middle of the Atlantic,
+// the Pacific and the Indian Ocean hold the first. The colours 0x10 and
+// 0x12 are the markers of the ports.
+//
+// The other colours of the map are the shading of the two grounds, and
+// each of them belongs to the ground it touches most. The function
+// worldMapPalette finds that out from the map itself and gives every
+// colour a shade of the ground it belongs to.
+const (
+	// worldMapSea is the colour of the open sea.
+	worldMapSea = 0x00
+	// worldMapLand is the colour of the land.
+	worldMapLand = 0x0f
+)
+
+// worldMapPalette builds the palette of the picture of the world map.
+//
+// The map is read twice: once to count, for every colour, how many of its
+// pixels touch the sea and how many touch the land, and once to write the
+// picture. A colour that touches more of the land than of the sea is a
+// shade of the land, and the other way about.
+func worldMapPalette(m *WorldMap) color.Palette {
+	width := WorldMapColumns * WorldMapPatchSize
+	height := WorldMapRows * WorldMapPatchSize
+
+	// The colour of every pixel of the map.
+	pixels := make([]byte, width*height)
+	for row := 0; row < WorldMapRows; row++ {
+		for column := 0; column < WorldMapColumns; column++ {
+			cell, ok := m.Cell(column, row)
+			if !ok {
+				continue
+			}
+			for r := 0; r < WorldMapPatchSize; r++ {
+				for c := 0; c < WorldMapPatchSize; c++ {
+					x := column*WorldMapPatchSize + c
+					y := row*WorldMapPatchSize + r
+					pixels[y*width+x] = cell[r][c]
+				}
+			}
+		}
+	}
+
+	// The number of neighbours of the sea and of the land, for every
+	// colour of the map.
+	sea := map[byte]int{}
+	land := map[byte]int{}
+	for y := 0; y < height; y++ {
+		for x := 0; x < width; x++ {
+			value := pixels[y*width+x]
+			if value == worldMapSea || value == worldMapLand {
+				continue
+			}
+			for _, n := range [][2]int{{x - 1, y}, {x + 1, y}, {x, y - 1}, {x, y + 1}} {
+				nx, ny := n[0], n[1]
+				if nx < 0 || ny < 0 || nx >= width || ny >= height {
+					continue
+				}
+				switch pixels[ny*width+nx] {
+				case worldMapLand:
+					land[value]++
+				case worldMapSea:
+					sea[value]++
+				}
+			}
+		}
+	}
+
+	palette := make(color.Palette, 256)
+	for i := range palette {
+		palette[i] = worldMapShadeSea
+	}
+	palette[worldMapLand] = worldMapShadeLand
+	palette[0x0e] = worldMapShadeLandLight
+	palette[0x0d] = worldMapShadeMountain
+	palette[0x10] = worldMapShadePort
+	palette[0x12] = worldMapShadePortFar
+	for value := range land {
+		if value == worldMapLand || value == 0x0e || value == 0x0d ||
+			value == 0x10 || value == 0x12 {
+			continue
+		}
+		if land[value] > sea[value] {
+			palette[value] = worldMapShadeLand
+		}
+	}
+	return palette
+}
+
+// The shades of the picture of the world map.
+var (
+	worldMapShadeSea       = color.RGBA{0x1a, 0x33, 0x5c, 0xff}
+	worldMapShadeSeaDeep   = color.RGBA{0x10, 0x22, 0x40, 0xff}
+	worldMapShadeCoast     = color.RGBA{0x2f, 0x5c, 0x8a, 0xff}
+	worldMapShadeLand      = color.RGBA{0x4a, 0x5d, 0x33, 0xff}
+	worldMapShadeLandLight = color.RGBA{0x6b, 0x7a, 0x45, 0xff}
+	worldMapShadeMountain  = color.RGBA{0x77, 0x77, 0x80, 0xff}
+	worldMapShadePort      = color.RGBA{0xd8, 0x9b, 0x3c, 0xff}
+	worldMapShadePortFar   = color.RGBA{0xc0, 0x50, 0x50, 0xff}
+)

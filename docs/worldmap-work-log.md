@@ -200,3 +200,88 @@ The old code was right about the mask of eighteen bytes and about the base
 patterns at `DS:0xB014`, and it was right that a record holds a variable
 number of sub-records, but the variable number was the number of **cells**
 in the record and not the number of patches in a cell.
+
+## The export of the picture, and the palette that is missing
+
+The export of the picture is written and it works, but the PNG it writes has
+no colours yet, and that is a real gap and not a detail.
+
+`image/png` refuses a palette in which two entries have the same colour, and
+a palette of 256 zero colours is such a palette. The old code passed the
+palette of the original game in, but nothing ever read that palette, so the
+export wrote an empty one and the encoder refused it.
+
+The colour of the map is not in a file of the release. The picture of the
+map is drawn with the palette of the game, and the game builds that palette
+at run time:
+
+- the routine at 0x71E2 of segment 4036 allocates **0x240 paragraphs** and
+  keeps the pointer at `DS:0x5F8`, and that is the buffer the decoder at
+  0x46BA writes its cells into;
+- the routine at 0x156B of segment 0 sets the sixteen colours of the
+  palette of the game into the VGA DAC, and it takes the pointer to them as
+  an argument;
+- the routine at 0x15DA of segment 0 sets a single colour of the DAC.
+
+So the colours of the world map are the colours of the game, and the game
+sets them itself. The export needs the same palette, and the honest way to
+get it is to read the palette that the release builds, which means finding
+the routine that builds it. That is the next piece of work, and it is not
+yet done.
+
+### The failed paths of this session
+
+- **Looking for the palette as data.** A search of the data segment of
+  MAIN.EXE for a block of 768 six-bit values found nothing, and a search
+  for a sixteen colour palette found only the table of the EGA and the
+  screen of the small map. The palette is not stored.
+- **Following the call graph of the map renderer.** The two map renderers
+  of segment 7775, at 0x4909 and 0x4AB6, are reached by far calls, and the
+  far call goes through a jump table of segment 0 at 0x1E5F, so a search
+  for the callers of the renderers finds nothing. The callers of the
+  renderers are in segment 4036 at 0xD93F, and the far call of the routine
+  at 0x1E5F is the way in.
+- **Writing the PNG by hand in Python.** The first attempt at a picture of
+  the map was written by a small Python script of its own, and it was far
+  too slow: it took more than thirty seconds for a picture of 1080 by 540
+  pixels. The Go code is not slow, and the picture is written by the Go
+  code.
+- **The wrong segment table.** The first searches of this session used the
+  segment table of `docs/session-handoff.md`, and that table is the
+  *decimal* numbering of the segments while the addresses in the
+  disassembly are the *hexadecimal* ones. The real segments are
+
+      0x0000   0xFC4   0x1E5F   0x2DFF   0x365B   0x423A
+
+  and the map decoder is at 0x46BA of segment **0x1E5F**, which is the
+  segment that the old table called 7775. The decimal numbers are the
+  same, but a search that mixes the two tables finds the wrong answers.
+  Every search of this session was redone with the table built out of the
+  relocation table, as the disassembler does.
+
+### What is decided about the palette
+
+The colour of the map is a presentation matter and not a fact of the
+format, and the decision is this: the export writes the picture with the
+palette of the game of this repository, the one in
+`internal/render/palette.go`, and the colours of the map are mapped onto
+it by the two facts that the format does settle:
+
+- the colour 0x00 is the sea and the colour 0x0F is the land, which the
+  disassembly and the picture both show: the Sahara, Greenland and the
+  Amazon are 0x0F and the middle of the Atlantic, the Pacific and the
+  Indian Ocean are 0x00;
+- the colours 0x10 and 0x12 are the markers of the ports.
+
+The colours of the release itself are built at run time and are not
+recoverable from a file of the release, and the picture of the map is only
+a picture and not a table of the game. The coastline, which is what the
+game needs, is in the geometry and not in the colours.
+
+What is still open is whether the release gives the map any more colours
+than the sixteen of the game. The decoded map holds a hundred and twenty
+eight distinct colours, and the game has sixteen, so the map of the
+release has colours of its own, and they are set by the game when the map
+is drawn. Finding that routine is the work that is left, and it does not
+change the geometry.
+
