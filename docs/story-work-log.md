@@ -333,3 +333,52 @@ What is known of them is this:
 The two opcodes that carry the text have a sub-code that says what the
 operand means, and the list of the sub-codes that name a line of the
 dialogue is in `storyTextSubCodes` of the importer.
+
+## The routines of the interpreter that are known
+
+| Offset | What it does |
+| ------ | ------------ |
+| 0x4CC7 | fetch one byte of the code |
+| 0x4CDB | fetch two bytes of the code, a number of sixteen bits, big endian |
+| 0x4D18 | fetch four bytes of the code, and read a line of the text |
+| 0x4D87 | write a number as a string of digits |
+| 0x4DC4 | substitute the variables of a line of the text |
+| 0x4EE5 | split a line of the text into the lines of the screen |
+| 0x514E | the handler of the blocks of the first kind |
+| 0x534E | the handler of the blocks of the second kind |
+| 0x5488 | the handler of the blocks of the third kind |
+| 0x5617 | the handler of the blocks of the fourth kind |
+| 0x595F | read the head of a scene and pick its blocks |
+| 0x5A95 | run one block |
+
+The substitution of the variables is at 0x4DC4, and it walks the line of
+the text looking for the dollar sign, and the letters after it name the
+variable: `n` is the name of the player, `s` the name of the ship, `r` a
+port of a number and `d` a number of the story.
+
+## The next thing to do
+
+The names of the opcodes that the table of the lengths found are still to
+be read out of the four handlers of the blocks, and that is the work that
+this session leaves.
+
+The four handlers are all of the same shape, and they all begin the same
+way:
+
+    0x516a  and al, 3         ; the operation
+    0x5175  and dl, 0x30      ; the second field
+    0x5181  and cl, 0x0c      ; the third field
+
+and then they read the operands, and the number of them is what the table
+of the lengths must agree with. The eight way table of the operations of
+the handler of the first kind is at the offset 0x51FD of the segment, and
+its entries are
+
+    0x520D  0x5231  0x5252  0x5257
+    0x525C  0x5261  0x5266  0x526B
+
+and the six that are the same tell what the fields mean: the operation 2
+reads the byte at `DS:0x734`, the operation 3 the byte at `DS:0x735`, the
+operation 4 the byte at `DS:0x736`, the operation 5 the byte at
+`DS:0xE32`, the operation 6 the byte at `DS:0xA0A4` and the operation 7 the
+byte at `DS:0x737`. They are the settings of the game.
