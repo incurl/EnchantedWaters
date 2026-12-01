@@ -470,3 +470,61 @@ reads the byte at `DS:0x734`, the operation 3 the byte at `DS:0x735`, the
 operation 4 the byte at `DS:0x736`, the operation 5 the byte at
 `DS:0xE32`, the operation 6 the byte at `DS:0xA0A4` and the operation 7 the
 byte at `DS:0x737`. They are the settings of the game.
+
+## The story of the scenario 0, as it is read now
+
+The conversation of the scenes is readable, and the story of the first
+scenario of the release is this:
+
+    |Old Guild Worker|   I've got a job for you. I need you to transport
+                        some goods from the port of $r32 to $r33. Will
+                        you take on this job?
+    |Old Guild Worker|   Our merchant ships have become a favorite target
+                        of the Turkish fleet. This is slowly becoming a
+                        major problem.
+    |Old Guild Worker|   Documents from the Sultan Suleiman II? I've been
+                        waiting for these. Tell Suleiman II I said thank
+                        you.
+    |Old Guild Worker|   The head trader at the port of $r32 needs
+                        someone to buy some goods for him. Will you go and
+                        talk to him?
+    |Old Guild Worker|   Thank you! But you still need $d19 more, and
+                        you've only got $d12 days left.
+    |Old Guild Worker|   That is why I would like you to go and attack
+                        the pirates. Do you accept this duty?
+    |Old Guild Worker|   Wow! You really showed those pirates. I don't
+                        have to worry about them any more. Thanks! Here's
+                        your reward.
+
+and the other speakers of the scenario are the Head Trader and the
+Banker.
+
+The names of the ports and the numbers of the story are the variables of
+the text, and the substitution of the variables is the routine at 0x4DC4:
+
+    $n   the name of the player
+    $s   the name of the ship
+    $r32 a port, and the number after the r is the number of the port
+    $d19 a number of the story
+
+The variables are what the story is about: the port to deliver the goods
+to, the number of the lots to carry, the number of the days that are
+left, and the number of the gold that is owed.
+
+## What this session has done, in one place
+
+- The two files of a scenario are found, and the head of the file of the
+  logic is read.
+- The instruction of the release is an opcode byte and a number of
+  operand bytes, and the table of the lengths is found by a search over
+  the forty one blocks of the seven files.
+- The five opcodes that name a line of the dialogue are found, and the
+  operand of such an instruction is the offset of the entry of the line
+  in the table of the text file.
+- The conversation of every scene is read, with the speaker of every
+  sentence.
+
+What is left is the **command** of every step: which of the choices of a
+scene is taken, and what the story does when it is taken. That is the
+work of the conditions and the quantities, and it is what decides the
+order of the scenes.
