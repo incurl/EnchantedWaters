@@ -528,3 +528,33 @@ What is left is the **command** of every step: which of the choices of a
 scene is taken, and what the story does when it is taken. That is the
 work of the conditions and the quantities, and it is what decides the
 order of the scenes.
+
+## The numbers of the story
+
+The numbers of the story, the ones that the text of the dialogue names as
+`$d12` and `$d19`, live in a table of sixteen bit numbers at `DS:0xEEC`,
+and the number after the `d` is the index of the table.
+
+The table is filled by the routine at 0x470A of the segment 0x2DFF, which
+walks the world of the game and adds to the numbers of the story what it
+finds there. The routine at 0x4719 reads the table, and the routine at
+0x4785 adds a number to it.
+
+So the story reads the state of the world through this table, and the
+conditions of the story decide what the player must do by the numbers
+that are in it.
+
+The conditions themselves are in the table at `DS:0xEE4`, and the routine
+at 0x50D2 of the segment reads it as a bit mask: it takes the opcode,
+shifts it right three bits, and tests one bit of the mask.
+
+## The failed paths of this session
+
+- **Looking for the table of the numbers of the story in the data
+  segment.** The table is at `DS:0xEEC`, and the data segment holds
+  nothing there: the table is built at run time, and the value of
+  `DS:0xEEC` in the file is zero.
+- **Searching for the instructions that write to the table.** The
+  instruction that adds to it is `add word ptr [bx], ax` at 0x47B3, and
+  the search for a store to the address of the table found nothing,
+  because the address of the table is in a word and not a constant.
