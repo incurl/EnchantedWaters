@@ -247,6 +247,9 @@ func sceneOf(r *Runner) importer.StoryScene {
 // that the story has reached.
 type Runner struct {
 	// Scenario is the scenario that the runner runs.
+	//
+	// It is nil when the story comes out of the tables of the game
+	// instead of the files of the release.
 	Scenario *importer.StoryScenario
 	// State is the state of the story.
 	State *State
@@ -254,6 +257,10 @@ type Runner struct {
 	scenario int
 	scene    int
 	offset   int
+	// block and index are the place in the story of the tables of the
+	// game.
+	block int
+	index int
 	// speaker is the name of the speaker that the last line named.
 	speaker string
 	// choices holds the lines of the dialogue that the story is making

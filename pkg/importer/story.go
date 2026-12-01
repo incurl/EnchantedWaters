@@ -163,6 +163,14 @@ type StoryInstruction struct {
 	Opcode byte
 	// Operand holds the operand bytes of the instruction.
 	Operand []byte
+	// Text is the line of the dialogue that the instruction names, when
+	// the instruction comes out of the tables of the game.
+	//
+	// The instruction of the files of the release names its line by
+	// the offset of the entry of the line in the table of the text of
+	// the scenario, and the line itself is in the text of the
+	// scenario.
+	Text string
 }
 
 // Sub returns the sub-code of the instruction.

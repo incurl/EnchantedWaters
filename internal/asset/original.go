@@ -45,6 +45,21 @@ func loadOriginalTables(dir string, reg *config.Registry, log logr.Logger) error
 		}
 	}
 
+	// --- the logic of the story of the seven scenarios ---
+	for i := 0; i < 7; i++ {
+		name := fmt.Sprintf("original_story_%d.csv", i)
+		instructions, err := LoadCSVTable[config.OriginalStoryInstruction](filepath.Join(dir, name))
+		if err != nil {
+			// The story is optional: the game runs without it.
+			log.Info("the story of the original game is not present", "file", name)
+			continue
+		}
+		for k := range instructions {
+			reg.OriginalStory[i] = append(reg.OriginalStory[i], &instructions[k])
+		}
+		log.Info("loaded the story of the original game", "scenario", i, "count", len(instructions))
+	}
+
 	// --- the menu tree ---
 	menuItems, err := LoadCSVTable[config.OriginalMenuItem](filepath.Join(dir, "original_menu.csv"))
 	if err != nil {

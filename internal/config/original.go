@@ -17,6 +17,40 @@ package config
 //
 // The tables of the original game are plain lists of strings; the
 // identifier is the index of the line in the original table.
+// OriginalStoryInstruction is one instruction of the logic of the story
+// of the original game.
+//
+// The story of the release is in seven scenarios, and every scenario is a
+// list of blocks of instructions. The instructions of a block are run in
+// the order in which the game runs them, and they show the lines of the
+// dialogue, they change the state of the story, and they branch.
+type OriginalStoryInstruction struct {
+	// Scenario is the number of the scenario, from 0 to 6.
+	Scenario int `csv:"scenario"`
+	// Block is the number of the block in the scenario.
+	Block int `csv:"block"`
+	// Offset is the offset of the instruction in the block.
+	Offset int `csv:"offset"`
+	// Opcode is the opcode of the instruction, in hexadecimal.
+	Opcode string `csv:"opcode"`
+	// Kind is the kind of the block of the instruction, from 0 to 3.
+	Kind int `csv:"kind"`
+	// Field is the field of the bits 4 and 5 of the opcode.
+	Field int `csv:"field"`
+	// Command is the command of the instruction.
+	Command int `csv:"command"`
+	// Sub is the sub-code of the instruction, in hexadecimal.
+	Sub string `csv:"sub"`
+	// Value is the number of the operand of the instruction.
+	Value int `csv:"value"`
+	// Line is the line of the dialogue that the instruction names.
+	Line string `csv:"line,opt"`
+	// Target is the place in the block that a jump or a branch goes to.
+	Target int `csv:"target"`
+	// Length is the number of the operand bytes of the instruction.
+	Length int `csv:"length"`
+}
+
 type OriginalText struct {
 	// ID is the index of the line in the original table.
 	ID int `csv:"id"`

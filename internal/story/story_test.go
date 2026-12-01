@@ -2,10 +2,18 @@ package story
 
 import (
 	"os"
+	"strings"
 	"testing"
 
+	"github.com/go-logr/logr"
+
+	"github.com/peter/enchantedwaters/internal/asset"
+	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/pkg/importer"
 )
+
+// configDir is the directory of the tables of the game.
+const configDir = "../../assets/config"
 
 // loadScenario reads one scenario of the release.
 func loadScenario(t *testing.T, n int) *importer.StoryScenario {
@@ -225,4 +233,75 @@ func TestStateBits(t *testing.T) {
 	if !s.IsBitSet(0x0a) {
 		t.Error("the bit of the sub-code 0x0a is not set")
 	}
+}
+
+// TestLoadedScenario checks the scenario that the tables of the game
+// hold.
+//
+// The tables of the game hold the logic of the story, and the scenario
+// that they make must have the same lines of the dialogue as the
+// scenario of the files of the release.
+func TestLoadedScenario(t *testing.T) {
+	rawDir := os.Getenv("UNCHARTED_RAW")
+	if rawDir == "" {
+		t.Skip("the files of the release are not present")
+	}
+
+	reg := loadRegistry(t)
+	for n := 0; n < 7; n++ {
+		loaded := LoadedScenario(reg, n)
+		if loaded == nil {
+			t.Errorf("the tables of the game hold no story for the scenario %d", n)
+			continue
+		}
+		release, err := importer.ReadStoryScenario(rawDir, n)
+		if err != nil {
+			t.Fatalf("reading the scenario %d: %v", n, err)
+		}
+
+		// The lines of the dialogue must be the same in both.
+		releaseLines := map[string]bool{}
+		for _, scene := range release.Scenes {
+			for _, ins := range scene.Instructions {
+				if !ins.NamesLine() {
+					continue
+				}
+				line := release.Text.Line(ins.Value())
+				if line != "" {
+					releaseLines[strings.TrimSpace(line)] = true
+				}
+			}
+		}
+		loadedLines := 0
+		for _, scene := range loaded.Scenes {
+			for _, ins := range scene.Instructions {
+				if !ins.NamesLine() {
+					continue
+				}
+				line := ins.Text
+				if line == "" {
+					continue
+				}
+				loadedLines++
+				if !releaseLines[strings.TrimSpace(line)] {
+					t.Errorf("the scenario %d holds the line %q, which the release does not hold",
+						n, strings.TrimSpace(line))
+				}
+			}
+		}
+		t.Logf("%s", LoadedSummary(loaded))
+		if loadedLines == 0 {
+			t.Errorf("the scenario %d of the tables holds no line of the dialogue", n)
+		}
+	}
+}
+
+// loadRegistry reads the tables of the game.
+func loadRegistry(t *testing.T) *config.Registry {
+	t.Helper()
+	reg, err := asset.Load(configDir, logr.Discard())
+	if err != nil {
+		t.Skipf("the tables of the game are not present: %v", err)
+	}
+	return reg
 }

@@ -259,7 +259,14 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 
 	// The instructions that carry the text name a line of the dialogue.
 	if ins.NamesLine() {
-		op.Line = s.Text.Line(ins.Value())
+		if s.Text != nil {
+			op.Line = s.Text.Line(ins.Value())
+		}
+		if op.Line == "" {
+			// The instruction comes out of the tables of the game,
+			// and it holds the line of the dialogue itself.
+			op.Line = ins.Text
+		}
 		if op.Line != "" {
 			op.Kind = StoryOpSpeech
 			return op

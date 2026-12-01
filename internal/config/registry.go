@@ -69,6 +69,12 @@ type Registry struct {
 	// OriginalDialogue holds the dialogues of the seven scenarios,
 	// indexed by the scenario number.
 	OriginalDialogue [7]map[int]*OriginalText
+	// OriginalStory holds the logic of the story of the seven
+	// scenarios, indexed by the scenario number.
+	//
+	// The instructions of a scenario are in the order in which the
+	// game runs them.
+	OriginalStory [7][]*OriginalStoryInstruction
 	// OriginalColonies holds the colonies and wonders of the original game.
 	OriginalColonies map[int]*OriginalColony
 	// OriginalItems holds the item descriptions of the original game.

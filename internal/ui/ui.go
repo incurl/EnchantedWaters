@@ -15,7 +15,9 @@ import (
 	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/internal/ecs"
 	"github.com/peter/enchantedwaters/internal/render"
+	"github.com/peter/enchantedwaters/internal/story"
 	"github.com/peter/enchantedwaters/internal/world"
+	"github.com/peter/enchantedwaters/pkg/importer"
 )
 
 // overlayDim is the colour used to dim the inactive popups.
@@ -361,10 +363,48 @@ func (u *UI) OpenScreen(name string) bool {
 		u.popups.Push(NewSailPopup(u, portID))
 	case "system":
 		u.popups.Push(NewSystemPopup(u))
+	case "story":
+		if !u.OpenStory() {
+			return false
+		}
 	default:
 		return false
 	}
 	return true
+}
+
+// OpenStory opens the conversation of the story of the original game.
+//
+// The story is in the tables of the game, and the game runs without it
+// when the tables hold none.
+//
+// The scenario that the game opens is the one that the port of the
+// player is in, when the tables of the game name one for it.
+func (u *UI) OpenStory() bool {
+	scenario := u.storyScenario()
+	if scenario == nil {
+		u.Message("the story of the original game is not in the tables")
+		return false
+	}
+	runner := story.New(scenario, story.NewState(64, 32, 16, 16))
+	u.popups.Push(NewStoryPopup(runner))
+	return true
+}
+
+// storyScenario gives the scenario of the story that the game opens.
+//
+// The scenario of a port is the one that the tables of the game name for
+// it, and the first scenario is the one of the start of the game.
+func (u *UI) storyScenario() *importer.StoryScenario {
+	if u.cfg == nil {
+		return nil
+	}
+	for n := 0; n < 7; n++ {
+		if s := story.LoadedScenario(u.cfg, n); s != nil {
+			return s
+		}
+	}
+	return nil
 }
 
 // spendPortTime charges an action inside a port to the clock.
@@ -414,6 +454,9 @@ func (u *UI) Update() error {
 func (u *UI) handleGlobalKeys() {
 	if inpututil.IsKeyJustPressed(ebiten.KeyL) {
 		u.showLog = !u.showLog
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyT) {
+		u.OpenStory()
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
 		if u.popups.Len() > 0 {

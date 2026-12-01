@@ -711,6 +711,36 @@ of them is the line that the text of the release holds. The rest of the
 lines come later in the story, behind the waits for the world of the
 game.
 
+### The story in the tables of the game
+
+The importer of the assets writes the logic of the story of the seven
+scenarios into the files original_story_0.csv to original_story_6.csv,
+and the game runs the story out of them. The columns of the files are
+
+    scenario   the number of the scenario
+    block      the number of the block in the scenario
+    offset     the offset of the instruction in the block
+    opcode     the opcode of the instruction
+    kind       the kind of the block of the instruction
+    field      the field of the bits 4 and 5 of the opcode
+    command    the command of the instruction
+    sub        the sub-code of the instruction
+    value      the number of the operand of the instruction
+    line       the line of the dialogue that the instruction names
+    target     the place in the block that a jump or a branch goes to
+    length     the number of the operand bytes of the instruction
+
+The files hold the thousand two hundred and seventeen lines of the
+dialogue of the seven scenarios, and every one of them is the line that
+the text of the release holds.
+
+### The window of the conversation
+
+The window of the conversation is in internal/ui/storypopup.go, and the
+key T opens it. The window shows one line of the dialogue at a time, and
+it offers the choices of the story when the story asks the player to
+pick one.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

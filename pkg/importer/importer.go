@@ -120,6 +120,18 @@ func Run(opts Options, log Logger) (*Result, error) {
 		log.Problem("%s", p)
 	}
 
+	// --- the story of the original game ---
+	//
+	// The story is the logic of the seven scenarios, and it is written
+	// into the tables of the game so that the game can run it without
+	// the files of the release.
+	storyFiles, storyProblems := ExportStory(opts.RawDir, opts.OutDir, log)
+	result.Files = append(result.Files, storyFiles...)
+	for _, p := range storyProblems {
+		result.Problems = append(result.Problems, p)
+		log.Problem("%s", p)
+	}
+
 	// --- the coastline of the world map ---
 	//
 	// The land and sea mask of the game is the coastline of the release
