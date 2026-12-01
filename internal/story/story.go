@@ -1,0 +1,646 @@
+// Package story runs the story of the original game.
+//
+// The story of the release is in seven scenarios. Every scenario is a
+// list of blocks of instructions, and the instructions of a block are
+// run in the order in which the game runs them. The instructions change
+// the state of the story, they wait for the state to be right, they show
+// the lines of the dialogue, and they branch.
+//
+// # The model
+//
+// The runner keeps the state of the story in four spaces, and the numbers
+// of the story are places in those spaces. The third space is a mask of
+// bits, and it is the condition that the story waits for.
+//
+// The runner walks the instructions of a block one at a time. A line of
+// the dialogue stops the walk, and the player reads it and the walk
+// continues. A branch that waits for a condition stops the walk, and the
+// player answers and the walk continues.
+package story
+
+import (
+	"fmt"
+
+	"github.com/peter/enchantedwaters/pkg/importer"
+)
+
+// The spaces of the state of the story.
+//
+// The release looks the numbers of the story up in one of four spaces,
+// and the field of the bits 4 and 5 of the opcode says in which one. The
+// routine at the offset 0x5107 of the segment 0x2DFF of the release is
+// the one that does it.
+const (
+	// SpaceByte holds the bytes of the state.
+	SpaceByte = 0
+	// SpaceWord holds the words of the state.
+	SpaceWord = 1
+	// SpaceBit holds the mask of the conditions.
+	SpaceBit = 2
+	// SpaceOther holds the rest of the state.
+	SpaceOther = 3
+)
+
+// State is the state of the story.
+//
+// The state is in four spaces. The first holds bytes, the second holds
+// words, the third holds a mask of bits, and the fourth holds the rest.
+//
+// The names of the numbers of the story are the ones that the text of
+// the release uses, so the twelfth number of the first space is $d12.
+type State struct {
+	// Bytes holds the bytes of the first space.
+	Bytes []byte
+	// Words holds the words of the second space.
+	Words []uint16
+	// Bits holds the mask of the conditions of the third space.
+	Bits []byte
+	// Other holds the numbers of the fourth space.
+	Other []uint16
+}
+
+// NewState makes a state with room for the numbers of a story.
+//
+// The counts are the number of places in each space that the story uses.
+func NewState(bytes, words, bits, other int) *State {
+	return &State{
+		Bytes: make([]byte, bytes),
+		Words: make([]uint16, words),
+		Bits:  make([]byte, bits),
+		Other: make([]uint16, other),
+	}
+}
+
+// Get returns the number of the state that the name holds.
+//
+// The name is the number of the place in the space that the field says,
+// and the space is the field of the bits 4 and 5 of the opcode.
+//
+// The result is zero when the place is past the end of its space, and
+// the release reads the numbers of the story in the same way: a number
+// that is not there is a number of zero.
+func (s *State) Get(space, index int) int {
+	switch space {
+	case SpaceByte:
+		if index < 0 || index >= len(s.Bytes) {
+			return 0
+		}
+		return int(s.Bytes[index])
+	case SpaceWord:
+		if index < 0 || index >= len(s.Words) {
+			return 0
+		}
+		return int(s.Words[index])
+	case SpaceBit:
+		// The third space is a mask of bits, and the release names
+		// the byte of the mask and the bit in it with the sub-code
+		// of the instruction: the bits 3 to 5 of the sub-code name
+		// the byte, and the bits 0 to 2 name the bit in it.
+		byteIndex, bit := splitBit(index)
+		if byteIndex < 0 || byteIndex >= len(s.Bits) {
+			return 0
+		}
+		if s.Bits[byteIndex]&(1<<bit) == 0 {
+			return 0
+		}
+		return 1
+	case SpaceOther:
+		if index < 0 || index >= len(s.Other) {
+			return 0
+		}
+		return int(s.Other[index])
+	}
+	return 0
+}
+
+// Set writes a number into the state.
+//
+// A number of the third space is a bit of the mask of the conditions, and
+// the bit that it names is the number and seven, so the number seven is
+// the first bit of the first byte.
+func (s *State) Set(space, index, value int) {
+	switch space {
+	case SpaceByte:
+		if index < 0 || index >= len(s.Bytes) {
+			return
+		}
+		s.Bytes[index] = byte(value)
+	case SpaceWord:
+		if index < 0 || index >= len(s.Words) {
+			return
+		}
+		s.Words[index] = uint16(value)
+	case SpaceBit:
+		byteIndex, bit := splitBit(index)
+		if byteIndex < 0 || byteIndex >= len(s.Bits) {
+			return
+		}
+		if value != 0 {
+			s.Bits[byteIndex] |= 1 << bit
+		} else {
+			s.Bits[byteIndex] &^= 1 << bit
+		}
+	case SpaceOther:
+		if index < 0 || index >= len(s.Other) {
+			return
+		}
+		s.Other[index] = uint16(value)
+	}
+}
+
+// splitBit takes a number of the third space apart into the byte of the
+// mask and the bit in it.
+//
+// The release takes the byte from the bits 3 to 5 of the number and the
+// bit in it from the bits 0 to 2, so the number nine is the second bit
+// of the second byte.
+func splitBit(index int) (byteIndex, bit int) {
+	if index < 0 {
+		return -1, 0
+	}
+	return index >> 3, index & 7
+}
+
+// IsBitSet reports whether the bit of the mask of the conditions is set.
+//
+// The release takes the bit with the sub-code of the condition: the bits
+// 3 to 5 of the sub-code name the byte of the mask, and the bits 0 to 2
+// name the bit in it.
+func (s *State) IsBitSet(sub byte) bool {
+	byteIndex := int(sub >> 3)
+	bit := int(sub & 7)
+	if byteIndex < 0 || byteIndex >= len(s.Bits) {
+		return false
+	}
+	return s.Bits[byteIndex]&(1<<bit) != 0
+}
+
+// SetBit sets or clears the bit of the mask of the conditions.
+func (s *State) SetBit(sub byte, on bool) {
+	byteIndex := int(sub >> 3)
+	bit := int(sub & 7)
+	if byteIndex < 0 || byteIndex >= len(s.Bits) {
+		return
+	}
+	if on {
+		s.Bits[byteIndex] |= 1 << bit
+	} else {
+		s.Bits[byteIndex] &^= 1 << bit
+	}
+}
+
+// Line is one line of the dialogue that the story shows.
+type Line struct {
+	// Speaker is the name of the speaker of the line, and it is empty
+	// when the line names no speaker.
+	Speaker string
+	// Text is the text of the line.
+	Text string
+}
+
+// Step is one thing that the story asks the player to do.
+type Step struct {
+	// Line is the line of the dialogue that the story shows, and it is
+	// empty when the story asks for a choice.
+	Line Line
+	// Choices holds the choices of the story when it asks for one.
+	Choices []string
+	// Kind says what the step is.
+	Kind StepKind
+}
+
+// StepKind says what a step of the story is.
+type StepKind int
+
+const (
+	// StepSpeak is a line of the dialogue.
+	StepSpeak StepKind = iota
+	// StepChoose is a choice that the player makes.
+	StepChoose
+	// StepWait is the story waiting for the world of the game.
+	StepWait
+)
+
+// choiceTarget is the place that the story goes to when the player picks
+// a choice.
+type choiceTarget struct {
+	// index is the number of the choice.
+	index int
+	// count is the number of the choices.
+	count int
+	// target is the place in the scene that the story goes to.
+	target int
+}
+
+// sceneOf returns the scene that the runner is in, or an empty scene
+// when the runner has come to the end of the story.
+func sceneOf(r *Runner) importer.StoryScene {
+	if r.scene < 0 || r.scene >= len(r.Scenario.Scenes) {
+		return importer.StoryScene{}
+	}
+	return r.Scenario.Scenes[r.scene]
+}
+
+// Runner runs the story of one scenario.
+//
+// The runner holds the state of the story and the place in the block
+// that the story has reached.
+type Runner struct {
+	// Scenario is the scenario that the runner runs.
+	Scenario *importer.StoryScenario
+	// State is the state of the story.
+	State *State
+
+	scenario int
+	scene    int
+	offset   int
+	// speaker is the name of the speaker that the last line named.
+	speaker string
+	// choices holds the lines of the dialogue that the story is making
+	// a list of, and they are the choices that the player picks from.
+	choices []string
+	// choiceIndex is the number of the choice that the player made.
+	choiceIndex int
+	// waiting is true when the story waits for the world of the game.
+	waiting bool
+	// waitAt is the offset of the instruction that the story waits at.
+	waitAt int
+	// asked is true when the story has asked the player a question and
+	// is waiting for the answer.
+	asked bool
+	// answer is the number of the choice that the player made.
+	answer int
+	// choiceTargets holds the places that the story goes to for each
+	// of the choices of the question.
+	choiceTargets []choiceTarget
+	// choiceText is the text of the choice that the story is making.
+	choiceText string
+	// visits holds the number of the times that the runner has been at
+	// each place of the story.
+	visits map[string]int
+}
+
+// New makes a runner for a scenario with a state.
+func New(scenario *importer.StoryScenario, state *State) *Runner {
+	return &Runner{
+		Scenario: scenario,
+		State:    state,
+		visits:   map[string]int{},
+	}
+}
+
+// cycle reports whether the story is going round in circles in a scene.
+//
+// The story of the release waits for the world of the game in the same
+// block, and the game comes back to the block again and again, and the
+// runner must not spin for ever.
+//
+// The runner counts the lines that the scene shows, and when the scene
+// has shown the same line many times over, the story is waiting for
+// something that only the world of the game can do.
+func (r *Runner) cycle(scene importer.StoryScene, offset int) bool {
+	key := fmt.Sprintf("%d:%d", scene.Index, offset)
+	r.visits[key]++
+	return r.visits[key] > 16
+}
+
+// WaitFor tells the runner that the world of the game has changed, and
+// that the story may go on.
+//
+// The story of the release waits for the world of the game, and the game
+// comes back to the block of the story again and again. The runner stops
+// when the story waits, and the world calls this method when it has
+// done something that the story is waiting for.
+func (r *Runner) WaitFor() {
+	r.visits = map[string]int{}
+	r.waiting = false
+}
+
+// Scene returns the number of the scene that the runner is in.
+func (r *Runner) Scene() int { return r.scene }
+
+// Offset returns the offset of the instruction that the runner is at.
+func (r *Runner) Offset() int { return r.offset }
+
+// Done reports whether the story of the scenario has ended.
+func (r *Runner) Done() bool {
+	return r.scene >= len(r.Scenario.Scenes)
+}
+
+// Step runs the story until it has something to show the player.
+//
+// The result is the line of the dialogue that the story shows, or the
+// choices that it offers, and the run of the story continues with the
+// call to Advance.
+//
+// The result is empty when the story has ended.
+func (r *Runner) Step() Step {
+	// The story is waiting for the world of the game, and the world has
+	// not done anything yet, so the runner stays where it is.
+	if r.waiting {
+		return Step{Kind: StepWait}
+	}
+
+	for !r.Done() {
+		scene := r.Scenario.Scenes[r.scene]
+		ins, ok := r.instructionAt(scene, r.offset)
+		if !ok {
+			// The block has ended, and the story goes to the next
+			// block.
+			r.scene++
+			r.offset = 0
+			continue
+		}
+
+		// The story of the release waits for the world of the game
+		// in the same block, and the game comes back to the block
+		// again and again. The runner counts how many times it has
+		// been at the same place, and when it has been there many
+		// times over, the story is waiting for something that only
+		// the world of the game can do.
+		if r.cycle(scene, r.offset) {
+			r.waiting = true
+			r.waitAt = r.offset
+			return Step{Kind: StepWait}
+		}
+
+		// The story waits for the player to answer a question.
+		if r.asked {
+			return Step{Kind: StepWait}
+		}
+
+		op := r.Scenario.Classify(ins)
+		switch op.Kind {
+		case importer.StoryOpSpeech:
+			line := r.lineOf(op)
+			r.advance(ins)
+			if importer.IsSpeaker(line.Text) {
+				// The line names a speaker, and the story shows
+				// the name and not a sentence.
+				r.speaker = line.Text
+				continue
+			}
+			if len(r.choices) > 0 {
+				// The story is making a list of the choices, and
+				// the line is one of them.
+				r.choices = append(r.choices, line.Text)
+				continue
+			}
+			if ins.Opcode == 0xeb && (ins.Sub() == 0x09 || ins.Sub() == 0x0a) {
+				// The line is the text of a choice of the story,
+				// and the instruction that comes after it offers
+				// that choice to the player.
+				r.choiceText = line.Text
+				continue
+			}
+			return Step{Kind: StepSpeak, Line: line}
+
+		case importer.StoryOpBranch:
+			target := op.Target
+			r.advance(ins)
+			if target >= 0 && r.hasOffset(scene, target) {
+				r.offset = target
+			}
+			continue
+
+		case importer.StoryOpAction:
+			// An order to the world. The game does the work, and
+			// the story carries on.
+			r.advance(ins)
+			continue
+
+		case importer.StoryOpWait:
+			// The third kind of block compares two numbers of the
+			// state and branches when they differ, or when they are
+			// the same.
+			//
+			// The instruction with the opcode 0x8C is not a
+			// comparison at all: the sub-codes 0x09 and 0x0A offer
+			// a choice to the player, and the sub-code 0x17 waits
+			// for the world of the game.
+			if ins.IsChoice() {
+				// The instruction is one of the choices of the
+				// story, and the player must pick one of them.
+				//
+				// The operand of the instruction holds the
+				// number of the choice that it is, the number of
+				// the choices, and the place that the story goes
+				// to when the player picks this one.
+				r.advance(ins)
+				r.choiceTargets = append(r.choiceTargets, choiceTarget{
+					index:  int(ins.Operand[1]),
+					count:  int(ins.Operand[2]),
+					target: int(ins.Operand[3]),
+				})
+				r.choices = append(r.choices, r.choiceText)
+				if len(r.choices) >= int(ins.Operand[2]) {
+					// The list of the choices is full, and the
+					// player must pick one of them.
+					choices := r.choices
+					r.choices = nil
+					r.asked = true
+					return Step{Kind: StepChoose, Choices: choices}
+				}
+				continue
+			}
+			if ins.IsWait() {
+				// The instruction waits for the world of the game.
+				r.advance(ins)
+				r.waiting = true
+				r.waitAt = ins.Offset
+				return Step{Kind: StepWait}
+			}
+			target := op.Target
+			r.advance(ins)
+			if r.branches(ins, op) && target >= 0 && r.hasOffset(scene, target) {
+				r.offset = target
+			}
+			continue
+
+		case importer.StoryOpSet:
+			r.apply(ins, op)
+			r.advance(ins)
+			continue
+
+		case importer.StoryOpEnd:
+			r.scene++
+			r.offset = 0
+			continue
+
+		default:
+			// An order to the world. The game does the work, and
+			// the story carries on.
+			r.advance(ins)
+			continue
+		}
+	}
+	return Step{}
+}
+
+// Advance goes on from the step that the player has read or answered.
+//
+// The choice is the number of the choice that the player made, and it
+// is minus one when the player did not choose.
+func (r *Runner) Advance(choice int) {
+	r.choiceIndex = choice
+	if r.asked {
+		// The player has answered the question of the story, and
+		// the story goes on from the place of the answer.
+		r.asked = false
+		r.answer = choice
+		r.branchToChoice(sceneOf(r), choice)
+	}
+	if r.waiting {
+		// The story was waiting for the world of the game, and the
+		// world has had its chance, so the runner looks at the
+		// condition again.
+		r.waiting = false
+	}
+}
+
+// branchToChoice sends the story to the place of the choice that the
+// player picked.
+//
+// The choice that the player picked holds the place that the story goes
+// to, and the release holds it in the last byte of its operand.
+func (r *Runner) branchToChoice(scene importer.StoryScene, choice int) {
+	for _, t := range r.choiceTargets {
+		if t.index == choice {
+			r.offset = t.target
+			return
+		}
+	}
+	r.choiceTargets = nil
+}
+
+// Waiting reports whether the story waits for the world of the game.
+func (r *Runner) Waiting() bool { return r.waiting }
+
+// instructionAt returns the instruction that is at an offset of a scene.
+func (r *Runner) instructionAt(scene importer.StoryScene, offset int) (importer.StoryInstruction, bool) {
+	for _, ins := range scene.Instructions {
+		if ins.Offset == offset {
+			return ins, true
+		}
+	}
+	return importer.StoryInstruction{}, false
+}
+
+// hasOffset reports whether an offset of a scene is the start of an
+// instruction.
+//
+// A branch whose target is not the start of an instruction is not
+// followed, because the lengths of the opcodes of the first three kinds
+// of block are not known for every one of them, and a few of the
+// targets of the release fall between two instructions.
+func (r *Runner) hasOffset(scene importer.StoryScene, offset int) bool {
+	_, ok := r.instructionAt(scene, offset)
+	return ok
+}
+
+// advance moves the runner on to the next instruction of the scene.
+func (r *Runner) advance(ins importer.StoryInstruction) {
+	r.offset = ins.Offset + 1 + len(ins.Operand)
+}
+
+// lineOf gives the line of the dialogue that an instruction names.
+//
+// The line that names a speaker is the name of the speaker, and the
+// other lines are sentences.
+func (r *Runner) lineOf(op importer.StoryOp) Line {
+	text := trimLine(op.Line)
+	if importer.IsSpeaker(text) {
+		return Line{Speaker: text, Text: text}
+	}
+	return Line{Speaker: r.speaker, Text: text}
+}
+
+// branches reports whether an instruction of the third kind of block
+// takes its branch.
+//
+// The handler of the release at the offset 0x5590 of the segment 0x2DFF
+// compares two numbers of the state, and the command of the bits 0 and 1
+// of the opcode says which comparison it is: the numbers are the same,
+// they differ, the first is smaller, or the first is not smaller.
+//
+// The field of the bits 4 and 5 says which of the two numbers the
+// instruction compares: the field 2 is the mask of the conditions and
+// every other field is a number of the state.
+func (r *Runner) branches(ins importer.StoryInstruction, op importer.StoryOp) bool {
+	if len(ins.Operand) < 2 {
+		return false
+	}
+	left := r.State.Get(op.Field, op.Value)
+	right := int(ins.Operand[1])
+	switch op.Command {
+	case 0:
+		return left == right
+	case 1:
+		return left != right
+	case 2:
+		return left <= right
+	case 3:
+		return left >= right
+	}
+	return false
+}
+
+// apply makes the change of the state that an instruction asks for.
+func (r *Runner) apply(ins importer.StoryInstruction, op importer.StoryOp) {
+	switch op.KindOfBlock {
+	case importer.StoryKindMath:
+		// The arithmetic of the story. The sub-code chooses the
+		// operation and the operand names the place in the state.
+		r.arithmetic(ins, op)
+	case importer.StoryKindCommand:
+		switch ins.Opcode {
+		case 0xf8:
+			// The command 0xF8 clears a number of the story.
+			r.State.Set(op.Field, op.Value, 0)
+		case 0xf9:
+			// The command 0xF9 sets a number of the story.
+			r.State.Set(op.Field, op.Value, r.State.Get(op.Field, op.Value))
+		}
+	default:
+		// The first kind of block keeps a number of the story.
+		r.State.Set(op.Field, op.Value, r.State.Get(op.Field, op.Value))
+	}
+}
+
+// arithmetic makes the change of the state that an arithmetic
+// instruction asks for.
+//
+// The operations are the ones of the handler of the release at the
+// offset 0x53FC: the addition, the subtraction, the multiplication and
+// the division.
+func (r *Runner) arithmetic(ins importer.StoryInstruction, op importer.StoryOp) {
+	left := r.State.Get(op.Field, op.Value)
+	right := int(ins.Sub())
+	switch op.Command {
+	case 0:
+		r.State.Set(op.Field, op.Value, left+right)
+	case 1:
+		r.State.Set(op.Field, op.Value, left-right)
+	case 2:
+		r.State.Set(op.Field, op.Value, left*right)
+	case 3:
+		if right == 0 {
+			return
+		}
+		r.State.Set(op.Field, op.Value, left/right)
+	}
+}
+
+// trimLine removes the line break at the end of a line of the dialogue.
+func trimLine(s string) string {
+	for len(s) > 0 && (s[len(s)-1] == '\n' || s[len(s)-1] == '\r') {
+		s = s[:len(s)-1]
+	}
+	return s
+}
+
+// String returns the state in a form that is easy to read.
+func (s *State) String() string {
+	return fmt.Sprintf("the bytes %v, the words %v, the bits %v, the other %v",
+		s.Bytes, s.Words, s.Bits, s.Other)
+}

@@ -15,18 +15,18 @@ package importer
 // takes the opcode apart at the offset 0x597F of the segment 0x2DFF and
 // sends it to one of four handlers, at 0x514E, 0x534E, 0x5488 and 0x5617.
 const (
-	// storyKindText is the kind of the instructions that carry the text
+	// StoryKindText is the kind of the instructions that carry the text
 	// of the dialogue and the state of the story.
-	storyKindText = 0
-	// storyKindMath is the kind of the instructions that do the
+	StoryKindText = 0
+	// StoryKindMath is the kind of the instructions that do the
 	// arithmetic of the story.
-	storyKindMath = 1
-	// storyKindBranch is the kind of the instructions that wait for a
+	StoryKindMath = 1
+	// StoryKindBranch is the kind of the instructions that wait for a
 	// condition of the story and branch.
-	storyKindBranch = 2
-	// storyKindCommand is the kind of the instructions that give the
+	StoryKindBranch = 2
+	// StoryKindCommand is the kind of the instructions that give the
 	// orders to the world.
-	storyKindCommand = 3
+	StoryKindCommand = 3
 )
 
 // The kinds of the arithmetic of the story.
@@ -193,6 +193,28 @@ func storyCommand(opcode byte) int {
 	return int(opcode & 3)
 }
 
+// The sub-codes that mean something in particular.
+//
+// The sub-code is the first operand byte of an instruction, and it says
+// what the rest of the operand means.
+const (
+	// storySubChoice is the sub-code of the instruction that offers a
+	// choice of the story.
+	//
+	// The instruction with this sub-code and the opcode 0x8C is one
+	// of the choices, and its operand holds the number of the choice,
+	// the number of the choices, and the place that the story goes
+	// to when the player picks this one.
+	storySubChoice = 0x0a
+	// storySubChoiceOther is the other sub-code of the choices.
+	//
+	// The release has both, and they are the same thing.
+	storySubChoiceOther = 0x09
+	// storySubWait is the sub-code of the instruction that waits for
+	// the world of the game.
+	storySubWait = 0x17
+)
+
 // The commands of the fourth kind of block that the model knows.
 //
 // The table of the sixty four commands is at the offset 0x563B of the
@@ -201,9 +223,17 @@ func storyCommand(opcode byte) int {
 // them with the opcode of an instruction.
 const (
 	// storyCmdEndBlock ends a block of a scene.
+	//
+	// The handler of this command at the offset 0x56C7 of the release
+	// clears the pointer of the scene, and the main loop stops when the
+	// handler gives no bytes back.
 	storyCmdEndBlock = 0xf2
-	// storyCmdEndScene ends a scene.
-	storyCmdEndScene = 0xff
+	// storyCmdNext goes on to the next instruction.
+	//
+	// The handler of this command at the offset 0x5953 of the release
+	// only steps the offset of the instruction on by one, so it is the
+	// end of nothing at all.
+	storyCmdNext = 0xff
 	// storyCmdJump jumps to another place of the scene.
 	storyCmdJump = 0xfe
 	// storyCmdClearNumber clears a number of the story.
@@ -240,16 +270,16 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 	}
 
 	switch op.KindOfBlock {
-	case storyKindMath:
+	case StoryKindMath:
 		// The arithmetic of the story works on the numbers of its state.
 		op.Kind = StoryOpSet
-	case storyKindBranch:
+	case StoryKindBranch:
 		// The third kind waits for a condition and branches.
 		op.Kind = StoryOpWait
 		op.Target = ins.BranchTarget()
-	case storyKindCommand:
+	case StoryKindCommand:
 		switch ins.Opcode {
-		case storyCmdEndBlock, storyCmdEndScene:
+		case storyCmdEndBlock:
 			op.Kind = StoryOpEnd
 		case storyCmdJump:
 			op.Kind = StoryOpBranch
@@ -262,6 +292,31 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 	}
 
 	return op
+}
+
+// IsChoice reports whether an instruction offers a choice of the story.
+//
+// The instruction with the opcode 0x8C and the sub-code 0x09 or 0x0A is
+// one of the choices, and its operand holds the number of the choice,
+// the number of the choices, and the place that the story goes to when
+// the player picks this one.
+//
+// The release has sixty eight of these instructions in the seven
+// scenarios, and the evidence is in docs/story-work-log.md.
+func (i StoryInstruction) IsChoice() bool {
+	if i.Opcode != 0x8c || len(i.Operand) < 4 {
+		return false
+	}
+	return i.Sub() == storySubChoice || i.Sub() == storySubChoiceOther
+}
+
+// IsWait reports whether an instruction waits for the world of the game.
+//
+// The instruction with the opcode 0x8C and the sub-code 0x17 waits for
+// the world of the game, and the release has thirty two of them in the
+// seven scenarios.
+func (i StoryInstruction) IsWait() bool {
+	return i.Opcode == 0x8c && i.Sub() == storySubWait
 }
 
 // Jump returns the place in the scene that a jump goes to.
@@ -287,7 +342,7 @@ func (i StoryInstruction) Jump() int {
 //
 // The result is minus one when the instruction is no branch.
 func (i StoryInstruction) BranchTarget() int {
-	if storyKind(i.Opcode) != storyKindBranch || len(i.Operand) < 2 {
+	if storyKind(i.Opcode) != StoryKindBranch || len(i.Operand) < 2 {
 		return -1
 	}
 	return int(i.Operand[len(i.Operand)-2])<<8 | int(i.Operand[len(i.Operand)-1])

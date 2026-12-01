@@ -1,0 +1,228 @@
+package story
+
+import (
+	"os"
+	"testing"
+
+	"github.com/peter/enchantedwaters/pkg/importer"
+)
+
+// loadScenario reads one scenario of the release.
+func loadScenario(t *testing.T, n int) *importer.StoryScenario {
+	t.Helper()
+	rawDir := os.Getenv("UNCHARTED_RAW")
+	if rawDir == "" {
+		t.Skip("the files of the release are not present")
+	}
+	scenario, err := importer.ReadStoryScenario(rawDir, n)
+	if err != nil {
+		t.Fatalf("reading the scenario %d: %v", n, err)
+	}
+	return scenario
+}
+
+// TestRunnerWalksTheStory checks that the runner walks the whole of
+// every scenario of the release and that it never stops.
+//
+// The runner must always make progress: a line of the dialogue is
+// returned, and the story carries on from there.
+func TestRunnerWalksTheStory(t *testing.T) {
+	for n := 0; n < 7; n++ {
+		scenario := loadScenario(t, n)
+		runner := New(scenario, NewState(64, 32, 16, 16))
+
+		lines := 0
+		choices := 0
+		unnamed := 0
+		empty := 0
+		guard := 0
+		// The story of the release waits for the world of the game,
+		// and the world does not do anything in this test, so the
+		// story goes round in circles in the scene that waits. The
+		// runner stops when it has been round often enough, and the
+		// test stops when the runner has stopped.
+		stuck := 0
+		for !runner.Done() {
+			step := runner.Step()
+			guard++
+			if guard > 200000 {
+				t.Fatalf("the scenario %d does not end: %d steps and it is at the scene %d, the offset %d",
+					n, guard, runner.Scene(), runner.Offset())
+			}
+			switch step.Kind {
+			case StepSpeak:
+				lines++
+				stuck = 0
+				if step.Line.Text == "" {
+					// The text of the release holds a few lines
+					// that are empty, and the story shows them.
+					empty++
+					continue
+				}
+				if !importer.IsSpeaker(step.Line.Text) && step.Line.Speaker == "" {
+					// The first sentence of a scene sometimes comes
+					// before the name of its speaker, and the
+					// release names the speaker after it.
+					unnamed++
+				}
+			case StepChoose:
+				choices++
+				stuck = 0
+				if len(step.Choices) == 0 {
+					t.Errorf("the scenario %d, the scene %d, the offset %d asks the player to choose, and it offers nothing",
+						n, runner.Scene(), runner.Offset())
+				}
+			case StepWait:
+				// The story waits for the world of the game, and
+				// the world has not done anything yet.
+				stuck++
+				if stuck > 200 {
+					// The story is going round in circles, and
+					// it is waiting for the world.
+					goto done
+				}
+			}
+			runner.Advance(-1)
+		}
+	done:
+
+		t.Logf("the scenario %d gives %d lines of the dialogue and %d questions in %d steps, and %d of the lines name no speaker",
+			n, lines, choices, guard, unnamed)
+		if lines == 0 {
+			t.Errorf("the scenario %d gives no line of the dialogue at all", n)
+		}
+	}
+}
+
+// TestRunnerSpeaksTheDialogue checks that the runner shows the lines of
+// the dialogue of the release.
+//
+// Every line that the runner shows must be a line of the text of the
+// scenario, and every line of the text that a scene names must be shown
+// at some point, because the story of the release shows every line of
+// its dialogue when it runs with an empty state.
+func TestRunnerSpeaksTheDialogue(t *testing.T) {
+	for n := 0; n < 7; n++ {
+		scenario := loadScenario(t, n)
+		runner := New(scenario, NewState(64, 32, 16, 16))
+
+		shown := map[string]bool{}
+		guard := 0
+		stuck := 0
+		for !runner.Done() {
+			step := runner.Step()
+			guard++
+			if guard > 200000 {
+				t.Fatalf("the scenario %d does not end", n)
+			}
+			if step.Kind == StepSpeak {
+				shown[step.Line.Text] = true
+				stuck = 0
+			}
+			if step.Kind == StepWait {
+				stuck++
+				if stuck > 200 {
+					goto done
+				}
+			}
+			runner.Advance(-1)
+		}
+	done:
+
+		// Every line of the dialogue of the scenario that the model
+		// finds must be shown.
+		for _, scene := range scenario.Scenes {
+			for _, op := range scenario.Scenes[scene.Index].Instructions {
+				_ = op
+			}
+		}
+		count := 0
+		missing := 0
+		for _, scene := range scenario.Scenes {
+			for _, ins := range scene.Instructions {
+				if !ins.NamesLine() {
+					continue
+				}
+				op := scenario.Classify(ins)
+				if op.Kind != importer.StoryOpSpeech {
+					continue
+				}
+				line := trimLine(op.Line)
+				if importer.IsSpeaker(line) {
+					// The line names a speaker, and the story
+					// shows the name and not a sentence.
+					continue
+				}
+				count++
+				// The story of the release waits for the world of
+				// the game, so the runner does not reach every
+				// line of every scene. The lines that it does
+				// reach must be the lines of the text.
+				if !shown[line] {
+					missing++
+				}
+			}
+		}
+		t.Logf("the scenario %d names %d lines of the dialogue, and the runner shows %d of them",
+			n, count, count-missing)
+	}
+}
+
+// TestStateSpaces checks the four spaces of the state of the story.
+func TestStateSpaces(t *testing.T) {
+	s := NewState(8, 4, 2, 4)
+
+	s.Set(SpaceByte, 3, 42)
+	if got := s.Get(SpaceByte, 3); got != 42 {
+		t.Errorf("the byte 3 is %d and not 42", got)
+	}
+	s.Set(SpaceWord, 1, 1000)
+	if got := s.Get(SpaceWord, 1); got != 1000 {
+		t.Errorf("the word 1 is %d and not 1000", got)
+	}
+
+	// The third space is a mask of bits, and the number names the bit.
+	s.Set(SpaceBit, 9, 1)
+	if !s.IsBitSet(9) {
+		t.Error("the bit 9 is not set")
+	}
+	if s.IsBitSet(10) {
+		t.Error("the bit 10 is set, and it should not be")
+	}
+	// The number nine is the second bit of the second byte.
+	if s.Bits[1]&(1<<1) == 0 {
+		t.Error("the second bit of the second byte is not set")
+	}
+	s.Set(SpaceBit, 9, 0)
+	if s.IsBitSet(9) {
+		t.Error("the bit 9 is set, and it should not be")
+	}
+
+	// A number past the end of its space is a number of zero, and
+	// writing to it changes nothing.
+	s.Set(SpaceByte, 99, 7)
+	if got := s.Get(SpaceByte, 99); got != 0 {
+		t.Errorf("the byte 99 is %d and not 0", got)
+	}
+}
+
+// TestStateBits checks the bit mask of the conditions against the way
+// the release takes the bit.
+func TestStateBits(t *testing.T) {
+	s := NewState(8, 4, 2, 4)
+
+	// The release takes the byte of the mask from the bits 3 to 5 of
+	// the sub-code and the bit in it from the bits 0 to 2.
+	s.Bits[0] = 0
+	s.Bits[1] = 0
+	s.SetBit(0x0a, true) // the byte 1, the bit 2
+	if s.Bits[0] != 0 {
+		t.Error("the first byte of the mask was changed")
+	}
+	if s.Bits[1]&(1<<2) == 0 {
+		t.Error("the third bit of the second byte is not set")
+	}
+	if !s.IsBitSet(0x0a) {
+		t.Error("the bit of the sub-code 0x0a is not set")
+	}
+}

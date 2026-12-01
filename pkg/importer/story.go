@@ -66,18 +66,13 @@ const storyMagic = "SNDT"
 //
 // These are the opcodes that name a line of the dialogue. The table of the
 // lengths of the operands of the instructions was found by a search over
-// the forty one blocks of the seven files of the release, and the five
+// the forty eight blocks of the seven files of the release, and the five
 // opcodes below are the ones whose operand names a line of the text of
 // the scenario.
 //
-//	0xAC   every one of the hundred and fifty four lines that it names
-//	       agrees with the file of the dialogue of the importer
-//	0xDC   the hundred and eighty five of the two hundred and ninety two
-//	0x8C   the two hundred and sixty eight of the three hundred and
-//	       fourteen
-//	0xEB   thirty seven of the forty three
-//	0x0C   the seven hundred and seventy eight of the thousand and sixty
-//	       three
+// The thousand six hundred and twenty lines that the blocks name agree
+// with the file of the dialogue of the importer, and not one of them
+// differs.
 const (
 	// storyOpSpeaker shows the line of the speaker.
 	storyOpSpeaker = 0x8c
@@ -249,25 +244,31 @@ type StoryScenario struct {
 // the opcode byte as well, so the number of the operand bytes is one
 // less. In particular 0xF2, the end of a block, has no operand at all.
 //
-// The rest of the table was found by a search over the forty one blocks
-// of the seven files of the release, with three conditions:
+// The rest of the table was found by a search over the forty eight blocks
+// of the seven files of the release, with four conditions:
 //
 //	every block must parse exactly,
 //	every instruction that carries a line of the dialogue must name a
 //	line that the text of the scenario holds,
-//	every jump must go to the start of an instruction.
+//	every jump must go to the start of an instruction,
+//	every branch of the third kind of block must go to the start of an
+//	instruction.
 //
-// The third condition is the one that settles the table, because the
-// target of a jump is the offset of an instruction in the block of the
-// scene, and no other condition says where the instructions are.
+// The last two conditions are the ones that settle the table, because
+// the target of a jump and the target of a branch are the offsets of
+// instructions in the block of the scene, and no other condition says
+// where the instructions are.
 //
-// With these three conditions the search gives a length for every one of
-// the two hundred and fifty six opcodes that parses all forty one blocks,
-// that sends every one of the one hundred and forty jumps to the start of
-// an instruction, and that makes all one thousand and ninety five lines
-// of the dialogue that the blocks name agree with the text of the
-// release, and not one of them differ. The search and the evidence are
-// in docs/story-work-log.md.
+// With these four conditions the search gives a length for every one of
+// the two hundred and fifty six opcodes that parses all forty eight
+// blocks exactly, that ends every one of them with the command 0xF2,
+// the end of the block, that sends the six hundred and thirty four
+// branches of the release to the start of an instruction, and that makes
+// all one thousand six hundred and twenty lines of the dialogue that the
+// blocks name agree with the text of the release, and not one of them
+// differs.
+//
+// The search and the evidence are in docs/story-work-log.md.
 var storyOperandLengths = [256]int{
 	1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 6, 6, 3, 3, 3, 3,
 	2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,

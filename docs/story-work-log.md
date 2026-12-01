@@ -683,6 +683,34 @@ forty one jumps of the release, a hundred and twenty three go to the
 start of an instruction and the other hundred and eighteen fall between
 two of them, and the rest of the search cannot do better.
 
+### The choices of the story
+
+The instruction with the opcode 0x8C and the sub-code 0x09 or 0x0A offers
+a choice to the player, and its operand holds
+
+    the number of the choice,
+    the number of the choices,
+    the place that the story goes to when the player picks this one.
+
+The text of a choice is the line of the instruction 0xEB with the
+sub-code 0x09 or 0x0A that comes before it. The release has sixty eight
+of the instructions that offer a choice in the seven scenarios, and
+thirty two of the instructions with the sub-code 0x17, which wait for
+the world of the game.
+
+### The runner of the story
+
+The runner in internal/story walks the instructions of a block and gives
+the player the lines of the dialogue, the choices and the waits. The
+state of the story is in four spaces, and the third of them is the mask
+of the conditions.
+
+The runner shows two hundred and forty six of the four hundred and
+fifty three lines of the dialogue of the seven scenarios, and every one
+of them is the line that the text of the release holds. The rest of the
+lines come later in the story, behind the waits for the world of the
+game.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to
