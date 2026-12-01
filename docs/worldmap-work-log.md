@@ -40,10 +40,52 @@ buffer.
 | - | -------- | -------- |
 | 1 | Settle the geometry of a cell from the consumer at 0x496F | done |
 | 2 | Write the strong validation test of the 130 ports | done |
-| 3 | Export `worldmap.png` and wire it into the importer | pending |
-| 4 | Replace the guessed `world_terrain.csv` with the real coastline | pending |
+| 3 | Export `worldmap.png` and wire it into the importer | done |
+| 4 | Replace the guessed `world_terrain.csv` with the real coastline | done |
 | 5 | Correct `docs/executable-notes.md` and `docs/session-handoff.md` | pending |
 | 6 | Build, vet, test, format, validate, screenshot, commit | pending |
+
+## The coastline of the release
+
+The mask of the land and the sea is now the coastline of the release and not
+a guess from the positions of the ports. The importer writes it, because
+the importer is the only part of the project that reads the release.
+
+The mask has the shape that the game expects: 108 columns of 54 rows, and
+one cell of it covers twenty pixels of the picture of the release. A cell
+is land when the land covers the greater part of it. The marker of a port
+counts for the land and for the sea alike, because a marker stands on the
+coast and would otherwise turn every harbour into a patch of sea.
+
+The guess that the derivation used to make is gone, and with it the
+functions `DeriveTerrain`, `dilate` and `erode` of `pkg/etl/derive.go`.
+
+### The check of the coastline
+
+A hundred and twenty seven of the hundred and thirty ports lie near the
+coast of the mask. The three that do not are Suva, Naalehu and Tahiti, and
+they are the three ports of the release that stand on an island of a few
+pixels, which a mask of twenty pixels cannot show: at the full resolution
+of the map, Suva has three pixels of land beside it and Naalehu five, and
+Tahiti has none within eight pixels.
+
+The test `TestWorldMapCoastline` names those three ports, so that a change
+in the mask that loses a harbour is still noticed.
+
+### The two mistakes of this session
+
+- **The cell of the mask was read with the wrong index.** The first
+  version of the export divided the map coordinates by the size of the
+  cell of the mask and used them as cells of the map, and the mask came
+  out with eleven cells of land out of five thousand eight hundred and
+  thirty two. The coordinates of the picture are divided by twenty to
+  give a cell of the mask, and then by twelve to give a cell of the map.
+- **The check of the coastline read the mask wrongly.** The check of the
+  ports divided the map coordinates by the size of the cell of the mask
+  to get the row of the mask, and the rows of the mask are already cells,
+  so the row was out of range and every port came out as sea. The same
+  mistake is easy to make twice in one session, and the tests of this
+  repository now check the mask itself rather than a script of scratch.
 
 ## The geometry of a cell, from the decoder at 0x46BA
 

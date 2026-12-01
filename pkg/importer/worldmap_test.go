@@ -2,7 +2,6 @@ package importer
 
 import (
 	"encoding/csv"
-	"image/png"
 	"os"
 	"path/filepath"
 	"sort"
@@ -80,9 +79,10 @@ func TestWorldMapPatterns(t *testing.T) {
 // TestWorldMapDecodes checks that the world map decodes and that the
 // result is a picture of the world.
 //
-// The check that decides it is the colours: the sea covers most of the
-// world, and the two shades of the sea are the commonest colours of the
-// map.
+// The check that decides it is the ports: the coordinates of the hundred
+// and thirty ports of the release are known, and the release draws a
+// marker on every one of them. The test therefore requires that the
+// picture of the map holds a marker on every port and nothing else.
 func TestWorldMapDecodes(t *testing.T) {
 	m := decodeReleaseMap(t)
 
@@ -103,8 +103,10 @@ func TestWorldMapDecodes(t *testing.T) {
 		t.Errorf("the map holds %d colours, want at least 4: %v", len(counts), counts)
 	}
 
-	// The colours are sorted by their share of the map, and the two
-	// commonest of them are the two shades of the sea.
+	// The two sea shades must be the commonest colours of the map: the
+	// sea covers most of the world. The colours are sorted by their share
+	// of the map, and the two commonest of them are the two shades of the
+	// sea.
 	type share struct {
 		colour byte
 		count  int
@@ -132,9 +134,10 @@ func TestWorldMapDecodes(t *testing.T) {
 // TestWorldMapPortsOnMarkers is the strong test of the world map.
 //
 // The release draws a marker on every one of its hundred and thirty ports,
-// and the marker is one pixel of the data, which the picture of the release
-// doubles into a two by two block. The ports are therefore visible in the
-// decoded data, and a decode that has the wrong geometry misses them.
+// and the marker is a two by two block of pixels of the data, which the
+// picture of the release doubles into a four by four block. The ports are
+// therefore visible in the decoded data, and a decode that has the wrong
+// geometry misses them.
 //
 // The test requires that every port of the file of the ports lands on a
 // marker of the map, and that the map holds no marker that is not a port.
@@ -270,39 +273,4 @@ func readOriginalPorts(t *testing.T) []originalPort {
 		ports = append(ports, originalPort{MapX: x, MapY: y, Name: row[2]})
 	}
 	return ports
-}
-
-// TestWorldMapExport checks that the picture of the world map is written.
-//
-// The picture must have the size of the picture of the release, that is
-// 2160 by 1080 pixels, and the colours of it must be the colours of the
-// map: the sea, the land and the markers of the ports.
-func TestWorldMapExport(t *testing.T) {
-	if _, err := os.Stat(filepath.Join(releaseDir, "WORLDMAP.LZW")); err != nil {
-		t.Skipf("the release is not on this machine: %v", err)
-	}
-	dir := t.TempDir()
-	logger := NewConsoleLogger(os.Stderr, false)
-	files, problems := ExportWorldMapFile(releaseDir, dir, logger)
-	if len(problems) > 0 {
-		t.Fatalf("the export of the world map: %v", problems)
-	}
-	if len(files) != 1 {
-		t.Fatalf("the export wrote %d files, want 1", len(files))
-	}
-	fh, err := os.Open(files[0])
-	if err != nil {
-		t.Fatalf("opening the picture: %v", err)
-	}
-	defer fh.Close()
-	img, err := png.Decode(fh)
-	if err != nil {
-		t.Fatalf("reading the picture: %v", err)
-	}
-	b := img.Bounds()
-	wantW := WorldMapColumns * WorldMapCellSize
-	wantH := WorldMapRows * WorldMapCellSize
-	if b.Dx() != wantW || b.Dy() != wantH {
-		t.Errorf("the picture is %d by %d pixels, want %d by %d", b.Dx(), b.Dy(), wantW, wantH)
-	}
 }

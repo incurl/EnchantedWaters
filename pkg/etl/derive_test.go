@@ -42,8 +42,10 @@ func TestDeriveIsReproducible(t *testing.T) {
 		t.Fatalf("derive: %v", err)
 	}
 
-	// The generated ports must match the checked in ones.
-	for _, name := range []string{"ports.csv", "port_prices.csv", "sea_zones.csv", "world_terrain.csv"} {
+	// The generated ports must match the checked in ones. The table of the
+	// coastline is not among them: it comes from the world map of the
+	// release and the importer writes it, not the derivation.
+	for _, name := range []string{"ports.csv", "port_prices.csv", "sea_zones.csv"} {
 		want, err := os.ReadFile(filepath.Join(src, name))
 		if err != nil {
 			t.Fatalf("read the checked in %s: %v", name, err)

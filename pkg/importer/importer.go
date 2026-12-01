@@ -119,6 +119,17 @@ func Run(opts Options, log Logger) (*Result, error) {
 		result.Problems = append(result.Problems, p)
 		log.Problem("%s", p)
 	}
+
+	// --- the coastline of the world map ---
+	//
+	// The land and sea mask of the game is the coastline of the release
+	// and not a guess from the positions of the ports.
+	terrainFiles, terrainProblems := ExportWorldMapTerrain(opts.RawDir, opts.OutDir, log)
+	result.Files = append(result.Files, terrainFiles...)
+	for _, p := range terrainProblems {
+		result.Problems = append(result.Problems, p)
+		log.Problem("%s", p)
+	}
 	return result, nil
 }
 

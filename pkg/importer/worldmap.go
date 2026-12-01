@@ -1,11 +1,13 @@
 package importer
 
 import (
+	"encoding/csv"
 	"fmt"
 	"image"
 	"image/color"
 	"os"
 	"path/filepath"
+	"strconv"
 )
 
 // This file implements the decoder of the world map of the original game.
@@ -432,6 +434,11 @@ const (
 	worldMapSea = 0x00
 	// worldMapLand is the colour of the land.
 	worldMapLand = 0x0f
+	// worldMapMarkerA and worldMapMarkerB are the colours of the markers
+	// of the ports. The release draws a marker on every one of its
+	// hundred and thirty ports, and the marker stands on the coast.
+	worldMapMarkerA = 0x10
+	worldMapMarkerB = 0x12
 )
 
 // worldMapPalette builds the palette of the picture of the world map.
@@ -519,3 +526,141 @@ var (
 	worldMapShadePort      = color.RGBA{0xd8, 0x9b, 0x3c, 0xff}
 	worldMapShadePortFar   = color.RGBA{0xc0, 0x50, 0x50, 0xff}
 )
+
+// The geometry of the land and sea mask of the world map.
+//
+// The mask of this project is coarse: it is a land and sea mask and not a
+// picture, and one cell of it covers a block of the picture of the release.
+const (
+	// WorldMapTerrainCellSize is the size of one cell of the mask in the
+	// pixels of the picture of the release.
+	WorldMapTerrainCellSize = 20
+)
+
+// WorldMapTerrainRows is the number of rows of the mask.
+const WorldMapTerrainRows = WorldMapRows * WorldMapCellSize / WorldMapTerrainCellSize
+
+// WorldMapTerrainColumns is the number of columns of the mask.
+const WorldMapTerrainColumns = WorldMapColumns * WorldMapCellSize / WorldMapTerrainCellSize
+
+// WorldMapTerrainFile is the name of the file of the land and sea mask.
+const WorldMapTerrainFile = "world_terrain.csv"
+
+// ExportWorldMapTerrain writes the land and sea mask of the world map.
+//
+// The mask is the coastline of the release itself, and not a guess from
+// the positions of the ports: a cell of the mask is land when the land of
+// the map covers the greater part of it.
+//
+// The function returns the paths of the written files and the problems that
+// stopped it, in the manner of the other exporters.
+func ExportWorldMapTerrain(rawDir, outDir string, log Logger) (files, problems []string) {
+	mainEXE, err := os.ReadFile(filepath.Join(rawDir, "MAIN.EXE"))
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the coastline: %v", err)}
+	}
+	data, err := os.ReadFile(filepath.Join(rawDir, "WORLDMAP.LZW"))
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the coastline: %v", err)}
+	}
+	patterns, err := ReadWorldMapPatterns(mainEXE)
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the coastline: %v", err)}
+	}
+	m, err := DecodeWorldMap(data, patterns)
+	if err != nil {
+		return nil, []string{fmt.Sprintf("the coastline: %v", err)}
+	}
+	rows := worldMapTerrainRows(m)
+	path := filepath.Join(outDir, WorldMapTerrainFile)
+	if err := writeCSVTable(path, []string{"row", "terrain"}, rows); err != nil {
+		return nil, []string{fmt.Sprintf("the coastline: %v", err)}
+	}
+	land := 0
+	for _, r := range rows {
+		for i := 0; i < len(r[1]); i++ {
+			if r[1][i] == '#' {
+				land++
+			}
+		}
+	}
+	log.Info("the coastline: %d cells of %d pixels, %d of them land",
+		WorldMapTerrainColumns*WorldMapTerrainRows, WorldMapTerrainCellSize, land)
+	return []string{path}, nil
+}
+
+// worldMapTerrainRows builds the rows of the land and sea mask.
+//
+// The map of the data is in the resolution of the data, that is half of
+// the picture of the release in both directions, and the cell of the mask
+// covers twenty pixels of the picture, that is ten of the data.
+func worldMapTerrainRows(m *WorldMap) [][]string {
+	const dataCell = WorldMapTerrainCellSize / 2
+	rows := make([][]string, 0, WorldMapTerrainRows)
+	for ty := 0; ty < WorldMapTerrainRows; ty++ {
+		line := make([]byte, WorldMapTerrainColumns)
+		for tx := 0; tx < WorldMapTerrainColumns; tx++ {
+			land, sea := 0, 0
+			for dy := 0; dy < dataCell; dy++ {
+				for dx := 0; dx < dataCell; dx++ {
+					// The mask is in the space of the picture of the
+					// release, and the map of the data is half of
+					// the picture in both directions.
+					column := (tx*dataCell + dx) / WorldMapPatchSize
+					row := (ty*dataCell + dy) / WorldMapPatchSize
+					cell, ok := m.Cell(column, row)
+					if !ok {
+						continue
+					}
+					// The cell of the map is twelve by twelve pixels of
+					// the data, and the mask counts the pixels of the
+					// picture, that is four of them each.
+					for r := 0; r < WorldMapPatchSize; r++ {
+						for c := 0; c < WorldMapPatchSize; c++ {
+							switch cell[r][c] {
+							case worldMapLand:
+								land++
+							case worldMapSea:
+								sea++
+							case worldMapMarkerA, worldMapMarkerB:
+								// A marker of a port stands on the
+								// coast, so it counts for the sea
+								// and for the land alike.
+								land++
+								sea++
+							}
+						}
+					}
+				}
+			}
+			if land > sea {
+				line[tx] = '#'
+			} else {
+				line[tx] = '.'
+			}
+		}
+		rows = append(rows, []string{strconv.Itoa(ty), string(line)})
+	}
+	return rows
+}
+
+// writeCSVTable writes a table as a CSV file.
+//
+// The file has a header row and one row for every record, and the rows are
+// written in the order they are given.
+func writeCSVTable(path string, header []string, rows [][]string) error {
+	f, err := os.Create(path)
+	if err != nil {
+		return fmt.Errorf("create %s: %w", path, err)
+	}
+	defer f.Close()
+	cw := csv.NewWriter(f)
+	cw.UseCRLF = false
+	if err := cw.Write(header); err != nil {
+		return fmt.Errorf("write %s: %w", path, err)
+	}
+	if err := cw.WriteAll(rows); err != nil {
+		return fmt.Errorf("write %s: %w", path, err)
+	}
+	return cw.Error()
+}
