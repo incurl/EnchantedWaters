@@ -214,6 +214,52 @@ the kind of the block.
   opcodes of the text to three operand bytes, and requiring every block to
   parse, is what makes the answer stable.
 
+### What the operand of an instruction means
+
+The operand of the instructions that carry the text is **a byte offset into
+the table of the offsets of the text file**, and the index of the line is
+the operand divided by four. The table holds four byte offsets, so the
+index of a line and the offset of its entry in the table differ by a
+factor of four.
+
+The sub-code of an instruction says what the operand means. The two that
+carry the text are
+
+    0x0C 0x16   a line of the dialogue
+    0x8C 0x17   the speaker of the line
+
+and the ones that do not are
+
+    0x0C 0x14   a condition of the story
+    0x0C 0x15   a quantity of the story
+
+The proof is the text itself. The first scene of the first scenario runs
+
+    8c 17 00 00     the speaker, the line 0: |Old Guild Worker|
+    0c 14 00 01     a condition
+    0c 15 03 e8     a quantity
+    0c 16 00 c8     the line, the index 50: |Head Trader|
+    8c 17 01 00     the speaker, the index 64: |Head Trader|
+    0c 14 00 02     a condition
+    0c 15 27 10     a quantity
+    0c 16 02 bc     the line, the index 175
+
+and every one of the lines that the instructions name is the line of the
+text file under that index, and the line of the file of the ports that the
+importer already reads.
+
+### The count of the lines that agree
+
+Over the seven scenarios and the forty one scenes, the instructions that
+carry a line of the dialogue name
+
+    1046 lines that are the text of the scenario
+     331 that are not
+
+The ones that are not are the instructions of the sub-codes that do not
+carry a line, such as the conditions and the quantities, whose operand is
+a number of the story and not an index of a line.
+
 ## The steps, and where they stand
 
 | # | The step | The state |
