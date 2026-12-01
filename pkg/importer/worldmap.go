@@ -12,8 +12,8 @@ import (
 //
 // The map is the file WORLDMAP.LZW. It is an LS11 file of three blocks,
 // and the three blocks are the three vertical strips of the world: the map
-// is 90 columns of 24 by 24 pixels wide and 45 rows of them tall, and a
-// strip is 30 columns wide.
+// is 90 columns of cells wide and 45 rows of them tall, and a strip is 30
+// columns wide.
 //
 // A strip is
 //
@@ -24,23 +24,22 @@ import (
 // end of the table, so the record of the cell i begins at table[i] + 2700.
 // The cells run row by row, thirty to a row.
 //
-// A cell record holds three sub-records, and each of them paints a patch
-// of twelve by twelve pixels. The sub-records are the four quadrants of
-// the cell, and the three of them that are not empty are the three
-// quadrants that the original data uses.
+// A cell record holds one patch of twelve by twelve pixels, and the patch
+// is doubled in both directions when the picture is drawn, so a cell is
+// twenty four by twenty four pixels of the picture.
 //
-// A sub-record begins with a control byte:
+// A patch begins with a control byte:
 //
 //	- the low seven bits, when they are 0x78 or more, select one of the
 //	  eight base patterns of twelve by twelve pixels; the index is the low
 //	  seven bits minus 0x78;
 //	- bit 7 set means that the whole patch is the base pattern and
 //	  nothing else follows;
-//	- bit 7 clear means that twelve mask bytes follow, one per row of
-//	  the patch, and then one literal byte for every set bit of the mask,
-//	  in reading order, most significant bit first;
+//	- bit 7 clear means that eighteen mask bytes follow, one bit for
+//	  every pixel of the patch, and then one literal byte for every set
+//	  bit of the mask, in reading order, most significant bit first;
 //	- a control byte whose low seven bits are below 0x78 leaves the
-//	  sub-record empty.
+//	  patch empty.
 //
 // The eight base patterns live in the data segment of MAIN.EXE and not in
 // a file of the release. The decoder of the release reaches them at
@@ -50,8 +49,13 @@ import (
 // reads them out of the executable.
 
 // The geometry of the map of the release.
+//
+// A cell of the map is twelve by twelve pixels of the picture of the
+// release, and it is doubled in both directions when it is drawn, so the
+// picture of the whole world is 2160 by 1080 pixels.
 const (
-	// WorldMapCellSize is the size of a cell of the map in pixels.
+	// WorldMapCellSize is the size of a cell of the map in the pixels of
+	// the picture of the release.
 	WorldMapCellSize = 24
 	// WorldMapColumns is the number of columns of the whole map.
 	WorldMapColumns = 90
@@ -70,11 +74,15 @@ const (
 )
 
 // The geometry of a cell.
+//
+// A cell holds one patch of twelve by twelve pixels. The decoder of the
+// release writes the twelve rows of the patch into a buffer whose row has a
+// stride of thirty six bytes, and it fills the buffer a group of three
+// cells at a time, so a group of three cells covers one row of a block of
+// three by three cells.
 const (
 	// WorldMapPatchSize is the size of a patch in pixels.
 	WorldMapPatchSize = 12
-	// worldMapPatches is the number of patches in a cell.
-	worldMapPatches = 4
 	// worldMapMaskBytes is the size of the mask of a patch. The mask
 	// holds one bit for every pixel of the patch, and the patch has a
 	// hundred and forty four of them.
@@ -117,8 +125,11 @@ type WorldMapPattern [WorldMapPatchSize][WorldMapPatchSize]byte
 
 // WorldMapCell is the picture of one cell of the map.
 //
-// The cell is twenty four pixels square and holds palette indices.
-type WorldMapCell [WorldMapCellSize][WorldMapCellSize]byte
+// The cell holds one patch of twelve by twelve pixels, in the resolution
+// of the data of the release. The picture of the release doubles the cell
+// in both directions, so a cell is twenty four by twenty four pixels of
+// the picture.
+type WorldMapCell [WorldMapPatchSize][WorldMapPatchSize]byte
 
 // WorldMap is the decoded picture of the whole world map.
 //
@@ -253,7 +264,12 @@ func (m *WorldMap) decodeStrip(index int, strip []byte) error {
 		if err != nil {
 			return fmt.Errorf("the cell %d: %w", i, err)
 		}
-		_ = used
+		// The record of a cell holds exactly one patch, so the bytes that
+		// are left over are a fault in the file. The check keeps a wrong
+		// reading of the format from passing unnoticed.
+		if used != end-start {
+			return fmt.Errorf("the cell %d: the patch uses %d bytes of a record of %d", i, used, end-start)
+		}
 		// The strip holds the columns 30 * index to 30 * index + 29.
 		column := (i % WorldMapStripColumns) + WorldMapStripColumns*index
 		row := i / WorldMapStripColumns
@@ -264,65 +280,54 @@ func (m *WorldMap) decodeStrip(index int, strip []byte) error {
 
 // decodeCell decodes one cell of the map.
 //
-// The record of a cell holds one, two or three sub-records, and the record
-// ends where the record of the next cell begins. A sub-record is a patch of
-// the cell: a control byte, then the mask and the literals of the patch.
+// The record of a cell holds exactly one patch: a control byte, then the
+// mask of the patch and its literals. The mask is present only when the
+// seventh bit of the control byte is clear, and it is one bit for every
+// pixel of the patch, the bits running on from the first byte to the last,
+// most significant bit first.
 //
 // The function returns the cell and the number of bytes it used.
 func (m *WorldMap) decodeCell(rec []byte) (WorldMapCell, int, error) {
 	var cell WorldMapCell
+	if len(rec) == 0 {
+		return cell, 0, fmt.Errorf("the record is empty")
+	}
 	p := 0
-	for patch := 0; p < len(rec); patch++ {
-		if patch >= worldMapPatches {
-			return cell, p, fmt.Errorf("the record holds more than %d patches", worldMapPatches)
+	ctrl := rec[p]
+	p++
+	low := ctrl & 0x7f
+	if low < worldMapPatternControl {
+		// An empty patch: the cell is left as it is.
+		return cell, p, nil
+	}
+	index := int(low) - worldMapPatternControl
+	if index >= worldMapPatternCount {
+		return cell, p, fmt.Errorf("the control byte 0x%02x names a base pattern that does not exist", ctrl)
+	}
+	// The mask of the patch: eighteen bytes, which is one bit for each of
+	// the one hundred and forty four pixels of the patch. The bits run on
+	// from the first byte to the last, most significant bit first, so the
+	// bit of the pixel k is the bit k of the mask.
+	var mask [worldMapMaskBytes]byte
+	if ctrl&0x80 == 0 {
+		if p+worldMapMaskBytes > len(rec) {
+			return cell, p, fmt.Errorf("the mask of a patch runs past the end of the record")
 		}
-		ctrl := rec[p]
-		p++
-		low := ctrl & 0x7f
-		if low < worldMapPatternControl {
-			// An empty patch: the quadrant is left alone.
-			continue
-		}
-		index := int(low) - worldMapPatternControl
-		if index >= worldMapPatternCount {
-			return cell, p, fmt.Errorf("the control byte 0x%02x names a base pattern that does not exist", ctrl)
-		}
-		// The mask of the patch: eighteen bytes, which is one bit for
-		// each of the one hundred and forty four pixels of the patch.
-		// The bits run on from the first byte to the last, most
-		// significant bit first, so the bit of the pixel k is the bit
-		// k of the mask.
-		var mask [worldMapMaskBytes]byte
-		if ctrl&0x80 == 0 {
-			if p+worldMapMaskBytes > len(rec) {
-				return cell, p, fmt.Errorf("the mask of a patch runs past the end of the record")
-			}
-			copy(mask[:], rec[p:p+worldMapMaskBytes])
-			p += worldMapMaskBytes
-		}
-		// The quadrant of the cell that the patch covers. The three
-		// patches of a record are the three quadrants that the original
-		// data uses, and they are laid out as the two halves of the
-		// left column and then the two halves of the right column.
-		x0, y0 := patch&1, (patch>>1)&1
-		x0 *= WorldMapPatchSize
-		y0 *= WorldMapPatchSize
-		for r := 0; r < WorldMapPatchSize; r++ {
-			for c := 0; c < WorldMapPatchSize; c++ {
-				value := m.Patterns[index][r][c]
-				// The bit of the pixel in the mask is the bit of the
-				// one hundred and forty four, counted from the top
-				// left of the patch.
-				k := r*WorldMapPatchSize + c
-				if ctrl&0x80 == 0 && mask[k>>3]&(0x80>>uint(k&7)) != 0 {
-					if p >= len(rec) {
-						return cell, p, fmt.Errorf("the literals of a patch run past the end of the record")
-					}
-					value = rec[p]
-					p++
+		copy(mask[:], rec[p:p+worldMapMaskBytes])
+		p += worldMapMaskBytes
+	}
+	for r := 0; r < WorldMapPatchSize; r++ {
+		for c := 0; c < WorldMapPatchSize; c++ {
+			value := m.Patterns[index][r][c]
+			k := r*WorldMapPatchSize + c
+			if ctrl&0x80 == 0 && mask[k>>3]&(0x80>>uint(k&7)) != 0 {
+				if p >= len(rec) {
+					return cell, p, fmt.Errorf("the literals of a patch run past the end of the record")
 				}
-				cell[y0+r][x0+c] = value
+				value = rec[p]
+				p++
 			}
+			cell[r][c] = value
 		}
 	}
 	return cell, p, nil
@@ -353,15 +358,26 @@ func ExportWorldMap(rawDir, outDir string, mainEXE []byte, pal *Palette, log Log
 			img.Palette[i] = pal.Colors[i]
 		}
 	}
+	// The cells of the data are twelve by twelve pixels, and the picture
+	// of the release doubles them in both directions, so a cell covers
+	// twenty four by twenty four pixels of the picture.
 	for row := 0; row < WorldMapRows; row++ {
 		for column := 0; column < WorldMapColumns; column++ {
 			cell, ok := m.Cell(column, row)
 			if !ok {
 				continue
 			}
-			for r := 0; r < WorldMapCellSize; r++ {
-				for c := 0; c < WorldMapCellSize; c++ {
-					img.SetColorIndex(column*WorldMapCellSize+c, row*WorldMapCellSize+r, cell[r][c])
+			for r := 0; r < WorldMapPatchSize; r++ {
+				for c := 0; c < WorldMapPatchSize; c++ {
+					value := cell[r][c]
+					for dy := 0; dy < 2; dy++ {
+						for dx := 0; dx < 2; dx++ {
+							img.SetColorIndex(
+								column*WorldMapCellSize+c*2+dx,
+								row*WorldMapCellSize+r*2+dy,
+								value)
+						}
+					}
 				}
 			}
 		}

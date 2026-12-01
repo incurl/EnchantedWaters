@@ -1,9 +1,11 @@
 package importer
 
 import (
+	"encoding/csv"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"testing"
 )
 
@@ -12,6 +14,18 @@ import (
 // The tests of the world map need the files of the release, and they skip
 // themselves when the directory is not there.
 const releaseDir = "/home/peter/Downloads/Uncharted2"
+
+// The configuration of this repository, which holds the ports.
+const configDir = "../../assets/config"
+
+// The two colours of the marker of a port in the picture of the release.
+//
+// The release draws the ports in two colours, and the data of the map holds
+// them as the palette indices 0x10 and 0x12.
+const (
+	worldMapMarkerA = 0x10
+	worldMapMarkerB = 0x12
+)
 
 // TestWorldMapPatterns checks the eight base patterns of the cell decoder.
 //
@@ -65,11 +79,136 @@ func TestWorldMapPatterns(t *testing.T) {
 // TestWorldMapDecodes checks that the world map decodes and that the
 // result is a picture of the world.
 //
-// The check that decides it is the ports: the coordinates of the hundred
-// and thirty ports of the release are known, and a port sits on the land
-// of the map. The test therefore requires that the map is mostly sea with
-// a good share of land, and that it is not a single flat colour.
+// The check that decides it is the colours: the sea covers most of the
+// world, and the two shades of the sea are the commonest colours of the
+// map.
 func TestWorldMapDecodes(t *testing.T) {
+	m := decodeReleaseMap(t)
+
+	if len(m.Cells) != WorldMapColumns*WorldMapRows {
+		t.Errorf("the map holds %d cells, want %d", len(m.Cells), WorldMapColumns*WorldMapRows)
+	}
+
+	// Count the colours of the whole map.
+	counts := map[byte]int{}
+	for i := range m.Cells {
+		for r := 0; r < WorldMapPatchSize; r++ {
+			for c := 0; c < WorldMapPatchSize; c++ {
+				counts[m.Cells[i][r][c]]++
+			}
+		}
+	}
+	if len(counts) < 4 {
+		t.Errorf("the map holds %d colours, want at least 4: %v", len(counts), counts)
+	}
+
+	// The colours are sorted by their share of the map, and the two
+	// commonest of them are the two shades of the sea.
+	type share struct {
+		colour byte
+		count  int
+	}
+	shares := make([]share, 0, len(counts))
+	for c, n := range counts {
+		shares = append(shares, share{colour: c, count: n})
+	}
+	sort.Slice(shares, func(i, j int) bool { return shares[i].count > shares[j].count })
+	total := WorldMapColumns * WorldMapRows * WorldMapPatchSize * WorldMapPatchSize
+	if len(shares) < 2 {
+		t.Fatalf("the map holds %d colours, want at least 2", len(shares))
+	}
+	if shares[0].count*2 < total/2 {
+		t.Errorf("the most common colour %d covers only %d of %d pixels",
+			shares[0].colour, shares[0].count, total)
+	}
+	if shares[0].colour == shares[1].colour {
+		t.Errorf("the two most common colours are both %d", shares[0].colour)
+	}
+	t.Logf("the map: %d colours, the commonest are %d (%d) and %d (%d) of %d pixels",
+		len(counts), shares[0].colour, shares[0].count, shares[1].colour, shares[1].count, total)
+}
+
+// TestWorldMapPortsOnMarkers is the strong test of the world map.
+//
+// The release draws a marker on every one of its hundred and thirty ports,
+// and the marker is one pixel of the data, which the picture of the release
+// doubles into a two by two block. The ports are therefore visible in the
+// decoded data, and a decode that has the wrong geometry misses them.
+//
+// The test requires that every port of the file of the ports lands on a
+// marker of the map, and that the map holds no marker that is not a port.
+func TestWorldMapPortsOnMarkers(t *testing.T) {
+	m := decodeReleaseMap(t)
+
+	ports := readOriginalPorts(t)
+
+	// The pixels of the data, in the resolution of the data: ninety
+	// columns of cells of twelve pixels, forty five rows of them.
+	width := WorldMapColumns * WorldMapPatchSize
+	height := WorldMapRows * WorldMapPatchSize
+
+	pixels := make([]byte, width*height)
+	for row := 0; row < WorldMapRows; row++ {
+		for column := 0; column < WorldMapColumns; column++ {
+			cell, ok := m.Cell(column, row)
+			if !ok {
+				continue
+			}
+			for r := 0; r < WorldMapPatchSize; r++ {
+				for c := 0; c < WorldMapPatchSize; c++ {
+					x := column*WorldMapPatchSize + c
+					y := row*WorldMapPatchSize + r
+					pixels[y*width+x] = cell[r][c]
+				}
+			}
+		}
+	}
+
+	// A marker is a pixel of one of the two marker colours.
+	isMarker := func(v byte) bool { return v == worldMapMarkerA || v == worldMapMarkerB }
+
+	// Every port must land on a marker.
+	markerAt := map[[2]int]bool{}
+	for _, p := range ports {
+		// The coordinates of the ports file are in the space of the
+		// picture of the release, which is twice as wide and as high as
+		// the data.
+		x := p.MapX / 2
+		y := p.MapY / 2
+		if x < 0 || y < 0 || x >= width || y >= height {
+			t.Errorf("the port %s lies outside the map", p.Name)
+			continue
+		}
+		v := pixels[y*width+x]
+		if !isMarker(v) {
+			t.Errorf("the port %s at %d, %d lies on the colour %d and not on a marker",
+				p.Name, p.MapX, p.MapY, v)
+			continue
+		}
+		markerAt[[2]int{x, y}] = true
+	}
+
+	// And the map must hold no marker that is not a port.
+	markers := 0
+	for y := 0; y < height; y++ {
+		for x := 0; x < width; x++ {
+			if !isMarker(pixels[y*width+x]) {
+				continue
+			}
+			markers++
+			if !markerAt[[2]int{x, y}] {
+				t.Errorf("the map holds a marker at %d, %d and no port is there", x, y)
+			}
+		}
+	}
+	t.Logf("the map holds %d markers of the data, and the file of the ports holds %d ports",
+		markers, len(ports))
+}
+
+// decodeReleaseMap decodes the world map of the release, and skips the
+// test when the release is not on this machine.
+func decodeReleaseMap(t *testing.T) *WorldMap {
+	t.Helper()
 	exe, err := os.ReadFile(filepath.Join(releaseDir, "MAIN.EXE"))
 	if err != nil {
 		t.Skipf("the release is not on this machine: %v", err)
@@ -86,47 +225,48 @@ func TestWorldMapDecodes(t *testing.T) {
 	if err != nil {
 		t.Fatalf("decoding the world map: %v", err)
 	}
-	if len(m.Cells) != WorldMapColumns*WorldMapRows {
-		t.Errorf("the map holds %d cells, want %d", len(m.Cells), WorldMapColumns*WorldMapRows)
-	}
+	return m
+}
 
-	// Count the colours of the whole map.
-	counts := map[byte]int{}
-	for i := range m.Cells {
-		for r := 0; r < WorldMapCellSize; r++ {
-			for c := 0; c < WorldMapCellSize; c++ {
-				counts[m.Cells[i][r][c]]++
-			}
+// originalPort is one port of the release.
+type originalPort struct {
+	MapX int
+	MapY int
+	Name string
+}
+
+// readOriginalPorts reads the ports of the release.
+//
+// The file of the ports of this repository holds the columns map_x, map_y,
+// name and raw_19, and the order of the columns matters.
+func readOriginalPorts(t *testing.T) []originalPort {
+	t.Helper()
+	fh, err := os.Open(filepath.Join(configDir, "original_ports.csv"))
+	if err != nil {
+		t.Fatalf("opening the file of the ports: %v", err)
+	}
+	defer fh.Close()
+	rows, err := csv.NewReader(fh).ReadAll()
+	if err != nil {
+		t.Fatalf("reading the file of the ports: %v", err)
+	}
+	if len(rows) < 2 {
+		t.Fatalf("the file of the ports holds %d rows", len(rows))
+	}
+	ports := make([]originalPort, 0, len(rows)-1)
+	for _, row := range rows[1:] {
+		if len(row) < 3 {
+			t.Fatalf("the row %v of the file of the ports is too short", row)
 		}
+		x, err := strconv.Atoi(row[0])
+		if err != nil {
+			t.Fatalf("the map_x %q of the port %q is not a number", row[0], row[2])
+		}
+		y, err := strconv.Atoi(row[1])
+		if err != nil {
+			t.Fatalf("the map_y %q of the port %q is not a number", row[1], row[2])
+		}
+		ports = append(ports, originalPort{MapX: x, MapY: y, Name: row[2]})
 	}
-	if len(counts) < 4 {
-		t.Errorf("the map holds %d colours, want at least 4: %v", len(counts), counts)
-	}
-
-	// The two sea shades must be the most common colours of the map: the
-	// sea covers most of the world.
-	total := WorldMapColumns * WorldMapRows * WorldMapCellSize * WorldMapCellSize
-	// The colours are sorted by their share of the map, and the two
-	// commonest of them are the two shades of the sea.
-	type share struct {
-		colour byte
-		count  int
-	}
-	shares := make([]share, 0, len(counts))
-	for c, n := range counts {
-		shares = append(shares, share{colour: c, count: n})
-	}
-	sort.Slice(shares, func(i, j int) bool { return shares[i].count > shares[j].count })
-	if len(shares) < 2 {
-		t.Fatalf("the map holds %d colours, want at least 2", len(shares))
-	}
-	if shares[0].count*2 < total/2 {
-		t.Errorf("the most common colour %d covers only %d of %d pixels",
-			shares[0].colour, shares[0].count, total)
-	}
-	if shares[0].colour == shares[1].colour {
-		t.Errorf("the two most common colours are both %d", shares[0].colour)
-	}
-	t.Logf("the map: %d colours, the commonest are %d (%d) and %d (%d) of %d pixels",
-		len(counts), shares[0].colour, shares[0].count, shares[1].colour, shares[1].count, total)
+	return ports
 }
