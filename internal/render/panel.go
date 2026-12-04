@@ -155,3 +155,11 @@ func DrawSelectionMarker(c *Canvas, x, y int) {
 func DimCanvas(c *Canvas) {
 	fillRect(c, 0, 0, c.width, c.height, color.RGBA{0, 0, 0, 0x70})
 }
+
+// FillRect fills a rectangle of the canvas with a colour.
+//
+// The rectangle is clipped to the canvas, and a rectangle of no size
+// draws nothing.
+func FillRect(c *Canvas, x, y, w, h int, col color.Color) {
+	fillRect(c, x, y, w, h, col)
+}

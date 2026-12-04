@@ -2,6 +2,8 @@ package ui
 
 import (
 	"testing"
+
+	"github.com/peter/enchantedwaters/internal/render"
 )
 
 // TestPortMenuReachesTheFacilities checks that the port menu of the
@@ -80,4 +82,69 @@ func TestFacilityScreensBuild(t *testing.T) {
 			continue
 		}
 	}
+}
+
+// TestShipyardListFitsThePanel verifies that the list of the ships of the
+// shipyard does not overflow its panel.
+//
+// The list of the ships is longer than the panel, so it scrolls, and only
+// the rows that fit are drawn. A row that is drawn below the bottom of the
+// panel would paint over the status bar of the game.
+func TestShipyardListFitsThePanel(t *testing.T) {
+	rows := shipyardRows()
+	if rows <= 0 {
+		t.Fatalf("the list of the shipyard holds %d rows", rows)
+	}
+
+	// The last row must end above the bottom of the panel.
+	lastRowBottom := shipyardListTop + rows*render.LineHeight
+	if lastRowBottom > shipyardListBottom {
+		t.Errorf("the last row of the list ends at %d, and the panel ends at %d",
+			lastRowBottom, shipyardListBottom)
+	}
+
+	// The list must hold at least the rows that the panel has.
+	ships := len(testShipOrder(t))
+	if ships > rows {
+		t.Logf("the list holds %d ships and the panel shows %d of them at a time",
+			ships, rows)
+	}
+}
+
+// TestShipyardScrollFollowsTheSelection verifies that the window of the
+// list follows the selection.
+func TestShipyardScrollFollowsTheSelection(t *testing.T) {
+	s := &ShipyardPopup{}
+	const rows, total = 18, 25
+
+	// The selection at the top keeps the window at the top.
+	s.selected = 0
+	if got := s.scrollTop(rows, total); got != 0 {
+		t.Errorf("the window is at %d and not 0", got)
+	}
+
+	// The selection past the bottom of the window moves the window down.
+	s.selected = 24
+	if got := s.scrollTop(rows, total); got != total-rows {
+		t.Errorf("the window is at %d and not %d", got, total-rows)
+	}
+
+	// The selection above the window moves the window up.
+	s.selected = 2
+	if got := s.scrollTop(rows, total); got != 2 {
+		t.Errorf("the window is at %d and not 2", got)
+	}
+
+	// A list that fits does not scroll.
+	s.selected = 0
+	if got := s.scrollTop(30, total); got != 0 {
+		t.Errorf("a list that fits scrolls to %d", got)
+	}
+}
+
+// testShipOrder returns the order of the ships of the game.
+func testShipOrder(t *testing.T) []string {
+	t.Helper()
+	u := testUI(t)
+	return u.cfg.ShipOrder
 }

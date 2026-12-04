@@ -17,6 +17,8 @@ type ShipyardPopup struct {
 	portID string
 	// selected is the index of the highlighted ship class.
 	selected int
+	// top is the index of the first row that the panel shows.
+	top int
 }
 
 // NewShipyardPopup creates the shipyard screen.
@@ -38,6 +40,27 @@ func (s *ShipyardPopup) Update() bool {
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyDown) {
 		s.selected = (s.selected + 1) % len(ships)
+	}
+	// The page keys move the selection by a whole window, so that the
+	// long list can be gone through quickly.
+	rows := shipyardRows()
+	if inpututil.IsKeyJustPressed(ebiten.KeyPageUp) {
+		s.selected -= rows
+		if s.selected < 0 {
+			s.selected = 0
+		}
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyPageDown) {
+		s.selected += rows
+		if s.selected > len(ships)-1 {
+			s.selected = len(ships) - 1
+		}
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyHome) {
+		s.selected = 0
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyEnd) {
+		s.selected = len(ships) - 1
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
 		return false
@@ -117,6 +140,38 @@ func (s *ShipyardPopup) buy(shipID string) {
 	s.ui.Message("bought %s for %d gold (trade-in %d)", s.ui.cfg.Ship(shipID).Name, int(quote.Cost), int(quote.TradeIn))
 }
 
+// The geometry of the list of the ships of the shipyard.
+//
+// The list of the ships is longer than the panel, so it scrolls: only the
+// rows that fit are drawn, and the selection moves the window when it
+// goes past the top or the bottom of it.
+const (
+	// shipyardListTop is the distance from the top of the panel to the
+	// first row of the list.
+	shipyardListTop = 52
+	// shipyardListBottom is the distance from the top of the panel to
+	// the bottom of the list.
+	shipyardListBottom = 232
+	// shipyardColumnStats is the x of the column of the statistics.
+	//
+	// The name of a ship is at most twenty characters, and a character
+	// of the font of the game is eight pixels wide, so the column of the
+	// statistics starts after the longest name.
+	shipyardColumnStats = 16 + 20*render.CharWidth + 8
+	// shipyardColumnPrice is the x of the right edge of the column of
+	// the price.
+	//
+	// The right edge of the panel is at 420, and the bar of the scroll
+	// is eight pixels wide, so the column ends before it.
+	shipyardColumnPrice = 420 - 20
+)
+
+// shipyardRows returns the number of the rows of the list that fit in the
+// panel.
+func shipyardRows() int {
+	return (shipyardListBottom - shipyardListTop) / render.LineHeight
+}
+
 // Draw implements Popup.
 func (s *ShipyardPopup) Draw(canvas *render.Canvas) {
 	ships := s.ui.cfg.ShipOrder
@@ -127,10 +182,10 @@ func (s *ShipyardPopup) Draw(canvas *render.Canvas) {
 	render.DrawPanel(canvas, x, y, w, h, render.ColorPanel)
 
 	render.DrawText(canvas, "Shipyard", x+12, y+10, render.ColorTextBright)
+	render.DrawTextRight(canvas, fmt.Sprintf("Industry %d", int(s.ui.world.PortIndustry(s.portID))),
+		x+w-12, y+10, render.ColorTextDim)
 	render.DrawText(canvas, "R: repair  V: sell  T: rate  I: invest  enter: buy  esc: back",
 		x+12, y+22, render.ColorTextDim)
-	render.DrawText(canvas, fmt.Sprintf("Industry %d", int(s.ui.world.PortIndustry(s.portID))),
-		x+w-12, y+22, render.ColorTextDim)
 
 	// The repair quote.
 	fleetID := s.ui.world.PlayerEntity()
@@ -142,26 +197,83 @@ func (s *ShipyardPopup) Draw(canvas *render.Canvas) {
 	}
 	render.DrawText(canvas, repairText, x+12, y+36, render.ColorTextDim)
 
-	for i, shipID := range ships {
+	// The list scrolls, and the window follows the selection.
+	rows := shipyardRows()
+	top := s.scrollTop(rows, len(ships))
+
+	for row := 0; row < rows; row++ {
+		i := top + row
+		if i >= len(ships) {
+			break
+		}
+		shipID := ships[i]
 		ship := s.ui.cfg.Ship(shipID)
 		if ship == nil {
 			continue
 		}
-		rowY := y + 52 + i*render.LineHeight
+		rowY := y + shipyardListTop + row*render.LineHeight
 		colour := render.ColorText
 		if i == s.selected {
 			render.DrawSelectionMarker(canvas, x+6, rowY)
 			colour = render.ColorTextBright
 		}
 		render.DrawText(canvas, ship.Name, x+16, rowY, colour)
-		render.DrawText(canvas, fmt.Sprintf("hull %d  crew %d  hold %d", int(ship.HullPoints), ship.MaxSailors, int(ship.CargoCapacity)), x+120, rowY, render.ColorTextDim)
+		render.DrawText(canvas, fmt.Sprintf("hull %3d crew %3d hold %4d",
+			int(ship.HullPoints), ship.MaxSailors, int(ship.CargoCapacity)),
+			x+shipyardColumnStats, rowY, render.ColorTextDim)
+
 		pq := s.ui.world.QuotePurchase(shipID, s.portID)
 		if pq.IndustryRequired > 0 {
-			render.DrawTextRight(canvas, fmt.Sprintf("needs industry %d", pq.IndustryRequired), x+w-12, rowY, render.ColorBad)
+			render.DrawTextRight(canvas, fmt.Sprintf("ind. %d", pq.IndustryRequired),
+				x+shipyardColumnPrice, rowY, render.ColorBad)
 			continue
 		}
-		render.DrawTextRight(canvas, fmt.Sprintf("%d", int(pq.Cost)), x+w-12, rowY, render.ColorGold)
+		render.DrawTextRight(canvas, fmt.Sprintf("%d", int(pq.Cost)),
+			x+shipyardColumnPrice, rowY, render.ColorGold)
 	}
+
+	// The bar of the scroll, when the list is longer than the panel.
+	if len(ships) > rows {
+		barX := x + w - 8
+		barTop := y + shipyardListTop
+		barHeight := shipyardListBottom - shipyardListTop
+		// The thumb is as tall as the window is of the whole list,
+		// and it is at the place of the window.
+		thumb := barHeight * rows / len(ships)
+		if thumb < 4 {
+			thumb = 4
+		}
+		thumbY := barTop + (barHeight-thumb)*top/(len(ships)-rows)
+		render.FillRect(canvas, barX, barTop, 2, barHeight, render.ColorBorder)
+		render.FillRect(canvas, barX, thumbY, 2, thumb, render.ColorTextBright)
+	}
+}
+
+// scrollTop returns the index of the first row of the list that the panel
+// shows.
+//
+// The window is the one that holds the selection: when the selection is
+// above the window, the window moves up to it, and when it is below the
+// window, the window moves down.
+func (s *ShipyardPopup) scrollTop(rows, total int) int {
+	if total <= rows {
+		return 0
+	}
+	top := s.top
+	if s.selected < top {
+		top = s.selected
+	}
+	if s.selected >= top+rows {
+		top = s.selected - rows + 1
+	}
+	if top > total-rows {
+		top = total - rows
+	}
+	if top < 0 {
+		top = 0
+	}
+	s.top = top
+	return top
 }
 
 // TavernPopup is the recruit and rumour screen.
