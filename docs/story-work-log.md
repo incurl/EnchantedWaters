@@ -1252,3 +1252,51 @@ the runner stops there until the game sets the numbers.
 
 This is the gate that the earlier versions of the model could not pass,
 and it is a gate on the state of the game and not on the decoder.
+
+## The keyboard of the release
+
+The release reads the keyboard through `int 0x16` of the BIOS, and the
+two routines that wrap it are in the first segment of `MAIN.EXE`:
+
+- **`0x0000:0x2A7F`** — *is a key available?* It sets `DS = 0x40` and
+  does `or byte ptr [0x17], 0x20`, which sets the NumLock bit of the
+  shift flags of the BIOS, so that the arrow keys of the numeric keypad
+  come back as the arrows and not as digits. Then `mov ah,1; int 16h`
+  and it returns 1 when a key is waiting and 0 when it is not.
+- **`0x0000:0x2A99`** — *read a key.* `xor ah,ah; int 16h` and it
+  returns the key in `ax`: the scan code in `ah` and the character in
+  `al`.
+
+Two wrappers are built on them:
+
+- **`0x0000:0x3FEE`** — *wait for a key.* It polls `0x2A7F` until a key
+  is available, then it reads it with `0x2A99`.
+- **`0x0000:0x4005`** — *read a key and turn it into a command.*
+
+### The table of the keys
+
+The wrapper at `0x4005` compares the key with `0x100`: a key below it is
+an ordinary character and it goes to `0x4085`. A key at or above it is an
+extended key, and the code subtracts `0x3B` from the scan code and uses
+the result as the index of a jump table at `0x4025`, which holds
+twenty five entries for the scan codes `0x3B` to `0x53`.
+
+| scan | key | handler | command |
+|---|---|---|---|
+| `0x3B` | F1 | `0x405B` | `0x16` |
+| `0x3C` | F2 | `0x405F` | `0x14` |
+| `0x3D` | F3 | `0x4063` | `0x02` |
+| `0x3E` | F4 | `0x4067` | `0x19` |
+| `0x48` | Up | `0x406B` | `0x1E` |
+| `0x49` | PgUp | `0x406F` | `0x3F` |
+| `0x4B` | Left | `0x4073` | `0x1D` |
+| `0x4D` | Right | `0x4077` | `0x1C` |
+| `0x50` | Down | `0x407B` | `0x1F` |
+| `0x51` | PgDn | `0x407F` | `0x3E` |
+| `0x53` | Del | `0x4083` | — |
+
+Every other entry of the table goes to `0x4057`, which returns `0xFF`:
+the key does nothing. So the release answers to **eleven keys**: the four
+arrows, PgUp, PgDn, Del and F1 to F4. The arrows are the only ones that
+move anything, and the command bytes `0x1C` to `0x1F` are four
+consecutive numbers, one for each direction.
