@@ -51,7 +51,16 @@ const (
 type State struct {
 	// World holds the numbers of the world that the story reads: the
 	// day, the month, the year, a flag and two other numbers.
+	//
+	// The game sets them from the world, and the story of the release
+	// reads only the day and the month of them.
 	World [6]int
+	// WorldSource gives the numbers of the world when it is set.
+	//
+	// The game sets it, so that the story reads the date of the session
+	// and not a number that was written into the state by hand. It is
+	// nil when the state holds the numbers itself.
+	WorldSource func() [6]int
 	// Gold is the gold of the player.
 	//
 	// The release keeps it in thirty two bits at 0x1432 and 0x1434,
@@ -843,19 +852,23 @@ func (r *Runner) kindText(ins importer.StoryInstruction, op importer.StoryOp) {
 // The result is minus one when the instruction copies no number of the
 // world.
 func (r *Runner) worldValue(subCommand int) int {
+	world := r.State.World
+	if r.State.WorldSource != nil {
+		world = r.State.WorldSource()
+	}
 	switch subCommand {
 	case 2:
-		return r.State.World[worldDay]
+		return world[worldDay]
 	case 3:
-		return r.State.World[worldMonth]
+		return world[worldMonth]
 	case 4:
-		return r.State.World[worldYear]
+		return world[worldYear]
 	case 5:
-		return r.State.World[worldFlag]
+		return world[worldFlag]
 	case 6:
-		return r.State.World[worldMoney]
+		return world[worldMoney]
 	case 7:
-		return r.State.World[worldOther]
+		return world[worldOther]
 	}
 	return -1
 }
@@ -867,21 +880,42 @@ func (r *Runner) worldValue(subCommand int) int {
 // offset 0x53FC: the addition, the subtraction, the multiplication and
 // the division.
 func (r *Runner) arithmetic(ins importer.StoryInstruction, op importer.StoryOp) {
-	left := r.State.Get(op.Field, op.Value)
-	right := int(ins.Sub())
-	switch op.Command {
-	case 0:
-		r.State.Set(op.Field, op.Value, left+right)
-	case 1:
-		r.State.Set(op.Field, op.Value, left-right)
-	case 2:
-		r.State.Set(op.Field, op.Value, left*right)
-	case 3:
-		if right == 0 {
-			return
-		}
-		r.State.Set(op.Field, op.Value, left/right)
+	if len(ins.Operand) < 2 {
+		return
 	}
+	// The handler of the release reads two bytes: the first one names
+	// the number that the instruction writes, and the second one names
+	// the number that it reads. Both are looked up in the state, so the
+	// arithmetic of the story works on the numbers of the story and not
+	// on a literal.
+	destination := int(ins.Operand[0])
+	source := int(ins.Operand[1])
+	di := r.State.Get(SpaceByte, destination)
+	si := r.State.Get(SpaceByte, source)
+
+	// The operation is the field of the bits 0, 1 and 5 of the opcode,
+	// which is what the release masks at the offset 0x5361.
+	switch ins.Opcode & 0x23 {
+	case 0:
+		di += si
+	case 1:
+		di -= si
+	case 2:
+		di *= si
+	case 3:
+		if si != 0 {
+			di /= si
+		}
+	case 0x1d:
+		// The shift left of the release, by the bits 0 to 2 of the
+		// sub-code.
+		di <<= uint(ins.Sub() & 7)
+	case 0x1e, 0x1f:
+		di >>= uint(ins.Sub() & 7)
+	default:
+		return
+	}
+	r.State.Set(SpaceByte, destination, di)
 }
 
 // trimLine removes the line break at the end of a line of the dialogue.

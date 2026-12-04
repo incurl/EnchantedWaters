@@ -902,6 +902,44 @@ bytes of it: the instruction with the opcode 0x92 at the offset 81 has the
 operand 0B 0C 00 4F, and the target is the number 79 that the last two
 bytes make.
 
+### The arithmetic of the story
+
+The handler of the second kind of block at the offset 0x537E reads two
+bytes: the first one names the number that the instruction writes and the
+second one names the number that it reads. Both are looked up in the
+state, so the arithmetic works on the numbers of the story and not on a
+literal.
+
+The operation is the field of the bits 0, 1 and 5 of the opcode, which is
+what the release masks at the offset 0x5361:
+
+    0x00   the addition
+    0x01   the subtraction
+    0x02   the multiplication
+    0x03   the division
+    0x1D   the shift left, by the bits 0 to 2 of the sub-code
+    0x1E   the shift right
+    0x1F   the shift right
+
+### The date of the world
+
+The story reads only two of the six numbers of the world: the day, six
+hundred and thirty four times, and the month, one thousand eight hundred
+and eighty nine times. The year, the flag and the two other numbers are
+never read by the seven scenarios.
+
+The state of the story has a source for the numbers of the world, and the
+game sets it to the date of the session, so that the story reads the date
+of the world and not a number that was written by hand.
+
+### The wait of the opening
+
+The instruction with the opcode 0x8C and the sub-code 0x17 at the offset
+497 of the first block is the wait of the story: the story shows the
+offer of the old guild worker and then waits for the world. The loop at
+the offsets 509 and 514 is the layout of the text, and its target is not
+the start of an instruction, so the runner does not follow it.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

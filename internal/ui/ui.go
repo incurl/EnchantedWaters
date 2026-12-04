@@ -386,7 +386,15 @@ func (u *UI) OpenStory() bool {
 		u.Message("the story of the original game is not in the tables")
 		return false
 	}
-	runner := story.New(scenario, story.OpenState())
+	// The story reads the date of the session: the release copies the
+	// day and the month of the world into the numbers of the story, and
+	// the branches of the story wait for them.
+	state := story.OpenState()
+	world := u.world
+	state.WorldSource = func() [6]int {
+		return [6]int{world.Day(), world.Month(), world.Year(), 0, 0, 0}
+	}
+	runner := story.New(scenario, state)
 	u.popups.Push(NewStoryPopup(u, runner))
 	return true
 }
