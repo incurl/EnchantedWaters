@@ -7,6 +7,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
+	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/internal/render"
 	"github.com/peter/enchantedwaters/internal/story"
 )
@@ -28,8 +29,13 @@ var (
 // StoryPopup shows the conversation of the story.
 //
 // The popup shows one line of the dialogue at a time, and it offers the
-// choices of the story when the story asks the player to pick one.
+// choices of the story when the story asks the player to pick one. The
+// portrait of the speaker is drawn beside the window when the tables of
+// the game hold one for the name of the speaker.
 type StoryPopup struct {
+	// ui is the parent interface, and it gives the portrait of the
+	// speaker.
+	ui *UI
 	// runner runs the story.
 	runner *story.Runner
 	// line is the line of the dialogue that the popup shows.
@@ -48,10 +54,25 @@ type StoryPopup struct {
 //
 // The runner must already have a line to show, and the call to Step
 // gives it one.
-func NewStoryPopup(r *story.Runner) *StoryPopup {
-	p := &StoryPopup{runner: r}
+func NewStoryPopup(u *UI, r *story.Runner) *StoryPopup {
+	p := &StoryPopup{ui: u, runner: r}
 	p.next()
 	return p
+}
+
+// portraitOf gives the number of the portrait of a speaker.
+//
+// The table of the characters of the story says which portrait every
+// character has, and the name of the speaker is the name that the
+// dialogue of the story writes.
+//
+// The result is minus one when the tables hold no portrait for the
+// speaker.
+func (s *StoryPopup) portraitOf(name string) int {
+	if s.ui == nil || s.ui.cfg == nil {
+		return -1
+	}
+	return config.PortraitOfSpeaker(s.ui.cfg.OriginalStoryNPCs, name)
 }
 
 // Title implements Popup.
@@ -112,7 +133,12 @@ func (s *StoryPopup) Update() bool {
 // Draw implements Popup.
 func (s *StoryPopup) Draw(c *render.Canvas) {
 	w, h := c.Size()
+	// The window is as tall as the portrait of the speaker, with a
+	// little space above and below it.
 	boxHeight := 96
+	if s.ui != nil && s.ui.art != nil && len(s.ui.art.Portraits) > 0 {
+		boxHeight = 80 + 16
+	}
 	top := h - boxHeight - 16
 	left := 24
 	right := w - 24
@@ -128,23 +154,33 @@ func (s *StoryPopup) Draw(c *render.Canvas) {
 		}
 	}
 
+	// The portrait of the speaker is drawn on the left of the window
+	// when the tables of the game hold one, and the text then starts
+	// after it.
+	textLeft := left + 12
+	if index := s.portraitOf(speakerName(s.line.Speaker)); index >= 0 && s.ui != nil {
+		if s.ui.DrawPortrait(c, index, left+8, top+8) {
+			textLeft = left + 8 + 64 + 12
+		}
+	}
+
 	if len(s.choices) > 0 {
-		s.drawChoices(c, left+12, top+12)
+		s.drawChoices(c, textLeft, top+12)
 		return
 	}
 
 	y := top + 10
 	if s.line.Speaker != "" {
-		render.DrawText(c, speakerName(s.line.Speaker), left+12, y, storySpeakerColour)
+		render.DrawText(c, speakerName(s.line.Speaker), textLeft, y, storySpeakerColour)
 		y += 13
 	}
 	// The line of the dialogue may be long, so it is broken into the
 	// lines that fit in the window.
-	for _, part := range wrapText(s.line.Text, right-left-24) {
+	for _, part := range wrapText(s.line.Text, right-textLeft-12) {
 		if y > top+boxHeight-14 {
 			break
 		}
-		render.DrawText(c, part, left+12, y, storyTextColour)
+		render.DrawText(c, part, textLeft, y, storyTextColour)
 		y += 11
 	}
 }

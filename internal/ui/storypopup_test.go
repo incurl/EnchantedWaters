@@ -3,6 +3,7 @@ package ui
 import (
 	"testing"
 
+	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/internal/render"
 	"github.com/peter/enchantedwaters/internal/story"
 )
@@ -74,5 +75,89 @@ func TestStoryRunnerGivesLines(t *testing.T) {
 	}
 	if lines == 0 {
 		t.Error("the runner of the tables gives no line of the dialogue")
+	}
+}
+
+// TestStoryPortraits checks the portraits of the speakers of the story.
+//
+// The table of the characters of the story holds the twenty one named
+// characters with their portraits, and the two roles that the story names
+// most often are not in that table: they have portraits of their own.
+func TestStoryPortraits(t *testing.T) {
+	u := testUI(t)
+
+	// The two roles that the story names most often.
+	if got := config.PortraitOfSpeaker(u.cfg.OriginalStoryNPCs, "Old Guild Worker"); got != config.PortraitOldGuildWorker {
+		t.Errorf("the old guild worker has the portrait %d and not %d", got, config.PortraitOldGuildWorker)
+	}
+	if got := config.PortraitOfSpeaker(u.cfg.OriginalStoryNPCs, "Head Trader"); got != config.PortraitHeadTrader {
+		t.Errorf("the head trader has the portrait %d and not %d", got, config.PortraitHeadTrader)
+	}
+
+	// Every character of the table has a portrait that the sheet holds.
+	//
+	// The table of the release holds twenty one records, and two of them
+	// are the two governors general, so the map holds twenty names.
+	count := 0
+	for name, npc := range u.cfg.OriginalStoryNPCs {
+		if npc.Portrait < 0 || npc.Portrait >= 128 {
+			t.Errorf("the character %q has the portrait %d, which the sheet of the portraits does not hold",
+				name, npc.Portrait)
+		}
+		count++
+	}
+	if count != 20 {
+		t.Errorf("the table holds %d names and not 20", count)
+	}
+	t.Logf("the table holds %d names of the characters of the story", count)
+
+	// A speaker that no table holds has no portrait.
+	if got := config.PortraitOfSpeaker(u.cfg.OriginalStoryNPCs, "Nobody"); got != -1 {
+		t.Errorf("a speaker that no table holds has the portrait %d and not -1", got)
+	}
+}
+
+// TestStoryPortraitIsDrawn checks that the window of the conversation
+// draws the portrait of the speaker.
+func TestStoryPortraitIsDrawn(t *testing.T) {
+	u := testUI(t)
+	if !u.OpenStory() {
+		t.Skip("the tables of the game hold no story")
+	}
+	loadTestArt(t, u)
+	if u.art == nil || len(u.art.Portraits) == 0 {
+		t.Skip("the pictures of the original game are not present")
+	}
+
+	popup, ok := u.popups.Peek().(*StoryPopup)
+	if !ok {
+		t.Fatalf("the popup is not the window of the conversation: %T", u.popups.Peek())
+	}
+	name := speakerName(popup.line.Speaker)
+	index := popup.portraitOf(name)
+	if index < 0 {
+		t.Skipf("the tables hold no portrait for the speaker %q", name)
+	}
+	t.Logf("the speaker %q has the portrait %d", name, index)
+
+	// The portrait is drawn when the window is drawn.
+	canvas := render.NewCanvas(LogicalWidth, LogicalHeight)
+	u.canvas = canvas
+	popup.Draw(canvas)
+
+	// The window of the conversation is at the bottom of the screen,
+	// and the portrait is on its left.
+	found := false
+	for y := LogicalHeight - 120; y < LogicalHeight-20; y++ {
+		for x := 24; x < 100; x++ {
+			c := canvas.Image().RGBAAt(x, y)
+			// The portrait is not the colour of the window.
+			if c != storyBoxFill && c.A == 0xFF {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Error("the portrait of the speaker was not drawn in the window")
 	}
 }

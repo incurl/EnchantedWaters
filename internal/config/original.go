@@ -59,6 +59,71 @@ type OriginalText struct {
 	Text string `csv:"text,opt"`
 }
 
+// The portraits of the speakers of the story that are not in the table of
+// the characters.
+//
+// The release keeps a table of nineteen portraits in its data segment, and
+// the two roles that the story names most often are the last two of them.
+// The evidence is in docs/story-work-log.md.
+const (
+	// PortraitHeadTrader is the portrait of the head trader of a port.
+	PortraitHeadTrader = 16
+	// PortraitOldGuildWorker is the portrait of the old guild worker.
+	PortraitOldGuildWorker = 17
+)
+
+// storyRolePortraits holds the portraits of the speakers of the story
+// that the table of the characters does not hold.
+//
+// The story names these speakers by their role and not by a name, so they
+// are not in the table of the twenty one characters.
+var storyRolePortraits = map[string]int{
+	"Head Trader":      PortraitHeadTrader,
+	"Old Guild Worker": PortraitOldGuildWorker,
+}
+
+// PortraitOfSpeaker gives the number of the portrait of a speaker of the
+// story.
+//
+// The name is the name that the dialogue of the story writes, and the
+// bars around it are not part of the name.
+//
+// The result is minus one when the tables hold no portrait for the
+// speaker.
+func PortraitOfSpeaker(npcs map[string]*OriginalStoryNPC, name string) int {
+	if name == "" {
+		return -1
+	}
+	if npc, ok := npcs[name]; ok {
+		return npc.Portrait
+	}
+	if portrait, ok := storyRolePortraits[name]; ok {
+		return portrait
+	}
+	return -1
+}
+
+// OriginalStoryNPC is one character of the story of the original game.
+//
+// The table holds the twenty one characters that the story names: the
+// cartographers, the professors, the nobles and the heroines. Every one
+// of them has a portrait in the sheet of the portraits, and the dialogue
+// of the story names the speaker by the name that this table holds.
+type OriginalStoryNPC struct {
+	// Name is the name of the character, as the dialogue of the story
+	// writes it.
+	Name string `csv:"name"`
+	// Kind says what kind of character it is.
+	//
+	// The release uses four values: 0 is the five characters that open
+	// the story, 1 is the five cartographers, 255 is the nobles and the
+	// heroines, and 2 and 3 are the two professors.
+	Kind int `csv:"kind"`
+	// Portrait is the number of the portrait of the character in the
+	// sheet of the portraits of the release.
+	Portrait int `csv:"portrait"`
+}
+
 // OriginalColony is one colony or wonder of the original game.
 type OriginalColony struct {
 	// ID is the index of the colony in the original table.

@@ -184,3 +184,33 @@ func TestDecodeCP932(t *testing.T) {
 		t.Error("an invalid sequence produced an empty string")
 	}
 }
+
+// TestTrimStringStopsAtTheTerminator verifies that a string of the
+// release ends at its NUL byte.
+//
+// The strings of the release are terminated by a NUL, and the bytes after
+// the terminator are not part of the string: they are the next field of
+// the record, or the slack of the field. The names of the characters of
+// the story are the place where this shows: the name of Giovanni
+// Verrazano is followed by the byte 0x01, which is a flag and not a part
+// of the name.
+func TestTrimStringStopsAtTheTerminator(t *testing.T) {
+	cases := []struct {
+		in   string
+		want string
+	}{
+		{"Butler Marco\x00\x00\x00", "Butler Marco"},
+		{"Giovanni Verrazano\x00\x01", "Giovanni Verrazano"},
+		{"Olives\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01", "Olives"},
+		{"Manuel I\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff", "Manuel I"},
+		{"Carlotta\x00\x26\x00\x00\xff\xffoLuci", "Carlotta"},
+		{"no terminator", "no terminator"},
+		{"trailing spaces   ", "trailing spaces"},
+		{"", ""},
+	}
+	for _, c := range cases {
+		if got := trimString(c.in); got != c.want {
+			t.Errorf("trimString(%q) is %q and not %q", c.in, got, c.want)
+		}
+	}
+}

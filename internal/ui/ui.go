@@ -387,7 +387,7 @@ func (u *UI) OpenStory() bool {
 		return false
 	}
 	runner := story.New(scenario, story.NewState(64, 32, 16, 16))
-	u.popups.Push(NewStoryPopup(runner))
+	u.popups.Push(NewStoryPopup(u, runner))
 	return true
 }
 

@@ -77,6 +77,12 @@ type Registry struct {
 	OriginalStory [7][]*OriginalStoryInstruction
 	// OriginalColonies holds the colonies and wonders of the original game.
 	OriginalColonies map[int]*OriginalColony
+	// OriginalStoryNPCs holds the characters of the story of the
+	// original game, indexed by their name.
+	//
+	// The dialogue of the story names the speaker by the name that this
+	// table holds, and the table says which portrait the speaker has.
+	OriginalStoryNPCs map[string]*OriginalStoryNPC
 	// OriginalItems holds the item descriptions of the original game.
 	OriginalItems map[int]*OriginalItemDescription
 	// Items holds the items that the shops of the ports sell.
@@ -147,6 +153,7 @@ func NewRegistry() *Registry {
 		OriginalMenuText:  make(map[int]*OriginalText),
 		OriginalNames:     make(map[int]*OriginalText),
 		OriginalColonies:  make(map[int]*OriginalColony),
+		OriginalStoryNPCs: make(map[string]*OriginalStoryNPC),
 		OriginalItems:     make(map[int]*OriginalItemDescription),
 		OriginalMenuItems: make(map[int]*OriginalMenuItem),
 		Items:             make(map[string]*Item),

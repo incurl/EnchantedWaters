@@ -816,6 +816,42 @@ of thirty bytes. Every record has five slots of a byte at the offset
 slot that holds the thing that the sub-code names, and it adds or takes
 away the number that the operand names.
 
+### The characters of the story, and their portraits
+
+The table of the characters of the story is in KOUKAI2.DAT at the offset
+6745, and it holds twenty one records of twenty four bytes:
+
+    the bytes 0 to 18    the name, terminated by a NUL
+    the byte 19          the kind of the character
+    the byte 20          the number of the portrait
+    the bytes 21 to 23   the slack of the record
+
+The kinds are four: 0 is the five characters that open the story, 1 is
+the five cartographers, 255 is the nobles and the heroines, and 2 and 3
+are the two professors.
+
+The importer read the name wrongly at first. The routine that trims a
+string only took the NUL bytes off the end, so the byte that comes after
+the terminator stayed in the name: the name of Giovanni Verrazano was
+followed by the byte 0x01, which is a flag and not a part of the name.
+The routine now ends the string at the first NUL.
+
+### The portraits of the speakers
+
+The sheet of the portraits holds a hundred and twenty eight faces, and
+the table of the characters names the portrait of every one of the twenty
+one characters. The two roles that the story names most often are not in
+that table, because the story names them by their role and not by a name.
+The release keeps a table of nineteen portraits in its data segment at
+the offset 0xB374 of the segment 0x365B, and the two roles are the last
+two of them:
+
+    the head trader        the portrait 16
+    the old guild worker   the portrait 17
+
+The window of the conversation draws the portrait of the speaker on the
+left of the text, and the text then starts after it.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

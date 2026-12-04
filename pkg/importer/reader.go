@@ -121,7 +121,15 @@ func math32frombits(b uint32) float64 {
 	return float64(math.Float32frombits(b))
 }
 
-// trimString removes the trailing NUL bytes and the spaces of a string.
+// trimString removes the padding of a string of the release.
+//
+// The strings of the release are terminated by a NUL byte, and the bytes
+// after the terminator are not part of the string: they are the next
+// field of the record, or the slack of the field. The string therefore
+// ends at the first NUL, and the spaces at the ends of it are dropped.
 func trimString(s string) string {
-	return strings.TrimRight(s, "\x00 ")
+	if i := strings.IndexByte(s, 0); i >= 0 {
+		s = s[:i]
+	}
+	return strings.TrimRight(s, " \x00")
 }

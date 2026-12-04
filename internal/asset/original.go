@@ -90,6 +90,19 @@ func loadOriginalTables(dir string, reg *config.Registry, log logr.Logger) error
 	}
 	log.Info("loaded original colonies", "count", len(colonies))
 
+	// --- the characters of the story ---
+	npcs, err := LoadCSVTable[config.OriginalStoryNPC](filepath.Join(dir, "original_story_npcs.csv"))
+	if err != nil {
+		// The characters of the story are optional: the game runs
+		// without them.
+		log.Info("the characters of the story are not present")
+	} else {
+		for i := range npcs {
+			reg.OriginalStoryNPCs[npcs[i].Name] = &npcs[i]
+		}
+		log.Info("loaded the characters of the story", "count", len(npcs))
+	}
+
 	// --- the item descriptions ---
 	items, err := LoadCSVTable[config.OriginalItemDescription](filepath.Join(dir, "original_item_descriptions.csv"))
 	if err != nil {
