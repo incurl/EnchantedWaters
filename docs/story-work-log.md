@@ -852,6 +852,56 @@ two of them:
 The window of the conversation draws the portrait of the speaker on the
 left of the text, and the text then starts after it.
 
+### The opening scenes, and the waits of the story
+
+The first block of the first scenario opens with the setup of the scene,
+then three instructions of the third kind of block that test the mask of
+the conditions, then the names of the speakers, and the sentences come
+after them. The story waits for the world in two places before it speaks:
+
+    the offsets 79 and 81    a loop that compares two numbers of the state
+    the offset 502           a branch that waits for the world
+
+The loop at 79 and 81 is an instruction of the opcode 0x0B that copies a
+number of the world into the number 2 of the state, and an instruction of
+the opcode 0x92 that compares the numbers 11 and 12 and goes back while
+the number 12 is not above the number 11. The story goes round in circles
+until the world makes the two numbers differ.
+
+### The comparison of the third kind of block
+
+The handler of the release at the offset 0x5590 looks two numbers of the
+state up and compares them. The second operand byte names the first
+number and the first operand byte names the second one, and the command
+of the bits 0 and 1 of the opcode says which comparison it is:
+
+    the command 0   the branch is taken when the two numbers differ
+    the command 1   the branch is taken when the two numbers are the same
+    the command 2   the branch is taken when the first is not above the second
+    the command 3   the branch is taken when the first is above the second
+
+### The numbers of the world
+
+The first kind of block copies a number of the world into a number of the
+story, and the field of the bits 2 and 3 of the opcode says which number
+of the world it is:
+
+    the field 2   the day, at DS:0x734
+    the field 3   the month, at DS:0x735
+    the field 4   the year, at DS:0x736
+    the field 5   a flag, at DS:0xE32
+    the field 6   a number, at DS:0xA0A4
+    the field 7   another number, at DS:0x737
+
+### The operand of the instructions
+
+The tables of the game now hold the operand bytes of every instruction,
+and not only the number that they make. The operand of the release is
+the sub-code and the number, and the target of a branch is in the last two
+bytes of it: the instruction with the opcode 0x92 at the offset 81 has the
+operand 0B 0C 00 4F, and the target is the number 79 that the last two
+bytes make.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

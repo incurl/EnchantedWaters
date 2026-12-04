@@ -386,7 +386,7 @@ func (u *UI) OpenStory() bool {
 		u.Message("the story of the original game is not in the tables")
 		return false
 	}
-	runner := story.New(scenario, story.NewState(64, 32, 16, 16))
+	runner := story.New(scenario, story.OpenState())
 	u.popups.Push(NewStoryPopup(u, runner))
 	return true
 }

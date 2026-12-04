@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 )
 
 // ExportStory writes the logic of the story of the seven scenarios into
@@ -50,6 +51,17 @@ func ExportStory(rawDir, outDir string, log Logger) (files, problems []string) {
 	return files, problems
 }
 
+// operandText writes the operand bytes of an instruction as a text of
+// hexadecimal, so that the tables of the game hold the bytes themselves
+// and not only the number that they make.
+func operandText(operand []byte) string {
+	parts := make([]string, 0, len(operand))
+	for _, b := range operand {
+		parts = append(parts, fmt.Sprintf("%02X", b))
+	}
+	return strings.Join(parts, " ")
+}
+
 // trimSpace removes the spaces and the line breaks at the ends of a
 // line of the dialogue.
 //
@@ -66,7 +78,7 @@ func trimSpace(s string) string {
 // storyHeader holds the columns of the file of the logic of a scenario.
 var storyHeader = []string{
 	"scenario", "block", "offset", "opcode", "kind", "field",
-	"command", "sub", "value", "line", "target", "length",
+	"command", "sub", "value", "line", "target", "length", "operand",
 }
 
 // storyRows gives the rows of the file of a scenario.
@@ -88,6 +100,7 @@ func storyRows(scenario *StoryScenario) [][]string {
 				trimSpace(op.Line),
 				strconv.Itoa(op.Target),
 				strconv.Itoa(len(ins.Operand)),
+				operandText(ins.Operand),
 			})
 		}
 	}

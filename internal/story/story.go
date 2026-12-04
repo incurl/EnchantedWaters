@@ -49,6 +49,9 @@ const (
 // The names of the numbers of the story are the ones that the text of
 // the release uses, so the twelfth number of the first space is $d12.
 type State struct {
+	// World holds the numbers of the world that the story reads: the
+	// day, the month, the year, a flag and two other numbers.
+	World [6]int
 	// Gold is the gold of the player.
 	//
 	// The release keeps it in thirty two bits at 0x1432 and 0x1434,
@@ -326,6 +329,25 @@ func New(scenario *importer.StoryScenario, state *State) *Runner {
 	}
 }
 
+// OpenState makes a state that the story does not wait in.
+//
+// The story of the release waits for the numbers of the world: the
+// branches of the third kind of block compare two numbers of the state,
+// and the story goes round in circles until the world makes them differ.
+// A state in which every number is different from every other one has no
+// comparison that holds, so the story goes on to the end.
+//
+// The game uses it when it opens the story, so that the player sees the
+// whole of the dialogue of a scene instead of waiting for a world that
+// has not been built yet.
+func OpenState() *State {
+	st := NewState(64, 32, 16, 16)
+	for i := 0; i < 64; i++ {
+		st.Set(SpaceByte, i, i)
+	}
+	return st
+}
+
 // cycle reports whether the story is going round in circles in a scene.
 //
 // The story of the release waits for the world of the game in the same
@@ -338,7 +360,7 @@ func New(scenario *importer.StoryScenario, state *State) *Runner {
 func (r *Runner) cycle(scene importer.StoryScene, offset int) bool {
 	key := fmt.Sprintf("%d:%d", scene.Index, offset)
 	r.visits[key]++
-	return r.visits[key] > 16
+	return r.visits[key] > 32
 }
 
 // WaitFor tells the runner that the world of the game has changed, and
@@ -382,10 +404,19 @@ func (r *Runner) Step() Step {
 		scene := r.Scenario.Scenes[r.scene]
 		ins, ok := r.instructionAt(scene, r.offset)
 		if !ok {
-			// The block has ended, and the story goes to the next
-			// block.
-			r.scene++
-			r.offset = 0
+			// The offset is not the start of an instruction. It is
+			// either the end of the block, or a place that a
+			// branch named and that the lengths of the opcodes do
+			// not put an instruction at.
+			next, found := r.nextInstructionAfter(scene, r.offset)
+			if !found {
+				// The block has ended, and the story goes to
+				// the next block.
+				r.scene++
+				r.offset = 0
+				continue
+			}
+			r.offset = next
 			continue
 		}
 
@@ -415,19 +446,6 @@ func (r *Runner) Step() Step {
 				// The line names a speaker, and the story shows
 				// the name and not a sentence.
 				r.speaker = line.Text
-				continue
-			}
-			if len(r.choices) > 0 {
-				// The story is making a list of the choices, and
-				// the line is one of them.
-				r.choices = append(r.choices, line.Text)
-				continue
-			}
-			if ins.Opcode == 0xeb && (ins.Sub() == 0x09 || ins.Sub() == 0x0a) {
-				// The line is the text of a choice of the story,
-				// and the instruction that comes after it offers
-				// that choice to the player.
-				r.choiceText = line.Text
 				continue
 			}
 			return Step{Kind: StepSpeak, Line: line}
@@ -504,9 +522,20 @@ func (r *Runner) Step() Step {
 				r.waitAt = ins.Offset
 				return Step{Kind: StepWait}
 			}
+			// The branch is taken when the comparison holds, and
+			// the story then goes to the target of the
+			// instruction. A target that is not the start of an
+			// instruction is not followed: the lengths of the
+			// opcodes of the first three kinds of block are not
+			// known for every one of them, and a few of the
+			// targets of the release fall between two
+			// instructions. The story then carries on with the
+			// next instruction, which is what the release does
+			// when the branch is not taken.
 			target := op.Target
+			taken := r.branches(ins, op)
 			r.advance(ins)
-			if r.branches(ins, op) && target >= 0 && r.hasOffset(scene, target) {
+			if taken && target >= 0 && r.hasOffset(scene, target) {
 				r.offset = target
 			}
 			continue
@@ -580,6 +609,20 @@ func (r *Runner) instructionAt(scene importer.StoryScene, offset int) (importer.
 	return importer.StoryInstruction{}, false
 }
 
+// nextInstructionAfter returns the offset of the first instruction of a
+// scene that is at or after an offset.
+//
+// The result is false when the scene has no instruction there or after
+// it.
+func (r *Runner) nextInstructionAfter(scene importer.StoryScene, offset int) (int, bool) {
+	for _, ins := range scene.Instructions {
+		if ins.Offset >= offset {
+			return ins.Offset, true
+		}
+	}
+	return 0, false
+}
+
 // hasOffset reports whether an offset of a scene is the start of an
 // instruction.
 //
@@ -624,8 +667,31 @@ func (r *Runner) branches(ins importer.StoryInstruction, op importer.StoryOp) bo
 	if len(ins.Operand) < 2 {
 		return false
 	}
-	left := r.State.Get(op.Field, op.Value)
-	right := int(ins.Operand[1])
+
+	// The field 2 of the opcode is the path of the conditions: the
+	// instruction tests a bit of the mask of the conditions, and when
+	// the field of the bits 2 and 3 is 2 it tests a second bit and
+	// branches when the two bits differ.
+	if op.Field == 2 {
+		first := r.State.IsBitSet(ins.Operand[0])
+		second := false
+		if (ins.Opcode&0x0c)>>2 == 2 && len(ins.Operand) >= 3 {
+			second = r.State.IsBitSet(ins.Operand[1])
+		}
+		// The branch is taken when the two are not the same.
+		return first != second
+	}
+
+	// Every other field is the path of the comparison: the instruction
+	// compares two numbers of the state, and the command of the bits 0
+	// and 1 of the opcode says which comparison it is.
+	//
+	// The release looks the two numbers up at the offsets 0x5573 and
+	// 0x5580: the second operand byte names the first number and the
+	// first operand byte names the second one, so both sides of the
+	// comparison are numbers of the state.
+	left := r.State.Get(SpaceByte, int(ins.Operand[1]))
+	right := r.State.Get(SpaceByte, int(ins.Operand[0]))
 	switch op.Command {
 	case 0:
 		return left == right
@@ -696,9 +762,34 @@ func clampGold(amount int) int {
 	return amount
 }
 
+// The sources of the numbers of the world that the first kind of block
+// copies into the numbers of the story.
+//
+// The handler of the first kind of block at the offset 0x5252 of the
+// release chooses one of these with the field of the bits 2 and 3 of the
+// opcode, and the command of the bits 0 and 1 says what it does with it.
+const (
+	// worldDay is the day of the month, at DS:0x734.
+	worldDay = 0
+	// worldMonth is the month, at DS:0x735.
+	worldMonth = 1
+	// worldYear is the year, at DS:0x736.
+	worldYear = 2
+	// worldFlag is a flag of the world, at DS:0xE32.
+	worldFlag = 3
+	// worldMoney is a number of the world, at DS:0xA0A4.
+	worldMoney = 4
+	// worldOther is another number of the world, at DS:0x737.
+	worldOther = 5
+)
+
 // apply makes the change of the state that an instruction asks for.
 func (r *Runner) apply(ins importer.StoryInstruction, op importer.StoryOp) {
 	switch op.KindOfBlock {
+	case importer.StoryKindText:
+		// The first kind of block copies a number of the world into a
+		// number of the story, or it sets a number of the story.
+		r.kindText(ins, op)
 	case importer.StoryKindMath:
 		// The arithmetic of the story. The sub-code chooses the
 		// operation and the operand names the place in the state.
@@ -716,6 +807,57 @@ func (r *Runner) apply(ins importer.StoryInstruction, op importer.StoryOp) {
 		// The first kind of block keeps a number of the story.
 		r.State.Set(op.Field, op.Value, r.State.Get(op.Field, op.Value))
 	}
+}
+
+// kindText makes the change of the state that an instruction of the first
+// kind of block asks for.
+//
+// The handler of the release at the offset 0x5252 takes a number of the
+// world with the field of the bits 2 and 3 of the opcode, and the command
+// of the bits 0 and 1 says which of the four spaces of the state of the
+// story it writes it into.
+func (r *Runner) kindText(ins importer.StoryInstruction, op importer.StoryOp) {
+	subCommand := int(ins.Opcode&0x0c) >> 2
+	value := r.worldValue(subCommand)
+	if value < 0 {
+		// The instruction takes no number of the world, and it keeps
+		// the number of the story as it is.
+		return
+	}
+	// The sub-code of the instruction says which number of the story
+	// the instruction writes: the release indexes the table of the
+	// numbers with it at the offset 0x5270.
+	//
+	// The four spaces of the release are the same place of the table
+	// of the numbers seen in four ways: the space 0 is the byte at the
+	// place, the space 1 is the word at the place that the table names,
+	// and the space 2 is a bit of the mask. The model keeps one number
+	// per place, so that a write and a read of the same place see the
+	// same number.
+	r.State.Set(SpaceByte, int(ins.Sub()), value)
+}
+
+// worldValue gives the number of the world that an instruction of the
+// first kind of block copies.
+//
+// The result is minus one when the instruction copies no number of the
+// world.
+func (r *Runner) worldValue(subCommand int) int {
+	switch subCommand {
+	case 2:
+		return r.State.World[worldDay]
+	case 3:
+		return r.State.World[worldMonth]
+	case 4:
+		return r.State.World[worldYear]
+	case 5:
+		return r.State.World[worldFlag]
+	case 6:
+		return r.State.World[worldMoney]
+	case 7:
+		return r.State.World[worldOther]
+	}
+	return -1
 }
 
 // arithmetic makes the change of the state that an arithmetic
@@ -755,3 +897,11 @@ func (s *State) String() string {
 	return fmt.Sprintf("the bytes %v, the words %v, the bits %v, the other %v",
 		s.Bytes, s.Words, s.Bits, s.Other)
 }
+
+// Visits gives the number of the times that the runner has been at each
+// place of the story, for the tests and the tools.
+func (r *Runner) Visits() map[string]int { return r.visits }
+
+// Asked reports whether the story has asked the player a question and is
+// waiting for the answer.
+func (r *Runner) Asked() bool { return r.asked }

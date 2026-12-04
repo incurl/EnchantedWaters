@@ -27,9 +27,14 @@ func TestStoryPopupShowsTheDialogue(t *testing.T) {
 		t.Fatalf("the popup is not the window of the conversation: %T", u.popups.Peek())
 	}
 
+	// The window of the conversation shows the line that the runner
+	// gives it, and the runner gives the first line of the opening
+	// before it waits for the world.
 	if popup.line.Text == "" && len(popup.choices) == 0 {
-		t.Error("the window of the conversation shows nothing at all")
+		t.Errorf("the window of the conversation shows nothing at all, and the runner is at the offset %d",
+			popup.runner.Offset())
 	}
+	t.Logf("the window shows %q, spoken by %q", popup.line.Text, popup.line.Speaker)
 	if popup.Title() != "Story" {
 		t.Errorf("the title of the window is %q and not %q", popup.Title(), "Story")
 	}
@@ -57,9 +62,19 @@ func TestStoryRunnerGivesLines(t *testing.T) {
 		t.Skip("the tables of the game hold no story")
 	}
 
-	runner := story.New(scenario, story.NewState(64, 32, 16, 16))
+	// The opening of the story waits for the numbers of the world: the
+	// branches of the third kind of block compare two numbers of the
+	// state, and the story goes round in circles until the world makes
+	// them differ. The test gives every number of the state its own
+	// index, so that no comparison of two of them holds.
+	state := story.NewState(64, 32, 16, 16)
+	for i := 0; i < 64; i++ {
+		state.Set(0, i, i)
+	}
+	runner := story.New(scenario, state)
+
 	lines := 0
-	for i := 0; i < 100; i++ {
+	for i := 0; i < 400; i++ {
 		step := runner.Step()
 		if step.Kind == story.StepSpeak {
 			lines++

@@ -15,6 +15,21 @@ import (
 // configDir is the directory of the tables of the game.
 const configDir = "../../assets/config"
 
+// readyState makes a state that the story does not wait in.
+//
+// The story of the release waits for the numbers of the world: the
+// branches of the third kind of block compare two numbers of the state,
+// and the story goes round in circles until the world makes them differ.
+// The tests give every number of the state its own index, so that no
+// comparison of two of them holds and the story goes on.
+func readyState() *State {
+	st := NewState(64, 32, 16, 16)
+	for i := 0; i < 64; i++ {
+		st.Set(SpaceByte, i, i)
+	}
+	return st
+}
+
 // loadScenario reads one scenario of the release.
 func loadScenario(t *testing.T, n int) *importer.StoryScenario {
 	t.Helper()
@@ -37,7 +52,7 @@ func loadScenario(t *testing.T, n int) *importer.StoryScenario {
 func TestRunnerWalksTheStory(t *testing.T) {
 	for n := 0; n < 7; n++ {
 		scenario := loadScenario(t, n)
-		runner := New(scenario, NewState(64, 32, 16, 16))
+		runner := New(scenario, readyState())
 
 		lines := 0
 		choices := 0
@@ -112,7 +127,7 @@ func TestRunnerWalksTheStory(t *testing.T) {
 func TestRunnerSpeaksTheDialogue(t *testing.T) {
 	for n := 0; n < 7; n++ {
 		scenario := loadScenario(t, n)
-		runner := New(scenario, NewState(64, 32, 16, 16))
+		runner := New(scenario, readyState())
 
 		shown := map[string]bool{}
 		guard := 0

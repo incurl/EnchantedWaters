@@ -84,6 +84,13 @@ const (
 	storyOpSay = 0xdc
 	// storyOpTell shows a line of the dialogue.
 	storyOpTell = 0xeb
+	// storyOpWindow sets a window of the interface.
+	//
+	// The command reads four bytes and gives them to the routine at
+	// 0x4434, and the line that its operand happens to name is not
+	// shown: the operand of the command is the number of the window and
+	// not the number of a line.
+	storyOpWindow = 0xdc
 	// storyOpShow shows a line of the dialogue in a window.
 	//
 	// The command builds the text into the buffer at 0x620 and draws it
@@ -97,13 +104,22 @@ const (
 // The opcode 0xC8 is the one that the release uses most: four thousand
 // three hundred and fifteen of its four thousand three hundred and
 // seventeen instructions name a line of the text of the scenario.
+//
+// Two opcodes that were in the list are not any more.
+//
+// The opcode 0xDC reads four bytes and gives them to the routine at
+// 0x4434, which sets a window of the interface, and the line that its
+// operand happens to name is not shown: the operand is the number of the
+// window.
+//
+// The opcode 0x8C is a branch of the third kind of block, and its
+// operand is the sub-code and the number that the branch compares. The
+// line that the operand happens to name is a coincidence of the numbers.
 var storyLineOpcodes = map[byte]bool{
-	storyOpText:    true,
-	storyOpSpeaker: true,
-	storyOpLine:    true,
-	storyOpSay:     true,
-	storyOpTell:    true,
-	storyOpShow:    true,
+	storyOpText: true,
+	storyOpLine: true,
+	storyOpTell: true,
+	storyOpShow: true,
 }
 
 // The sub-codes of the two opcodes that carry the text.
@@ -291,18 +307,18 @@ type StoryScenario struct {
 //
 // The search and the evidence are in docs/story-work-log.md.
 var storyOperandLengths = [256]int{
-	1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 6, 6, 3, 3, 3, 3,
-	2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
-	1, 1, 1, 1, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1,
-	2, 2, 2, 2, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3,
-	2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	4, 4, 4, 4, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3,
-	1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-	2, 2, 2, 2, 5, 5, 5, 5, 1, 1, 1, 1, 2, 2, 2, 2,
-	3, 3, 3, 3, 5, 5, 5, 5, 1, 1, 1, 1, 1, 1, 1, 1,
-	5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4,
-	5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4,
+	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3,
+	2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2,
+	2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2,
+	1, 1, 1, 1, 1, 1, 1, 1, 5, 5, 5, 5, 2, 2, 2, 2,
+	2, 2, 2, 2, 6, 6, 6, 6, 4, 4, 4, 4, 1, 1, 1, 1,
+	4, 4, 4, 4, 5, 5, 5, 5, 2, 2, 2, 2, 2, 2, 2, 2,
+	1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+	2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3,
+	4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+	4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+	3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3,
+	4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
 	1, 3, 3, 0, 0, 1, 3, 0, 2, 3, 1, 5, 2, 1, 3, 3,
 	4, 1, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 4, 3, 3, 3,
 	3, 3, 2, 2, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 1, 3,

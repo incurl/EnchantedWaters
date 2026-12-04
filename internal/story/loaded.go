@@ -3,6 +3,7 @@ package story
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/peter/enchantedwaters/internal/config"
 	"github.com/peter/enchantedwaters/pkg/importer"
@@ -72,17 +73,32 @@ func loadedInstruction(ins *config.OriginalStoryInstruction) importer.StoryInstr
 // operand, and the operand of the release is the sub-code and the number
 // in big endian.
 func loadedOperand(ins *config.OriginalStoryInstruction) []byte {
-	// The operand of the release is the sub-code and the number of
-	// sixteen bits, and the table of the story holds the number of the
-	// operand bytes of every instruction.
+	// The table of the story holds the operand bytes themselves, in
+	// hexadecimal, so that the operand of the instruction is the operand
+	// of the release and not a number that was made out of the sub-code
+	// and the value.
+	if ins.Operand != "" {
+		return parseHexBytes(ins.Operand)
+	}
 	out := []byte{hexByte(ins.Sub), byte(ins.Value >> 8), byte(ins.Value)}
 	for len(out) < ins.Length {
-		// The instruction has more operand bytes than the table
-		// holds, and the rest of them are zeros.
 		out = append(out, 0)
 	}
 	if len(out) > ins.Length {
 		out = out[:ins.Length]
+	}
+	return out
+}
+
+// parseHexBytes reads a text of hexadecimal bytes, separated by spaces.
+func parseHexBytes(s string) []byte {
+	var out []byte
+	for _, part := range strings.Fields(s) {
+		v, err := strconv.ParseUint(part, 16, 8)
+		if err != nil {
+			continue
+		}
+		out = append(out, byte(v))
 	}
 	return out
 }

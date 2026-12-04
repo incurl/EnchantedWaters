@@ -49,6 +49,9 @@ type OriginalStoryInstruction struct {
 	Target int `csv:"target"`
 	// Length is the number of the operand bytes of the instruction.
 	Length int `csv:"length"`
+	// Operand holds the operand bytes of the instruction, in
+	// hexadecimal and separated by spaces.
+	Operand string `csv:"operand,opt"`
 }
 
 type OriginalText struct {
