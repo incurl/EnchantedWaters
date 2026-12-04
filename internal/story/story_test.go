@@ -305,3 +305,90 @@ func loadRegistry(t *testing.T) *config.Registry {
 	}
 	return reg
 }
+
+// TestGoldCommands checks the commands that change the gold of the
+// player.
+//
+// The gold of the release is a number of thirty two bits, and it is
+// clamped to 2,318,336. The command 0xE4 sets it, the command 0xE6 adds
+// to it, the command 0xE7 takes it away and wipes it out when the player
+// does not have enough, and the command 0xEA puts it in thousands into a
+// number of the story.
+func TestGoldCommands(t *testing.T) {
+	// The commands take the amount from a number of the story, and the
+	// sub-code of the instruction says which number it is.
+	run := func(op byte, sub byte, value int, gold int) (*State, int) {
+		st := NewState(64, 32, 16, 16)
+		st.Gold = gold
+		st.Set(SpaceWord, int(sub), value)
+		r := &Runner{State: st, visits: map[string]int{}}
+		ins := importer.StoryInstruction{
+			Opcode:  op,
+			Operand: []byte{sub, 0, 0},
+		}
+		op2 := importer.StoryOp{Field: SpaceWord, Value: int(sub)}
+		r.gold(ins, op2)
+		return st, st.Gold
+	}
+
+	// The command 0xE4 sets the gold.
+	if _, got := run(0xe4, 0, 5000, 0); got != 5000 {
+		t.Errorf("the command 0xE4 leaves the gold at %d and not 5000", got)
+	}
+	// The command 0xE6 adds to the gold.
+	if _, got := run(0xe6, 0, 300, 5000); got != 5300 {
+		t.Errorf("the command 0xE6 leaves the gold at %d and not 5300", got)
+	}
+	// The command 0xE7 takes the gold away.
+	if _, got := run(0xe7, 0, 300, 5000); got != 4700 {
+		t.Errorf("the command 0xE7 leaves the gold at %d and not 4700", got)
+	}
+	// The command 0xE7 wipes the gold out when the player does not
+	// have enough.
+	if _, got := run(0xe7, 0, 9000, 5000); got != 0 {
+		t.Errorf("the command 0xE7 leaves the gold at %d and not 0", got)
+	}
+	// The gold is clamped to the most that the release allows, and
+	// the number of the story that holds the amount is a word, so the
+	// amount that the test gives is the largest that a word holds.
+	if _, got := run(0xe4, 0, 65535, 0); got != 65535 {
+		t.Errorf("the command 0xE4 leaves the gold at %d and not 65535", got)
+	}
+	// The gold of a player who already has a lot is clamped too.
+	rich := NewState(64, 32, 16, 16)
+	rich.Gold = 2318300
+	rich.Set(SpaceWord, 1, 1000)
+	runner := &Runner{State: rich, visits: map[string]int{}}
+	runner.gold(importer.StoryInstruction{Opcode: 0xe6, Operand: []byte{1, 0, 0}},
+		importer.StoryOp{Field: SpaceWord, Value: 1})
+	if rich.Gold != 2318336 {
+		t.Errorf("the gold is %d and not 2318336", rich.Gold)
+	}
+	// The command 0xEA puts the gold in thousands into a number of
+	// the story.
+	st, _ := run(0xea, 0, 0, 50000)
+	if got := st.Get(SpaceWord, 0); got != 5 {
+		t.Errorf("the command 0xEA leaves the number at %d and not 5", got)
+	}
+}
+
+// TestCargoCommands checks the hold of the ship.
+func TestCargoCommands(t *testing.T) {
+	st := NewState(64, 32, 16, 16)
+	if got := st.CargoOf(7); got != 0 {
+		t.Errorf("the hold holds %d of the thing 7 and not 0", got)
+	}
+	st.AddCargo(7, 20)
+	if got := st.CargoOf(7); got != 20 {
+		t.Errorf("the hold holds %d of the thing 7 and not 20", got)
+	}
+	st.AddCargo(7, -5)
+	if got := st.CargoOf(7); got != 15 {
+		t.Errorf("the hold holds %d of the thing 7 and not 15", got)
+	}
+	// The hold never goes below nothing.
+	st.AddCargo(7, -100)
+	if got := st.CargoOf(7); got != 0 {
+		t.Errorf("the hold holds %d of the thing 7 and not 0", got)
+	}
+}

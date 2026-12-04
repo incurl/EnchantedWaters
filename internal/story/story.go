@@ -49,6 +49,14 @@ const (
 // The names of the numbers of the story are the ones that the text of
 // the release uses, so the twelfth number of the first space is $d12.
 type State struct {
+	// Gold is the gold of the player.
+	//
+	// The release keeps it in thirty two bits at 0x1432 and 0x1434,
+	// and it clamps it to 2,318,336.
+	Gold int
+	// Cargo holds the things that the ship carries, and the number of
+	// every one of them.
+	Cargo map[int]int
 	// Bytes holds the bytes of the first space.
 	Bytes []byte
 	// Words holds the words of the second space.
@@ -64,11 +72,33 @@ type State struct {
 // The counts are the number of places in each space that the story uses.
 func NewState(bytes, words, bits, other int) *State {
 	return &State{
+		Cargo: map[int]int{},
 		Bytes: make([]byte, bytes),
 		Words: make([]uint16, words),
 		Bits:  make([]byte, bits),
 		Other: make([]uint16, other),
 	}
+}
+
+// AddCargo adds a number of a thing to the hold of the ship.
+//
+// A number that takes the hold below nothing leaves the hold empty.
+func (s *State) AddCargo(item, amount int) {
+	if s.Cargo == nil {
+		s.Cargo = map[int]int{}
+	}
+	s.Cargo[item] += amount
+	if s.Cargo[item] < 0 {
+		s.Cargo[item] = 0
+	}
+}
+
+// CargoOf gives the number of a thing that the ship carries.
+func (s *State) CargoOf(item int) int {
+	if s.Cargo == nil {
+		return 0
+	}
+	return s.Cargo[item]
 }
 
 // Get returns the number of the state that the name holds.
@@ -410,6 +440,23 @@ func (r *Runner) Step() Step {
 			}
 			continue
 
+		case importer.StoryOpGold:
+			// The story changes the gold of the player.
+			r.gold(ins, op)
+			r.advance(ins)
+			continue
+
+		case importer.StoryOpCargo:
+			// The story changes the hold of the ship.
+			r.cargo(ins, op)
+			r.advance(ins)
+			continue
+
+		case importer.StoryOpScene:
+			// The story asks for the next block or the next scene.
+			r.advance(ins)
+			continue
+
 		case importer.StoryOpAction:
 			// An order to the world. The game does the work, and
 			// the story carries on.
@@ -590,6 +637,63 @@ func (r *Runner) branches(ins importer.StoryInstruction, op importer.StoryOp) bo
 		return left >= right
 	}
 	return false
+}
+
+// gold makes the change to the gold of the player that an instruction
+// asks for.
+//
+// The gold of the player is a number of thirty two bits, and the release
+// clamps it to 2,318,336. The commands are the ones that the work log
+// names: the command 0xE4 sets the gold, the command 0xE6 adds to it, the
+// command 0xE7 takes it away, and the command 0xEA puts the gold in
+// thousands into a number of the story.
+func (r *Runner) gold(ins importer.StoryInstruction, op importer.StoryOp) {
+	amount := r.State.Get(op.Field, op.Value)
+	switch ins.Opcode {
+	case 0xe4:
+		// Set the gold.
+		r.State.Gold = clampGold(amount)
+	case 0xe6:
+		// Add to the gold.
+		r.State.Gold = clampGold(r.State.Gold + amount)
+	case 0xe7:
+		// Take the gold away, or wipe it out when the player does
+		// not have enough.
+		if r.State.Gold < amount {
+			r.State.Gold = 0
+			return
+		}
+		r.State.Gold -= amount
+	case 0xea:
+		// Put the gold in thousands into a number of the story.
+		r.State.Set(op.Field, op.Value, r.State.Gold/10000)
+	}
+}
+
+// cargo makes the change to the hold of the ship that an instruction asks
+// for.
+//
+// The routine of the release at 0x4607 walks ten records of thirty bytes,
+// and every one of them has five slots of a byte and five slots of a
+// word. It finds the slot that holds the thing that the sub-code names
+// and adds or takes away the number that the operand names.
+func (r *Runner) cargo(ins importer.StoryInstruction, op importer.StoryOp) {
+	item := int(ins.Sub())
+	amount := op.Value
+	r.State.AddCargo(item, amount)
+}
+
+// clampGold keeps the gold of the player under the most that the release
+// allows.
+func clampGold(amount int) int {
+	const mostGold = 2318336
+	if amount < 0 {
+		return 0
+	}
+	if amount > mostGold {
+		return mostGold
+	}
+	return amount
 }
 
 // apply makes the change of the state that an instruction asks for.

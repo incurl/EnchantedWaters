@@ -741,6 +741,81 @@ key T opens it. The window shows one line of the dialogue at a time, and
 it offers the choices of the story when the story asks the player to
 pick one.
 
+### The commands of the fourth kind of block, by name
+
+The table of the sixty four commands is at the offset 0x563B of the
+segment 0x2DFF, and the command is the opcode less 0xC0. The names come
+from the routine that every command calls.
+
+| Opcode | Uses | What it does |
+| ------ | ---- | ------------ |
+| 0xC8 | 4317 | show a line of the text of the scenario in a window |
+| 0xC7 | 4301 | draw, a far call into the graphics unit |
+| 0xC0 | 4049 | do something to a window of the interface |
+| 0xCC | 3345 | play a sound, through the routine at 0x79FE |
+| 0xF2 | 691 | the end of the block |
+| 0xFF | 319 | the next instruction |
+| 0xF8 | 275 | clear a number of the story |
+| 0xFE | 241 | the jump |
+| 0xC4 | 143 | a call into the window unit |
+| 0xD0 | 138 | read three bytes and do something to a window |
+| 0xCA | 123 | call 0x952E, and 0x95A9 when the sub-code is 0x15 |
+| 0xF0 | 106 | ask for the next scene of the scenario |
+| 0xCD | 91 | do something to a window with a number of the story |
+| 0xF1 | 52 | ask for the next block of the scenario |
+| 0xE9 | 45 | set or clear a bit of the mask of the conditions |
+| 0xEB | 44 | add a number to the thirty two bits at 0xBC94 |
+| 0xCB | 39 | open a file, through the routine at 0x77C6 |
+| 0xE6 | 32 | add to the gold of the player |
+| 0xEA | 16 | put the gold of the player, in thousands, into a number |
+| 0xE7 | 16 | take gold from the player, or wipe it out |
+| 0xE4 | 5 | set the gold of the player |
+| 0xE2 | 2 | do something to the hold of the ship |
+| 0xEC | 2 | move a number of the story into the thirty two bits at 0xBC94 |
+| 0xED | 4 | move the thirty two bits at 0xBC94 into a number of the story |
+| 0xEE | 2 | clear a number of the story and look through the list |
+
+### The command 0xC8 is the one that shows the dialogue
+
+The command 0xC8 reads a number of sixteen bits and gives it to the
+routine at 0x4DB5, which reads the offset of the entry of the line in
+the table of the file SNR<n>.MES, builds the text into the buffer at
+0x620, and then the routine at 0x4330 draws it in the window that the
+story has opened.
+
+Four thousand three hundred and fifteen of the four thousand three
+hundred and seventeen instructions of this command name a line of the
+text of the scenario, and that makes it the command that shows the
+dialogue. The five opcodes that the model knew before are the ones that
+name the speakers and the choices.
+
+With this command the model finds five thousand five hundred and eighty
+nine lines of the dialogue in the seven scenarios, and every one of them
+is the line that the text of the release holds.
+
+### The gold of the player
+
+The gold of the player is a number of thirty two bits at 0x1432 and
+0x1434, and the release clamps it to 2,318,336. The commands that change
+it are
+
+    0x47D3  the command 0xE4:  set the gold
+    0x480F  the command 0xE6:  add to the gold
+    0x4851  the command 0xE7:  take the gold away, or wipe it out
+    0x4935  the command 0xEA:  the gold divided by ten thousand
+
+The routine of the command 0xE7 compares the number of the story with
+the gold: when the gold is enough it takes the amount away, and when it
+is not it writes zero into the gold and leaves the player with nothing.
+
+### The hold of the ship
+
+The routine at 0x4607, which the command 0xE2 calls, walks ten records
+of thirty bytes. Every record has five slots of a byte at the offset
+0x16 and five slots of a word at the offset 0x0C. The routine finds the
+slot that holds the thing that the sub-code names, and it adds or takes
+away the number that the operand names.
+
 ## The next thing to do
 
 The names of the opcodes that the table of the lengths found are still to

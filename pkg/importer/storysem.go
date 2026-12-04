@@ -64,6 +64,15 @@ const (
 	StoryOpWait
 	// StoryOpAction is a change that the story makes to the world.
 	StoryOpAction
+	// StoryOpGold is a change that the story makes to the gold of the
+	// player.
+	StoryOpGold
+	// StoryOpCargo is a change that the story makes to the hold of the
+	// ship.
+	StoryOpCargo
+	// StoryOpScene is the story asking for the next block or the next
+	// scene of the scenario.
+	StoryOpScene
 )
 
 // String returns the name of the kind of an instruction.
@@ -83,6 +92,12 @@ func (k StoryOpKind) String() string {
 		return "wait"
 	case StoryOpAction:
 		return "action"
+	case StoryOpGold:
+		return "gold"
+	case StoryOpCargo:
+		return "cargo"
+	case StoryOpScene:
+		return "scene"
 	}
 	return "unknown"
 }
@@ -221,6 +236,11 @@ const (
 // segment 0x2DFF of the release, and the command is the opcode less 0xC0,
 // but the opcodes themselves are written here, because the model compares
 // them with the opcode of an instruction.
+//
+// The names come from the routine that every command calls, and the
+// evidence is in docs/story-work-log.md. The count after every name is
+// the number of the times that the seven scenarios of the release use
+// the command.
 const (
 	// storyCmdEndBlock ends a block of a scene.
 	//
@@ -240,6 +260,85 @@ const (
 	storyCmdClearNumber = 0xf8
 	// storyCmdSetNumber sets a number of the story.
 	storyCmdSetNumber = 0xf9
+	// storyCmdShowText shows a line of text in a window.
+	//
+	// The command reads a number of sixteen bits, builds the text into
+	// the buffer at 0x620 with the routine at 0x4DB5, and draws it
+	// with the routine at 0x4330. The seven scenarios use it four
+	// thousand three hundred and seventeen times, which makes it the
+	// most used command of the story.
+	storyCmdShowText = 0xc8
+	// storyCmdWindow does something to a window of the interface.
+	//
+	// The command reads a byte and gives it to the routine at 0x4204,
+	// which looks at the window at 0xBC78. The scenarios use it four
+	// thousand and forty nine times.
+	storyCmdWindow = 0xc0
+	// storyCmdDraw draws something.
+	//
+	// The command is a far call into the graphics unit, and it has no
+	// operand. The scenarios use it four thousand three hundred and
+	// one times.
+	storyCmdDraw = 0xc7
+	// storyCmdSound plays a sound.
+	//
+	// The command reads a number of sixteen bits and gives it to the
+	// routine at 0x43FA, which passes it to the sound of the game at
+	// 0x79FE. The scenarios use it three thousand three hundred and
+	// forty five times.
+	storyCmdSound = 0xcc
+	// storyCmdSetGold sets the gold of the player.
+	//
+	// The routine at 0x47D3 writes the number of the story into the
+	// thirty two bits at 0x1432 and 0x1434, and it clamps them to
+	// 2,318,336.
+	storyCmdSetGold = 0xe4
+	// storyCmdAddGold adds to the gold of the player.
+	//
+	// The routine at 0x480F adds the number of the story to the gold,
+	// and it clamps the sum to 2,318,336.
+	storyCmdAddGold = 0xe6
+	// storyCmdSpendGold takes gold from the player.
+	//
+	// The routine at 0x4851 compares the number of the story with the
+	// gold: when the gold is enough it takes the gold away, and when it
+	// is not it wipes the gold out and leaves the player with nothing.
+	storyCmdSpendGold = 0xe7
+	// storyCmdGoldInThousands puts the gold of the player, in
+	// thousands, into a number of the story.
+	//
+	// The routine at 0x4935 divides the gold by ten thousand and stores
+	// the result in the number of the story that the sub-code names.
+	storyCmdGoldInThousands = 0xea
+	// storyCmdNumberToSum moves a number of the story into the thirty
+	// two bits at 0xBC94, shifted left by eight.
+	storyCmdNumberToSum = 0xec
+	// storyCmdSumToNumber moves the thirty two bits at 0xBC94 back into
+	// a number of the story.
+	storyCmdSumToNumber = 0xed
+	// storyCmdClearAndScan clears a number of the story and looks
+	// through the list of the story.
+	storyCmdClearAndScan = 0xee
+	// storyCmdCargo does something to the hold of the ship.
+	//
+	// The routine at 0x4607 walks ten records of thirty bytes, and
+	// every one of them has five slots of a byte at the offset 0x16 and
+	// five slots of a word at the offset 0x0C. It finds the slot that
+	// holds the thing that the sub-code names and adds or takes away
+	// the number that the operand names.
+	storyCmdCargo = 0xe2
+	// storyCmdNextBlock asks for the next block of the story.
+	//
+	// The command writes the value one into the word at 0xBC90, and the
+	// main loop at 0x59C4 reads it: when the word is not zero, the
+	// story loads the block after this one.
+	storyCmdNextBlock = 0xf1
+	// storyCmdNextScene asks for the next scene of the story.
+	//
+	// The command writes the value one into the word at 0xBC92, and the
+	// main loop at 0x59B5 reads it: when the word is not zero, the
+	// story loads the scene after this one.
+	storyCmdNextScene = 0xf0
 )
 
 // Classify gives the meaning of an instruction of the story.
@@ -293,6 +392,14 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 			op.Target = ins.Jump()
 		case storyCmdClearNumber, storyCmdSetNumber:
 			op.Kind = StoryOpSet
+		case storyCmdSetGold, storyCmdAddGold, storyCmdSpendGold,
+			storyCmdGoldInThousands, storyCmdNumberToSum, storyCmdSumToNumber:
+			op.Kind = StoryOpGold
+		case storyCmdCargo:
+			op.Kind = StoryOpCargo
+		case storyCmdNextBlock, storyCmdNextScene:
+			op.Kind = StoryOpScene
+
 		default:
 			op.Kind = StoryOpAction
 		}

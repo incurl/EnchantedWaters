@@ -84,15 +84,26 @@ const (
 	storyOpSay = 0xdc
 	// storyOpTell shows a line of the dialogue.
 	storyOpTell = 0xeb
+	// storyOpShow shows a line of the dialogue in a window.
+	//
+	// The command builds the text into the buffer at 0x620 and draws it
+	// in the window that the story has opened. It is the command that
+	// the release uses for most of the lines of the dialogue.
+	storyOpShow = 0xc8
 )
 
 // storyLineOpcodes holds the opcodes that name a line of the dialogue.
+//
+// The opcode 0xC8 is the one that the release uses most: four thousand
+// three hundred and fifteen of its four thousand three hundred and
+// seventeen instructions name a line of the text of the scenario.
 var storyLineOpcodes = map[byte]bool{
 	storyOpText:    true,
 	storyOpSpeaker: true,
 	storyOpLine:    true,
 	storyOpSay:     true,
 	storyOpTell:    true,
+	storyOpShow:    true,
 }
 
 // The sub-codes of the two opcodes that carry the text.
@@ -202,8 +213,10 @@ func (i StoryInstruction) Value() int {
 // The opcode decides it: the five opcodes that name a line do, and the
 // rest name a number of the story.
 func (i StoryInstruction) NamesLine() bool {
-	if len(i.Operand) != 3 {
-		return false
+	if len(i.Operand) < 3 {
+		// The opcode 0xC8 carries no sub-code: its operand is the
+		// number of the line alone, in two bytes.
+		return i.Opcode == storyOpShow && len(i.Operand) == 2
 	}
 	return storyLineOpcodes[i.Opcode]
 }
