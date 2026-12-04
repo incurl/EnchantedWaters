@@ -1392,3 +1392,46 @@ position `DS:0xA568` is the offset of the view, and `DS:0xA562` is the
 offset that the view had when the last key was read: the movement of the
 view is a scroll of the map, and the step is a byte that the caller sets
 for the map that is being shown.
+
+## The debugger harness
+
+The DOSBox debugger reads its commands from the terminal, and only when
+the emulated CPU is stopped. The keys of the emulated keyboard go through
+Xlib. The sequence that works is:
+
+1. let the release run until the moment of interest;
+2. move the pointer over the DOSBox window and **click**, so that the
+   window takes the focus;
+3. send **Alt+Pause**, which makes the debugger take over the screen and
+   the keyboard;
+4. write the commands to the terminal.
+
+Three things do not work, and the log says why:
+
+- **Without the click** the window has no focus and Alt+Pause is lost.
+- **Without Alt+Pause** the commands go to the DOS shell, and the log
+  records `EXEC:Parsing command line: BPINT 21`.
+- **The keys typed through Xlib** fill the buffer of the emulated
+  keyboard and the log records `KEYBOARD:Buffer full, dropping code`:
+  the debugger does not read them.
+
+The harness is `tools/dosrun/debug.py`, and the run tool that takes
+screenshots is `tools/dosrun/run.py`.
+
+## The load segment
+
+The image of `MAIN.EXE` is loaded at a segment that depends on the
+memory that DOS has free. A run of the release shows `CS = 0x0348` while
+the first segment of the image is executing, so the first segment of the
+image is loaded at `0x0348` and the others follow it:
+
+| the segment of the image | loaded at |
+|---|---|
+| `0x0000` | `0x0348` |
+| `0x0FC4` | `0x130C` |
+| `0x1E5F` | `0x21A7` |
+| `0x2DFF` | `0x3147` |
+| `0x365B` | `0x39A3` |
+
+So a breakpoint on an address of the image is `loaded + offset`, and the
+offset alone is what the disassembly uses.
