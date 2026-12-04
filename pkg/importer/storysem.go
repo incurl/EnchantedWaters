@@ -70,6 +70,9 @@ const (
 	// StoryOpCargo is a change that the story makes to the hold of the
 	// ship.
 	StoryOpCargo
+	// StoryOpCondition is a test of one bit of the mask of the
+	// conditions of the story.
+	StoryOpCondition
 	// StoryOpScene is the story asking for the next block or the next
 	// scene of the scenario.
 	StoryOpScene
@@ -98,6 +101,8 @@ func (k StoryOpKind) String() string {
 		return "cargo"
 	case StoryOpScene:
 		return "scene"
+	case StoryOpCondition:
+		return "condition"
 	}
 	return "unknown"
 }
@@ -339,6 +344,29 @@ const (
 	// main loop at 0x59B5 reads it: when the word is not zero, the
 	// story loads the scene after this one.
 	storyCmdNextScene = 0xf0
+
+	// The three instructions of the conditions of the story. They are
+	// one family: each of them tests one bit of the mask of the
+	// conditions at DS:0xEE4, and the bit is the first byte of the
+	// operand. The second value of the comparison comes from the opcode
+	// itself, which is why the target is the whole of the two bytes that
+	// follow the bit.
+	//
+	// The handler of the release at the offset 0x54EE reads one byte,
+	// takes the byte of the mask at sub>>3 and the bit at sub&7, and
+	// keeps 0 or 1. At the offset 0x551B it reads a second bit only when
+	// the sub-command of the opcode is 2; otherwise it takes the command
+	// of the opcode and keeps its lowest bit.
+	//
+	//	0xA3  the command is 3, so the second value is 1 and the
+	//	      comparison is "greater or equal": the bit is set.
+	//	0xAC  the command is 0, so the second value is 0 and the
+	//	      comparison is "equal": the bit is clear.
+	//	0xAD  the command is 1, so the second value is 1 and the
+	//	      comparison is "not equal": the bit is clear.
+	storyCondIfSet       = 0xa3
+	storyCondIfClear     = 0xac
+	storyCondIfClearJump = 0xad
 )
 
 // Classify gives the meaning of an instruction of the story.
@@ -376,13 +404,27 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 	}
 
 	switch op.KindOfBlock {
+	case StoryKindText:
+		// The first kind copies a number of the world into a number of
+		// the state of the story, or builds a number of sixteen bits out
+		// of two bytes. The handler of the release is at the offset
+		// 0x514E.
+		op.Kind = StoryOpSet
 	case StoryKindMath:
 		// The arithmetic of the story works on the numbers of its state.
 		op.Kind = StoryOpSet
 	case StoryKindBranch:
-		// The third kind waits for a condition and branches.
+		// The third kind tests a condition or compares two numbers of
+		// the state, and it branches when the comparison holds.
 		op.Kind = StoryOpWait
 		op.Target = ins.BranchTarget()
+		switch ins.Opcode {
+		case storyCondIfSet, storyCondIfClear, storyCondIfClearJump:
+			// The instruction tests one bit of the mask of the
+			// conditions, and the bit is the first byte of the
+			// operand.
+			op.Kind = StoryOpCondition
+		}
 	case StoryKindCommand:
 		switch ins.Opcode {
 		case storyCmdEndBlock:
@@ -460,6 +502,62 @@ func (i StoryInstruction) Jump() int {
 // endian.
 //
 // The result is minus one when the instruction is no branch.
+// IsCondition reports whether an instruction tests one bit of the mask
+// of the conditions of the story.
+//
+// The three instructions of the conditions are 0xA3, 0xAC and 0xAD, and
+// they are the field 2 of the third kind of block. The evidence is in
+// docs/story-work-log.md.
+func (i StoryInstruction) IsCondition() bool {
+	switch i.Opcode {
+	case storyCondIfSet, storyCondIfClear, storyCondIfClearJump:
+		return true
+	}
+	return false
+}
+
+// ConditionBit returns the number of the bit of the mask of the
+// conditions that an instruction tests.
+//
+// The bit is the first byte of the operand, and the handler of the
+// release at the offset 0x54EE takes the byte of the mask at the bit
+// shifted right three and the bit in it at the bit and seven.
+func (i StoryInstruction) ConditionBit() int {
+	if !i.IsCondition() || len(i.Operand) < 1 {
+		return -1
+	}
+	return int(i.Operand[0])
+}
+
+// ConditionHolds reports whether the test of an instruction of the
+// conditions holds for a bit of the mask.
+//
+// The second value of the comparison comes from the command of the
+// opcode: the handler of the release keeps the lowest bit of the command
+// when the sub-command is not 2. So 0xA3, whose command is 3, compares
+// the bit with 1 and holds when the bit is set; 0xAC, whose command is 0,
+// compares it with 0 and holds when the bit is clear; and 0xAD, whose
+// command is 1, compares it with 1 and holds when the bit is clear.
+func (i StoryInstruction) ConditionHolds(bitSet bool) bool {
+	value := 0
+	if bitSet {
+		value = 1
+	}
+	// The second value is the lowest bit of the command.
+	other := int(i.Opcode&3) & 1
+	switch i.Opcode & 3 {
+	case 0:
+		return value == other
+	case 1:
+		return value != other
+	case 2:
+		return value <= other
+	case 3:
+		return value >= other
+	}
+	return false
+}
+
 func (i StoryInstruction) BranchTarget() int {
 	if storyKind(i.Opcode) != StoryKindBranch || len(i.Operand) < 2 {
 		return -1

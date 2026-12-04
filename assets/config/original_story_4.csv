@@ -20,226 +20,184 @@ Oh $n, I was just looking for you.",-1,2,00 00
 4,0,42,C7,3,0,3,00,0,,-1,0,
 4,0,43,C0,3,0,0,01,0,,-1,1,01
 4,0,45,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,48,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 01
+4,0,48,C8,3,0,0,00,1,"Actually, I have a favor to ask of you.",-1,2,00 01
 4,0,51,C7,3,0,3,00,0,,-1,0,
 4,0,52,C0,3,0,0,02,0,,-1,1,02
 4,0,54,CC,3,0,0,00,0,,-1,2,00 03
-4,0,57,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 02
+4,0,57,C8,3,0,0,00,2,"A favor? Go ahead, I'll do whatever I can to help you out.",-1,2,00 02
 4,0,60,C7,3,0,3,00,0,,-1,0,
 4,0,61,C0,3,0,0,02,0,,-1,1,02
 4,0,63,CC,3,0,0,00,0,,-1,2,00 03
-4,0,66,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 03
+4,0,66,C8,3,0,0,00,3,"After all, it was your recommendation that got me my teaching job at the university.",-1,2,00 03
 4,0,69,C7,3,0,3,00,0,,-1,0,
 4,0,70,C0,3,0,0,01,0,,-1,1,01
 4,0,72,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,75,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 04
+4,0,75,C8,3,0,0,00,4,"Well then, listen up! Now I know that as a fellow geographer, you have an interest in the cartography of the world.",-1,2,00 04
 4,0,78,C7,3,0,3,00,0,,-1,0,
 4,0,79,C0,3,0,0,02,0,,-1,1,02
 4,0,81,CC,3,0,0,00,0,,-1,2,00 03
-4,0,84,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 05
+4,0,84,C8,3,0,0,00,5,"Oh, absolutely. The New World, the Middle East, Asia.",-1,2,00 05
 4,0,87,C7,3,0,3,00,0,,-1,0,
 4,0,88,C0,3,0,0,02,0,,-1,1,02
 4,0,90,CC,3,0,0,00,0,,-1,2,00 03
-4,0,93,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 06
+4,0,93,C8,3,0,0,00,6,I'd love to travel the world and see for myself all the things I've read about in my studies.,-1,2,00 06
 4,0,96,C7,3,0,3,00,0,,-1,0,
 4,0,97,C0,3,0,0,02,0,,-1,1,02
 4,0,99,CC,3,0,0,00,0,,-1,2,00 03
-4,0,102,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 07
+4,0,102,C8,3,0,0,00,7,"But I don't have any money. And a professor's salary, well...",-1,2,00 07
 4,0,105,C7,3,0,3,00,0,,-1,0,
 4,0,106,C0,3,0,0,01,0,,-1,1,01
 4,0,108,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,111,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 08
+4,0,111,C8,3,0,0,00,8,"I suspected as much. Now, I too have longed to travel the world and discover new lands.",-1,2,00 08
 4,0,114,C7,3,0,3,00,0,,-1,0,
 4,0,115,C0,3,0,0,01,0,,-1,1,01
 4,0,117,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,120,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 09
+4,0,120,C8,3,0,0,00,9,"But I am old and weak, and though I'm ashamed to admit it, I hate ships.",-1,2,00 09
 4,0,123,C7,3,0,3,00,0,,-1,0,
 4,0,124,C0,3,0,0,01,0,,-1,1,01
 4,0,126,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,129,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0A
+4,0,129,C8,3,0,0,00,10,"But you're young and strong, with a thirst for knowledge and adventure. Am I right?",-1,2,00 0A
 4,0,132,C7,3,0,3,00,0,,-1,0,
 4,0,133,C0,3,0,0,02,0,,-1,1,02
 4,0,135,CC,3,0,0,00,0,,-1,2,00 03
-4,0,138,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0B
+4,0,138,C8,3,0,0,00,11,"Oh yes! I can't say that teaching is very exciting. I'd like to live a life on the brink, full of unexpected surprises.",-1,2,00 0B
 4,0,141,C7,3,0,3,00,0,,-1,0,
 4,0,142,C0,3,0,0,01,0,,-1,1,01
 4,0,144,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,147,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0C
+4,0,147,C8,3,0,0,00,12,"That's just what I thought! Now, how does this strike you?",-1,2,00 0C
 4,0,150,C7,3,0,3,00,0,,-1,0,
 4,0,151,C0,3,0,0,01,0,,-1,1,01
 4,0,153,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,156,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0D
+4,0,156,C8,3,0,0,00,13,I'll supply the money. How'd you like to make a career out of being an explorer?,-1,2,00 0D
 4,0,159,C7,3,0,3,00,0,,-1,0,
 4,0,160,C0,3,0,0,02,0,,-1,1,02
 4,0,162,CC,3,0,0,00,0,,-1,2,00 03
-4,0,165,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0E
+4,0,165,C8,3,0,0,00,14,"Really?! Why, I can't think of anything that would make me happier.",-1,2,00 0E
 4,0,168,C7,3,0,3,00,0,,-1,0,
 4,0,169,C0,3,0,0,01,0,,-1,1,01
 4,0,171,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,174,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 0F
+4,0,174,C8,3,0,0,00,15,So you'll go and explore the world in my place?,-1,2,00 0F
 4,0,177,C7,3,0,3,00,0,,-1,0,
 4,0,178,C0,3,0,0,02,0,,-1,1,02
 4,0,180,CC,3,0,0,00,0,,-1,2,00 03
-4,0,183,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 10
+4,0,183,C8,3,0,0,00,16,"Well, what exactly do I need to do?",-1,2,00 10
 4,0,186,C7,3,0,3,00,0,,-1,0,
 4,0,187,C0,3,0,0,01,0,,-1,1,01
 4,0,189,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,192,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 11
+4,0,192,C8,3,0,0,00,17,"I need you to seek out the unknown, to explore the vast regions of the world.",-1,2,00 11
 4,0,195,C7,3,0,3,00,0,,-1,0,
 4,0,196,C0,3,0,0,01,0,,-1,1,01
 4,0,198,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,201,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 12
+4,0,201,C8,3,0,0,00,18,"As you travel to these far-off lands, you'll learn the most sought after knowledge of our time,",-1,2,00 12
 4,0,204,C7,3,0,3,00,0,,-1,0,
 4,0,205,C0,3,0,0,01,0,,-1,1,01
 4,0,207,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,210,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 13
+4,0,210,C8,3,0,0,00,19,distant ports and uncharted waters.,-1,2,00 13
 4,0,213,C7,3,0,3,00,0,,-1,0,
 4,0,214,C0,3,0,0,02,0,,-1,1,02
 4,0,216,CC,3,0,0,00,0,,-1,2,00 03
-4,0,219,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 14
+4,0,219,C8,3,0,0,00,20,So we can make maps for other sailors!,-1,2,00 14
 4,0,222,C7,3,0,3,00,0,,-1,0,
 4,0,223,C0,3,0,0,01,0,,-1,1,01
 4,0,225,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,228,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 15
+4,0,228,C8,3,0,0,00,21,"Exactly. My goal is to make a map with details of the whole entire world! No one's done that, yet!",-1,2,00 15
 4,0,231,C7,3,0,3,00,0,,-1,0,
 4,0,232,C0,3,0,0,02,0,,-1,1,02
 4,0,234,CC,3,0,0,00,0,,-1,2,00 03
-4,0,237,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 16
+4,0,237,C8,3,0,0,00,22,"A map of the whole world! That's a big job. We'll be competing with all the other adventurers, mapmakers, and scholars.",-1,2,00 16
 4,0,240,C7,3,0,3,00,0,,-1,0,
 4,0,241,C0,3,0,0,01,0,,-1,1,01
 4,0,243,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,246,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 17
+4,0,246,C8,3,0,0,00,23,"Correct. If we're going to do it, we've got to do it better and faster than anyone else.",-1,2,00 17
 4,0,249,C7,3,0,3,00,0,,-1,0,
 4,0,250,C0,3,0,0,01,0,,-1,1,01
 4,0,252,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,255,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 18
+4,0,255,C8,3,0,0,00,24,This map could make us famous!,-1,2,00 18
 4,0,258,C7,3,0,3,00,0,,-1,0,
 4,0,259,C0,3,0,0,02,0,,-1,1,02
 4,0,261,CC,3,0,0,00,0,,-1,2,00 03
-4,0,264,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 19
+4,0,264,C8,3,0,0,00,25,"You can count on me, Mercator!",-1,2,00 19
 4,0,267,C7,3,0,3,00,0,,-1,0,
 4,0,268,C0,3,0,0,01,0,,-1,1,01
 4,0,270,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,273,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1A
+4,0,273,C8,3,0,0,00,26,"Alright then, here's the money I promised you.",-1,2,00 1A
 4,0,276,C7,3,0,3,00,0,,-1,0,
 4,0,277,0C,0,0,0,00,5000,,-1,3,00 13 88
 4,0,281,E4,3,2,0,00,0,,-1,1,00
 4,0,283,C0,3,0,0,01,0,,-1,1,01
 4,0,285,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,288,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1B
+4,0,288,C8,3,0,0,00,27,"There's a ship all ready to go, waiting for you at the docks.",-1,2,00 1B
 4,0,291,C7,3,0,3,00,0,,-1,0,
 4,0,292,C0,3,0,0,02,0,,-1,1,02
 4,0,294,CC,3,0,0,00,0,,-1,2,00 03
-4,0,297,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1C
+4,0,297,C8,3,0,0,00,28,"You don't waste any time, do you? Have you already decided what to call the ship?",-1,2,00 1C
 4,0,300,C7,3,0,3,00,0,,-1,0,
 4,0,301,C0,3,0,0,01,0,,-1,1,01
 4,0,303,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,306,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1D
+4,0,306,C8,3,0,0,00,29,Not yet. I thought I'd leave that up to you.,-1,2,00 1D
 4,0,309,C7,3,0,3,00,0,,-1,0,
 4,0,310,C0,3,0,0,02,0,,-1,1,02
 4,0,312,CC,3,0,0,00,0,,-1,2,00 03
-4,0,315,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1E
+4,0,315,C8,3,0,0,00,30,"Is that so? Well then, it's decided. I'll name it 'Mercator' in your honor, since you can't come with me.",-1,2,00 1E
 4,0,318,C7,3,0,3,00,0,,-1,0,
 4,0,319,C0,3,0,0,01,0,,-1,1,01
 4,0,321,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,324,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 1F
+4,0,324,C8,3,0,0,00,31,"Why thank you, $n. Oh, I almost forgot. I'd like to introduce you to someone. He's going to be traveling with you.",-1,2,00 1F
 4,0,327,C7,3,0,3,00,0,,-1,0,
 4,0,328,C0,3,0,0,01,0,,-1,1,01
 4,0,330,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,333,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 20
+4,0,333,C8,3,0,0,00,32,"I figured you'd need a mate to teach you the ropes of sea travel, so I searched around for the best in seamen. His name is Hans.",-1,2,00 20
 4,0,336,C7,3,0,3,00,0,,-1,0,
 4,0,337,C0,3,0,0,01,0,,-1,1,01
 4,0,339,CC,3,0,0,00,0,,-1,2,00 27
-4,0,342,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 21
+4,0,342,C8,3,0,0,00,33,"|Sailor Hans Starten|
+Ahoy there, Professor! I hear ye'll be needing an old sea dog like myself.",-1,2,00 21
 4,0,345,C7,3,0,3,00,0,,-1,0,
 4,0,346,C0,3,0,0,01,0,,-1,1,01
 4,0,348,CC,3,0,0,00,0,,-1,2,00 27
-4,0,351,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 22
+4,0,351,C8,3,0,0,00,34,"Hans's my name, pleased to meet ye.",-1,2,00 22
 4,0,354,C7,3,0,3,00,0,,-1,0,
 4,0,355,C0,3,0,0,02,0,,-1,1,02
 4,0,357,CC,3,0,0,00,0,,-1,2,00 03
-4,0,360,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 23
+4,0,360,C8,3,0,0,00,35,I'm $n! We've got a long voyage ahead of us. I'm afraid it may be rough going at times.,-1,2,00 23
 4,0,363,C7,3,0,3,00,0,,-1,0,
 4,0,364,C0,3,0,0,02,0,,-1,1,02
 4,0,366,CC,3,0,0,00,0,,-1,2,00 03
-4,0,369,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 24
+4,0,369,C8,3,0,0,00,36,Are you willing to join me on such a dangerous adventure?,-1,2,00 24
 4,0,372,C7,3,0,3,00,0,,-1,0,
 4,0,373,C0,3,0,0,01,0,,-1,1,01
 4,0,375,CC,3,0,0,00,0,,-1,2,00 27
-4,0,378,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 25
+4,0,378,C8,3,0,0,00,37,"Well, professor, a long time ago ye very own father helped me through a rough spot, and I've been in his debt ever since.",-1,2,00 25
 4,0,381,C7,3,0,3,00,0,,-1,0,
 4,0,382,C0,3,0,0,01,0,,-1,1,01
 4,0,384,CC,3,0,0,00,0,,-1,2,00 27
-4,0,387,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 26
+4,0,387,C8,3,0,0,00,38,"I'll do anything I can to help his son, Professor.",-1,2,00 26
 4,0,390,C7,3,0,3,00,0,,-1,0,
 4,0,391,C0,3,0,0,02,0,,-1,1,02
 4,0,393,CC,3,0,0,00,0,,-1,2,00 03
-4,0,396,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 27
+4,0,396,C8,3,0,0,00,39,"Thank you. But stop that professor stuff, I'm now officially retired!",-1,2,00 27
 4,0,399,C7,3,0,3,00,0,,-1,0,
 4,0,400,C0,3,0,0,02,0,,-1,1,02
 4,0,402,CC,3,0,0,00,0,,-1,2,00 03
-4,0,405,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 28
+4,0,405,C8,3,0,0,00,40,"Why don't you call me Captain, just like a real sea-faring crew.",-1,2,00 28
 4,0,408,C7,3,0,3,00,0,,-1,0,
 4,0,409,C0,3,0,0,01,0,,-1,1,01
 4,0,411,CC,3,0,0,00,0,,-1,2,00 27
-4,0,414,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 29
+4,0,414,C8,3,0,0,00,41,"Aye, then Captain it is, Professor!",-1,2,00 29
 4,0,417,C7,3,0,3,00,0,,-1,0,
 4,0,418,C0,3,0,0,02,0,,-1,1,02
 4,0,420,CC,3,0,0,00,0,,-1,2,00 03
-4,0,423,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 2A
+4,0,423,C8,3,0,0,00,42,"But, oh, never mind. Well Mercator, thank you again, and we'll be heading off!",-1,2,00 2A
 4,0,426,C7,3,0,3,00,0,,-1,0,
 4,0,427,C0,3,0,0,01,0,,-1,1,01
 4,0,429,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,432,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 2B
+4,0,432,C8,3,0,0,00,43,Don't forget to keep me updated on your progress! I hope you have a safe journey!,-1,2,00 2B
 4,0,435,C7,3,0,3,00,0,,-1,0,
 4,0,436,FB,3,3,3,4D,0,,-1,1,4D
 4,0,438,DC,3,1,0,00,845,,-1,4,00 03 4D 26
 4,0,443,1D,0,1,1,00,0,,-1,2,00 03
 4,0,446,F9,3,3,1,05,0,,-1,2,05 05
-4,0,449,FA,3,3,2,05,44,,-1,3,05 00 2C
+4,0,449,FA,3,3,2,05,44,Mercator,-1,3,05 00 2C
 4,0,453,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,0,458,05,0,0,1,01,0,,-1,1,01
 4,0,460,00,0,0,0,6C,0,,-1,1,6C
@@ -268,172 +226,141 @@ Oh $n, I was just looking for you.",-1,2,00 2B
 4,0,514,F2,3,3,2,00,0,,-1,0,
 4,0,515,F2,3,3,2,00,0,,-1,0,
 4,0,516,C0,3,0,0,00,0,,-1,1,00
-4,0,518,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 2D
+4,0,518,C8,3,0,0,00,45,"Welcome, Professor $s. What can I do for you?",-1,2,00 2D
 4,0,521,C7,3,0,3,00,0,,-1,0,
 4,0,522,C0,3,0,0,02,0,,-1,1,02
 4,0,524,CC,3,0,0,00,0,,-1,2,00 03
-4,0,527,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 2E
+4,0,527,C8,3,0,0,00,46,"Please, everyone, stop calling me Professor! It's embarrassing.",-1,2,00 2E
 4,0,530,C7,3,0,3,00,0,,-1,0,
 4,0,531,C0,3,0,0,00,0,,-1,1,00
-4,0,533,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 2F
+4,0,533,C8,3,0,0,00,47,"Oh, your friend Mercator was in here looking for you, Professor.",-1,2,00 2F
 4,0,536,C7,3,0,3,00,0,,-1,0,
 4,0,537,C0,3,0,0,02,0,,-1,1,02
 4,0,539,CC,3,0,0,00,0,,-1,2,00 03
-4,0,542,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 30
+4,0,542,C8,3,0,0,00,48,Mercator? I wonder what he wants?,-1,2,00 30
 4,0,545,C7,3,0,3,00,0,,-1,0,
 4,0,546,C0,3,0,0,00,0,,-1,1,00
-4,0,548,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 31
+4,0,548,C8,3,0,0,00,49,"I don't know, but he said he'd be waiting at his shop.",-1,2,00 31
 4,0,551,C7,3,0,3,00,0,,-1,0,
 4,0,552,2C,0,2,0,00,0,,-1,2,00 01
 4,0,555,F8,3,3,0,00,0,,-1,0,
 4,0,556,F2,3,3,2,00,0,,-1,0,
 4,0,557,21,0,2,1,07,0,,-1,2,07 00
-4,0,560,0C,0,0,0,21,768,I take it you have new information for me?,-1,3,21 03 00
+4,0,560,0C,0,0,0,21,768,,-1,3,21 03 00
 4,0,564,20,0,2,0,FF,0,,-1,2,FF FF
 4,0,567,FF,3,3,3,FF,0,,-1,1,FF
 4,0,569,C0,3,0,0,01,0,,-1,1,01
 4,0,571,CC,3,0,0,00,0,,-1,2,00 0F
-4,0,574,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 32
+4,0,574,C8,3,0,0,00,50,Don't forget to keep me updated on your progress! Good luck! Have a safe journey!,-1,2,00 32
 4,0,577,C7,3,0,3,00,0,,-1,0,
 4,0,578,C0,3,0,0,02,0,,-1,1,02
 4,0,580,CC,3,0,0,00,0,,-1,2,00 03
-4,0,583,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 33
+4,0,583,C8,3,0,0,00,51,"Don't worry about a thing, Mercator. We're off!",-1,2,00 33
 4,0,586,C7,3,0,3,00,0,,-1,0,
 4,0,587,F8,3,3,0,00,0,,-1,0,
 4,0,588,F2,3,3,2,00,0,,-1,0,
 4,0,589,C0,3,0,0,01,0,,-1,1,01
 4,0,591,CC,3,0,0,00,0,,-1,2,00 27
-4,0,594,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 34
+4,0,594,C8,3,0,0,00,52,"Prof..I mean, Captain! Where will we go first?",-1,2,00 34
 4,0,597,C7,3,0,3,00,0,,-1,0,
 4,0,598,C0,3,0,0,02,0,,-1,1,02
 4,0,600,CC,3,0,0,00,0,,-1,2,00 03
-4,0,603,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 35
+4,0,603,C8,3,0,0,00,53,"Well, Hans, why not Northern Europe? Have you ever heard of the Fjords?",-1,2,00 35
 4,0,606,C7,3,0,3,00,0,,-1,0,
 4,0,607,C0,3,0,0,01,0,,-1,1,01
 4,0,609,CC,3,0,0,00,0,,-1,2,00 27
-4,0,612,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 36
+4,0,612,C8,3,0,0,00,54,"Aye, the Fjords of Norway. They were created when massive ice blocks slid off the mountains and carved the land below, right?",-1,2,00 36
 4,0,615,C7,3,0,3,00,0,,-1,0,
 4,0,616,C0,3,0,0,01,0,,-1,1,01
 4,0,618,CC,3,0,0,00,0,,-1,2,00 27
-4,0,621,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 37
+4,0,621,C8,3,0,0,00,55,"Aye, I've heard many a sailor tell of their majestic beauty.",-1,2,00 37
 4,0,624,C7,3,0,3,00,0,,-1,0,
 4,0,625,C0,3,0,0,02,0,,-1,1,02
 4,0,627,CC,3,0,0,00,0,,-1,2,00 03
-4,0,630,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 38
+4,0,630,C8,3,0,0,00,56,"Wow, you really know your stuff! The Fjords are a major reason why the coastline of Northern Europe is so jagged.",-1,2,00 38
 4,0,633,C7,3,0,3,00,0,,-1,0,
 4,0,634,C0,3,0,0,01,0,,-1,1,01
 4,0,636,CC,3,0,0,00,0,,-1,2,00 27
-4,0,639,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 39
+4,0,639,C8,3,0,0,00,57,"Aye, ye are a wise one, Prof... Cap'n. Ye know, I've always wanted to take a look at that coastline.",-1,2,00 39
 4,0,642,C7,3,0,3,00,0,,-1,0,
 4,0,643,C0,3,0,0,02,0,,-1,1,02
 4,0,645,CC,3,0,0,00,0,,-1,2,00 03
-4,0,648,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3A
+4,0,648,C8,3,0,0,00,58,"Me too! I'm tired of reading about things like the Fjords, I want to see them with my own eyes!",-1,2,00 3A
 4,0,651,C7,3,0,3,00,0,,-1,0,
 4,0,652,C0,3,0,0,01,0,,-1,1,01
 4,0,654,CC,3,0,0,00,0,,-1,2,00 27
-4,0,657,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3B
+4,0,657,C8,3,0,0,00,59,"Aye, Cap'n, but it gets dangerous up north. If we were hit by some floating ice, we'd sink before you could say Kris Kringle.",-1,2,00 3B
 4,0,660,C7,3,0,3,00,0,,-1,0,
 4,0,661,C0,3,0,0,01,0,,-1,1,01
 4,0,663,CC,3,0,0,00,0,,-1,2,00 27
-4,0,666,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3C
+4,0,666,C8,3,0,0,00,60,"So, until ye've had time to gather some experience, I don't think we should venture too far.",-1,2,00 3C
 4,0,669,C7,3,0,3,00,0,,-1,0,
 4,0,670,C0,3,0,0,01,0,,-1,1,01
 4,0,672,CC,3,0,0,00,0,,-1,2,00 27
-4,0,675,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3D
+4,0,675,C8,3,0,0,00,61,"Especially so far North, since safe harbors there are few and far between.",-1,2,00 3D
 4,0,678,C7,3,0,3,00,0,,-1,0,
 4,0,679,C0,3,0,0,01,0,,-1,1,01
 4,0,681,CC,3,0,0,00,0,,-1,2,00 27
-4,0,684,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3E
+4,0,684,C8,3,0,0,00,62,"We'd be a sad and sorry lot if we ran out of provisions at sea. Aye, that would be a fine mess!",-1,2,00 3E
 4,0,687,C7,3,0,3,00,0,,-1,0,
 4,0,688,C0,3,0,0,02,0,,-1,1,02
 4,0,690,CC,3,0,0,00,0,,-1,2,00 03
-4,0,693,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 3F
+4,0,693,C8,3,0,0,00,63,"You're very right, Hans. We'll have to watch our supplies carefully.",-1,2,00 3F
 4,0,696,C7,3,0,3,00,0,,-1,0,
 4,0,697,C0,3,0,0,02,0,,-1,1,02
 4,0,699,CC,3,0,0,00,0,,-1,2,00 03
-4,0,702,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 40
+4,0,702,C8,3,0,0,00,64,"Although I'm grateful to him for this opportunity, Mercator sure didn't give us much gold. I'm afraid it won't get us very far.",-1,2,00 40
 4,0,705,C7,3,0,3,00,0,,-1,0,
 4,0,706,C0,3,0,0,01,0,,-1,1,01
 4,0,708,CC,3,0,0,00,0,,-1,2,00 27
-4,0,711,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 41
+4,0,711,C8,3,0,0,00,65,"Well, Cap'n, we'll just have to make do. And I bet we'll discover some rare things in our travels. Collectors will pay a heap of gold to know such things!",-1,2,00 41
 4,0,714,C7,3,0,3,00,0,,-1,0,
 4,0,715,C0,3,0,0,01,0,,-1,1,01
 4,0,717,CC,3,0,0,00,0,,-1,2,00 27
-4,0,720,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 42
+4,0,720,C8,3,0,0,00,66,"If we have a contract, we can trade information about the whereabouts for money.",-1,2,00 42
 4,0,723,C7,3,0,3,00,0,,-1,0,
 4,0,724,C0,3,0,0,02,0,,-1,1,02
 4,0,726,CC,3,0,0,00,0,,-1,2,00 03
-4,0,729,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 43
+4,0,729,C8,3,0,0,00,67,"That's a good idea, but do you really think we'll be able to discover those rare items?",-1,2,00 43
 4,0,732,C7,3,0,3,00,0,,-1,0,
 4,0,733,C0,3,0,0,01,0,,-1,1,01
 4,0,735,CC,3,0,0,00,0,,-1,2,00 27
-4,0,738,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 44
+4,0,738,C8,3,0,0,00,68,"Sure as my name is Hans, Cap'n! First of all, as we travel the world we're bound to find some villages.",-1,2,00 44
 4,0,741,C7,3,0,3,00,0,,-1,0,
 4,0,742,C0,3,0,0,01,0,,-1,1,01
 4,0,744,CC,3,0,0,00,0,,-1,2,00 27
-4,0,747,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 45
+4,0,747,C8,3,0,0,00,69,We should disembark and form a search party. I'm sure we'll find something more often than not!,-1,2,00 45
 4,0,750,C7,3,0,3,00,0,,-1,0,
 4,0,751,C0,3,0,0,01,0,,-1,1,01
 4,0,753,CC,3,0,0,00,0,,-1,2,00 27
-4,0,756,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 46
+4,0,756,C8,3,0,0,00,70,"And if we don't find anything, we should entertain and befriend the villagers. They know the secrets of their land.",-1,2,00 46
 4,0,759,C7,3,0,3,00,0,,-1,0,
 4,0,760,C0,3,0,0,01,0,,-1,1,01
 4,0,762,CC,3,0,0,00,0,,-1,2,00 27
-4,0,765,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 47
+4,0,765,C8,3,0,0,00,71,I've heard sailors say that a rare item can be found in every village! We'll discover lots if we just keep on looking!,-1,2,00 47
 4,0,768,C7,3,0,3,00,0,,-1,0,
 4,0,769,C0,3,0,0,01,0,,-1,1,01
 4,0,771,CC,3,0,0,00,0,,-1,2,00 27
-4,0,774,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 48
+4,0,774,C8,3,0,0,00,72,Forget your worries about gold. We'll be rich as kings!,-1,2,00 48
 4,0,777,C7,3,0,3,00,0,,-1,0,
 4,0,778,C0,3,0,0,02,0,,-1,1,02
 4,0,780,CC,3,0,0,00,0,,-1,2,00 03
-4,0,783,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 49
+4,0,783,C8,3,0,0,00,73,"I'm lucky to have you, Hans. You know everything!",-1,2,00 49
 4,0,786,C7,3,0,3,00,0,,-1,0,
 4,0,787,C0,3,0,0,01,0,,-1,1,01
 4,0,789,CC,3,0,0,00,0,,-1,2,00 27
-4,0,792,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4A
+4,0,792,C8,3,0,0,00,74,"Far from it, Prof... I mean Captain. I learned all that from ye father, a very wise and good man.",-1,2,00 4A
 4,0,795,C7,3,0,3,00,0,,-1,0,
 4,0,796,C0,3,0,0,02,0,,-1,1,02
 4,0,798,CC,3,0,0,00,0,,-1,2,00 03
-4,0,801,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4B
+4,0,801,C8,3,0,0,00,75,My father? Really? It's my dream to be a better geographer than my father.,-1,2,00 4B
 4,0,804,C7,3,0,3,00,0,,-1,0,
 4,0,805,F1,3,3,1,00,0,,-1,0,
 4,0,806,F2,3,3,2,00,0,,-1,0,
 4,1,0,00,0,0,0,04,0,,-1,1,04
 4,1,2,FF,3,3,3,FF,0,,-1,1,FF
 4,1,4,21,0,2,1,07,0,,-1,2,07 00
-4,1,7,0C,0,0,0,21,768,I take it you have new information for me?,-1,3,21 03 00
+4,1,7,0C,0,0,0,21,768,,-1,3,21 03 00
 4,1,11,C3,3,0,3,00,0,,-1,0,
 4,1,12,FF,3,3,3,FF,0,,-1,1,FF
 4,1,14,FF,3,3,3,FF,0,,-1,1,FF
@@ -442,35 +369,28 @@ Oh $n, I was just looking for you.",-1,2,00 4B
 4,1,23,00,0,0,0,6D,0,,-1,1,6D
 4,1,25,0A,0,0,2,10,0,,-1,1,10
 4,1,27,8D,2,0,1,0A,0,,41,4,0A 00 00 29
-4,1,32,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,1,32,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,1,36,C0,3,0,0,01,0,,-1,1,01
 4,1,38,CC,3,0,0,00,0,,-1,2,00 0F
-4,1,41,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4C
+4,1,41,C8,3,0,0,00,76,"So $n, have you gotten used to sea travel yet?",-1,2,00 4C
 4,1,44,C7,3,0,3,00,0,,-1,0,
 4,1,45,8C,2,0,0,0A,0,,194,4,0A 00 00 C2
-4,1,50,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,1,50,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,1,54,C0,3,0,0,01,0,,-1,1,01
 4,1,56,CC,3,0,0,00,0,,-1,2,00 0F
-4,1,59,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4D
+4,1,59,C8,3,0,0,00,77,"$n, I 'd like to believe this is just a rumor but... is it true that you have contracts with other cartographers besides me?",-1,2,00 4D
 4,1,62,C7,3,0,3,00,0,,-1,0,
 4,1,63,C0,3,0,0,01,0,,-1,1,01
 4,1,65,CC,3,0,0,00,0,,-1,2,00 0F
-4,1,68,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4E
+4,1,68,C8,3,0,0,00,78,It is true?! I can't believe you would go and betray me!,-1,2,00 4E
 4,1,71,C7,3,0,3,00,0,,-1,0,
 4,1,72,C0,3,0,0,01,0,,-1,1,01
 4,1,74,CC,3,0,0,00,0,,-1,2,00 0F
-4,1,77,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 4F
+4,1,77,C8,3,0,0,00,79,I want you to renew your contract with me.,-1,2,00 4F
 4,1,80,C7,3,0,3,00,0,,-1,0,
 4,1,81,C0,3,0,0,01,0,,-1,1,01
 4,1,83,CC,3,0,0,00,0,,-1,2,00 0F
-4,1,86,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 50
+4,1,86,C8,3,0,0,00,80,Don't betray me again. It would mean the end of both our friendship and trust.,-1,2,00 50
 4,1,89,C7,3,0,3,00,0,,-1,0,
 4,1,90,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,1,95,05,0,0,1,01,0,,-1,1,01
@@ -519,147 +439,121 @@ Oh $n, I was just looking for you.",-1,2,00 50
 4,1,204,4C,1,0,0,00,0,,-1,1,00
 4,1,206,04,0,0,0,04,0,,-1,1,04
 4,1,208,01,0,0,1,00,0,,-1,1,00
-4,1,210,0C,0,0,0,02,1000,A yellow sea? Never heard of it.,-1,3,02 03 E8
+4,1,210,0C,0,0,0,02,1000,,-1,3,02 03 E8
 4,1,214,82,2,0,2,01,513,,459,4,01 02 01 CB
 4,1,219,C0,3,0,0,01,0,,-1,1,01
 4,1,221,CC,3,0,0,00,0,,-1,2,00 27
-4,1,224,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 51
+4,1,224,C8,3,0,0,00,81,"Captain $n, I heard talk around the port that Mercator's maps have been getting popular!",-1,2,00 51
 4,1,227,C7,3,0,3,00,0,,-1,0,
 4,1,228,C0,3,0,0,01,0,,-1,1,01
 4,1,230,CC,3,0,0,00,0,,-1,2,00 27
-4,1,233,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 52
+4,1,233,C8,3,0,0,00,82,"And I heard that both Mercator and you, $n, are listed as cartographers.",-1,2,00 52
 4,1,236,C7,3,0,3,00,0,,-1,0,
 4,1,237,C0,3,0,0,02,0,,-1,1,02
 4,1,239,CC,3,0,0,00,0,,-1,2,00 03
-4,1,242,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 53
+4,1,242,C8,3,0,0,00,83,That's great! But we can't let our fame go to our heads. We'll have to work even harder from here on out.,-1,2,00 53
 4,1,245,C7,3,0,3,00,0,,-1,0,
 4,1,246,C0,3,0,0,01,0,,-1,1,01
 4,1,248,CC,3,0,0,00,0,,-1,2,00 27
-4,1,251,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 54
+4,1,251,C8,3,0,0,00,84,"Righto, Captain! Let's move her out to sea, men!",-1,2,00 54
 4,1,254,C7,3,0,3,00,0,,-1,0,
 4,1,255,C4,3,0,0,00,0,,-1,0,
 4,1,256,C0,3,0,0,03,0,,-1,1,03
 4,1,258,CB,3,0,3,00,28672,,-1,5,00 70 00 18 00
 4,1,264,C0,3,0,0,02,0,,-1,1,02
 4,1,266,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,269,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 55
+4,1,269,C8,3,0,0,00,85,"Oh, please, wait a minute! Can you please take me on your ship?",-1,2,00 55
 4,1,272,C7,3,0,3,00,0,,-1,0,
 4,1,273,C0,3,0,0,02,0,,-1,1,02
 4,1,275,CC,3,0,0,00,0,,-1,2,00 27
-4,1,278,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 56
+4,1,278,C8,3,0,0,00,86,"Huh? Are ye crazy, miss? There's no place for children on a ship. Get along home now, lassie.",-1,2,00 56
 4,1,281,C7,3,0,3,00,0,,-1,0,
 4,1,282,C0,3,0,0,02,0,,-1,1,02
 4,1,284,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,287,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 57
+4,1,287,C8,3,0,0,00,87,"Are you the Captain, mister? Please, let me aboard.",-1,2,00 57
 4,1,290,C7,3,0,3,00,0,,-1,0,
 4,1,291,C0,3,0,0,02,0,,-1,1,02
 4,1,293,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,296,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 58
+4,1,296,C8,3,0,0,00,88,I'll prove my worth. I can speak any language in the world.,-1,2,00 58
 4,1,299,C7,3,0,3,00,0,,-1,0,
 4,1,300,C0,3,0,0,02,0,,-1,1,02
 4,1,302,CC,3,0,0,00,0,,-1,2,00 03
-4,1,305,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 59
+4,1,305,C8,3,0,0,00,89,"Why yes, I am the Captain. What's your name?",-1,2,00 59
 4,1,308,C7,3,0,3,00,0,,-1,0,
 4,1,309,C0,3,0,0,02,0,,-1,1,02
 4,1,311,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,314,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5A
+4,1,314,C8,3,0,0,00,90,"I'm Paula. Please let me aboard, Captain. I want to find my homeland.",-1,2,00 5A
 4,1,317,C7,3,0,3,00,0,,-1,0,
 4,1,318,C0,3,0,0,02,0,,-1,1,02
 4,1,320,CC,3,0,0,00,0,,-1,2,00 03
-4,1,323,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5B
+4,1,323,C8,3,0,0,00,91,Your homeland? What do you mean you're looking for your homeland? I want to hear about this.,-1,2,00 5B
 4,1,326,C7,3,0,3,00,0,,-1,0,
 4,1,327,C0,3,0,0,02,0,,-1,1,02
 4,1,329,CC,3,0,0,00,0,,-1,2,00 03
-4,1,332,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5C
+4,1,332,C8,3,0,0,00,92,"And by the way, I'm $n $s, an adventurer traveling the globe to make a world map.",-1,2,00 5C
 4,1,335,C7,3,0,3,00,0,,-1,0,
 4,1,336,C0,3,0,0,02,0,,-1,1,02
 4,1,338,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,341,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5D
+4,1,341,C8,3,0,0,00,93,"A world map... so, you mean, are you the famous $s of 'Mercator and $s'?",-1,2,00 5D
 4,1,344,C7,3,0,3,00,0,,-1,0,
 4,1,345,C0,3,0,0,02,0,,-1,1,02
 4,1,347,CC,3,0,0,00,0,,-1,2,00 03
-4,1,350,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5E
+4,1,350,C8,3,0,0,00,94,"Yes. Well, if you don't mind, maybe you'd tell me why you want to board my ship.",-1,2,00 5E
 4,1,353,C7,3,0,3,00,0,,-1,0,
 4,1,354,C0,3,0,0,02,0,,-1,1,02
 4,1,356,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,359,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 5F
+4,1,359,C8,3,0,0,00,95,"I... a couple of days ago, my father died. Right before he died, he said to me, 'I have to tell you the truth. I'm not your real father.'",-1,2,00 5F
 4,1,362,C7,3,0,3,00,0,,-1,0,
 4,1,363,C0,3,0,0,02,0,,-1,1,02
 4,1,365,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,368,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 60
+4,1,368,C8,3,0,0,00,96,"Ten years ago, he found me in the markets of Seville. I was only 4 years old, so he took me and raised me as his own.",-1,2,00 60
 4,1,371,C7,3,0,3,00,0,,-1,0,
 4,1,372,C0,3,0,0,02,0,,-1,1,02
 4,1,374,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,377,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 61
+4,1,377,C8,3,0,0,00,97,"My father, the man who raised me, was a trader, so he traveled all over the world.",-1,2,00 61
 4,1,380,C7,3,0,3,00,0,,-1,0,
 4,1,381,C0,3,0,0,02,0,,-1,1,02
 4,1,383,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,386,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 62
+4,1,386,C8,3,0,0,00,98,He said that he searched for my real parents wherever he went.,-1,2,00 62
 4,1,389,C7,3,0,3,00,0,,-1,0,
 4,1,390,C0,3,0,0,02,0,,-1,1,02
 4,1,392,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,395,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 63
+4,1,395,C8,3,0,0,00,99,"But he never found them, and so I've been with him ever since.",-1,2,00 63
 4,1,398,C7,3,0,3,00,0,,-1,0,
 4,1,399,C0,3,0,0,02,0,,-1,1,02
 4,1,401,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,404,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 64
+4,1,404,C8,3,0,0,00,100,"'Your homeland, find your homeland...' Those were my father's last words.",-1,2,00 64
 4,1,407,C7,3,0,3,00,0,,-1,0,
 4,1,408,C0,3,0,0,02,0,,-1,1,02
 4,1,410,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,413,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 65
+4,1,413,C8,3,0,0,00,101,I beg you. Please let me aboard. I swear I won't cause you any trouble.,-1,2,00 65
 4,1,416,C7,3,0,3,00,0,,-1,0,
 4,1,417,C0,3,0,0,02,0,,-1,1,02
 4,1,419,CC,3,0,0,00,0,,-1,2,00 03
-4,1,422,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 66
+4,1,422,C8,3,0,0,00,102,But...,-1,2,00 66
 4,1,425,C7,3,0,3,00,0,,-1,0,
 4,1,426,C0,3,0,0,02,0,,-1,1,02
 4,1,428,CC,3,0,0,00,0,,-1,2,00 27
-4,1,431,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 67
+4,1,431,C8,3,0,0,00,103,"(Sniff) Professor, (Sniff) this old barnacle-back hasn't heard such a touching story in many a year! (Sniff)",-1,2,00 67
 4,1,434,C7,3,0,3,00,0,,-1,0,
 4,1,435,C0,3,0,0,02,0,,-1,1,02
 4,1,437,CC,3,0,0,00,0,,-1,2,00 27
-4,1,440,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 68
+4,1,440,C8,3,0,0,00,104,What a brave young lassie! Going out alone to search for her homeland... I say we let her aboard.,-1,2,00 68
 4,1,443,C7,3,0,3,00,0,,-1,0,
 4,1,444,C0,3,0,0,02,0,,-1,1,02
 4,1,446,CC,3,0,0,00,0,,-1,2,00 03
-4,1,449,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 69
+4,1,449,C8,3,0,0,00,105,"But Hans, didn't you just say there was no room for... oh, well, come along then, miss.",-1,2,00 69
 4,1,452,C7,3,0,3,00,0,,-1,0,
 4,1,453,C0,3,0,0,02,0,,-1,1,02
 4,1,455,CC,3,0,0,00,0,,-1,2,00 1E
-4,1,458,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6A
+4,1,458,C8,3,0,0,00,106,Oh! Thank you!,-1,2,00 6A
 4,1,461,C7,3,0,3,00,0,,-1,0,
 4,1,462,F1,3,3,1,00,0,,-1,0,
 4,1,463,F2,3,3,2,00,0,,-1,0,
 4,2,0,00,0,0,0,04,0,,-1,1,04
 4,2,2,FF,3,3,3,FF,0,,-1,1,FF
 4,2,4,21,0,2,1,07,0,,-1,2,07 00
-4,2,7,0C,0,0,0,A3,769,I take it you have new information for me?,-1,3,A3 03 01
+4,2,7,0C,0,0,0,A3,769,,-1,3,A3 03 01
 4,2,11,04,0,0,0,FF,0,,-1,1,FF
 4,2,13,FF,3,3,3,FF,0,,-1,1,FF
 4,2,15,FF,3,3,3,DC,0,,-1,1,DC
@@ -669,68 +563,55 @@ Oh $n, I was just looking for you.",-1,2,00 6A
 4,2,23,00,0,0,0,6D,0,,-1,1,6D
 4,2,25,0A,0,0,2,10,0,,-1,1,10
 4,2,27,8D,2,0,1,0A,0,,106,4,0A 00 00 6A
-4,2,32,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,2,32,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,2,36,AD,2,2,1,00,45,,45,3,00 00 2D
 4,2,40,C0,3,0,0,01,0,,-1,1,01
 4,2,42,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,45,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6B
+4,2,45,C8,3,0,0,00,107,"So Captain $n, have you got your sea legs yet?",-1,2,00 6B
 4,2,48,C7,3,0,3,00,0,,-1,0,
-4,2,49,AC,2,2,0,00,106,"Alright then, here's the money I promised you.",-1,3,00 00 6A
+4,2,49,AC,2,2,0,00,106,,106,3,00 00 6A
 4,2,53,C0,3,0,0,01,0,,-1,1,01
 4,2,55,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,58,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6C
+4,2,58,C8,3,0,0,00,108,Hey $n! Huh? Who's the girl?,-1,2,00 6C
 4,2,61,C7,3,0,3,00,0,,-1,0,
 4,2,62,C0,3,0,0,02,0,,-1,1,02
 4,2,64,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,67,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6D
+4,2,67,C8,3,0,0,00,109,"Nice to meet you. My name's Paula. You're Mercator, the famous cartographer, aren't you?",-1,2,00 6D
 4,2,70,C7,3,0,3,00,0,,-1,0,
 4,2,71,C0,3,0,0,02,0,,-1,1,02
 4,2,73,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,76,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6E
+4,2,76,C8,3,0,0,00,110,I love your maps! They're absolutely wonderful.,-1,2,00 6E
 4,2,79,C7,3,0,3,00,0,,-1,0,
 4,2,80,C0,3,0,0,01,0,,-1,1,01
 4,2,82,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,85,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 6F
+4,2,85,C8,3,0,0,00,111,"Why thank you, miss.",-1,2,00 6F
 4,2,88,C7,3,0,3,00,0,,-1,0,
 4,2,89,C0,3,0,0,02,0,,-1,1,02
 4,2,91,CC,3,0,0,00,0,,-1,2,00 03
-4,2,94,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 70
+4,2,94,C8,3,0,0,00,112,This young girl is all alone. She's joined our crew to travel the world in search of her homeland.,-1,2,00 70
 4,2,97,C7,3,0,3,00,0,,-1,0,
 4,2,98,C0,3,0,0,01,0,,-1,1,01
 4,2,100,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,103,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 71
+4,2,103,C8,3,0,0,00,113,"Oh, I see. Well, I hope you find your homeland, miss. Now, $n, how about some results from your travels?",-1,2,00 71
 4,2,106,C7,3,0,3,00,0,,-1,0,
 4,2,107,2C,0,2,0,00,0,,-1,2,00 01
 4,2,110,8C,2,0,0,0A,1,,259,4,0A 00 01 03
-4,2,115,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,2,115,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,2,119,C0,3,0,0,01,0,,-1,1,01
 4,2,121,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,124,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 72
+4,2,124,C8,3,0,0,00,114,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 72
 4,2,127,C7,3,0,3,00,0,,-1,0,
 4,2,128,C0,3,0,0,01,0,,-1,1,01
 4,2,130,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,133,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 73
+4,2,133,C8,3,0,0,00,115,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 73
 4,2,136,C7,3,0,3,00,0,,-1,0,
 4,2,137,C0,3,0,0,01,0,,-1,1,01
 4,2,139,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,142,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 74
+4,2,142,C8,3,0,0,00,116,"Well, I'm going to have you renew your contract with me again.",-1,2,00 74
 4,2,145,C7,3,0,3,00,0,,-1,0,
 4,2,146,C0,3,0,0,01,0,,-1,1,01
 4,2,148,CC,3,0,0,00,0,,-1,2,00 0F
-4,2,151,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 75
+4,2,151,C8,3,0,0,00,117,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 75
 4,2,154,C7,3,0,3,00,0,,-1,0,
 4,2,155,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,2,160,05,0,0,1,01,0,,-1,1,01
@@ -783,55 +664,45 @@ Oh $n, I was just looking for you.",-1,2,00 75
 4,2,276,8C,2,0,0,01,1,,304,4,01 00 01 30
 4,2,281,C0,3,0,0,01,0,,-1,1,01
 4,2,283,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,286,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 76
+4,2,286,C8,3,0,0,00,118,Did you know that the reputation of Mercator's maps has sky-rocketed?,-1,2,00 76
 4,2,289,C7,3,0,3,00,0,,-1,0,
 4,2,290,C0,3,0,0,01,0,,-1,1,01
 4,2,292,CC,3,0,0,00,0,,-1,2,00 27
-4,2,295,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 77
+4,2,295,C8,3,0,0,00,119,"As well it should, lassie! They're the latest and most accurate.",-1,2,00 77
 4,2,298,C7,3,0,3,00,0,,-1,0,
 4,2,299,C0,3,0,0,02,0,,-1,1,02
 4,2,301,CC,3,0,0,00,0,,-1,2,00 03
-4,2,304,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 78
+4,2,304,C8,3,0,0,00,120,Success really does wonders for a man! Let's go!,-1,2,00 78
 4,2,307,C7,3,0,3,00,0,,-1,0,
 4,2,308,8C,2,0,0,01,257,,345,4,01 01 01 59
 4,2,313,C0,3,0,0,01,0,,-1,1,01
 4,2,315,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,318,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 79
+4,2,318,C8,3,0,0,00,121,It doesn't look like this harbor is my homeland either...,-1,2,00 79
 4,2,321,C7,3,0,3,00,0,,-1,0,
 4,2,322,C0,3,0,0,02,0,,-1,1,02
 4,2,324,CC,3,0,0,00,0,,-1,2,00 27
-4,2,327,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7A
+4,2,327,C8,3,0,0,00,122,"Oh, missie, don't look so disappointed, it makes me heart ache. We'll find your home some day!",-1,2,00 7A
 4,2,330,C7,3,0,3,00,0,,-1,0,
 4,2,331,C0,3,0,0,02,0,,-1,1,02
 4,2,333,CC,3,0,0,00,0,,-1,2,00 03
-4,2,336,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7B
+4,2,336,C8,3,0,0,00,123,He's right. There are still so many places in the world we haven't been to yet.,-1,2,00 7B
 4,2,339,C7,3,0,3,00,0,,-1,0,
 4,2,340,C0,3,0,0,01,0,,-1,1,01
 4,2,342,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,345,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7C
+4,2,345,C8,3,0,0,00,124,"You're right. Thank you, $n. Thank you, Hans.",-1,2,00 7C
 4,2,348,C7,3,0,3,00,0,,-1,0,
 4,2,349,8C,2,0,0,01,513,,377,4,01 02 01 79
 4,2,354,C0,3,0,0,02,0,,-1,1,02
 4,2,356,CC,3,0,0,00,0,,-1,2,00 03
-4,2,359,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7D
+4,2,359,C8,3,0,0,00,125,"Hans, the sea is really interesting, isn't it? The morning sea, the evening sea... I'm glad we decided to make this voyage.",-1,2,00 7D
 4,2,362,C7,3,0,3,00,0,,-1,0,
 4,2,363,C0,3,0,0,01,0,,-1,1,01
 4,2,365,CC,3,0,0,00,0,,-1,2,00 1E
-4,2,368,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7E
+4,2,368,C8,3,0,0,00,126,The way the sea goes out forever... it's so romantic.,-1,2,00 7E
 4,2,371,C7,3,0,3,00,0,,-1,0,
 4,2,372,C0,3,0,0,02,0,,-1,1,02
 4,2,374,CC,3,0,0,00,0,,-1,2,00 27
-4,2,377,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 7F
+4,2,377,C8,3,0,0,00,127,"Aye missie, that's because ye've only seen a calm sea. The wrath of a stormy sea strikes fear in the heart of even the bravest sailor.",-1,2,00 7F
 4,2,380,C7,3,0,3,00,0,,-1,0,
 4,2,381,DC,3,1,0,00,259,,-1,4,00 01 03 00
 4,2,386,4C,1,0,0,00,0,,-1,1,00
@@ -844,7 +715,7 @@ Oh $n, I was just looking for you.",-1,2,00 7F
 4,3,0,00,0,0,0,04,0,,-1,1,04
 4,3,2,FF,3,3,3,FF,0,,-1,1,FF
 4,3,4,21,0,2,1,07,0,,-1,2,07 00
-4,3,7,0C,0,0,0,A3,768,I take it you have new information for me?,-1,3,A3 03 00
+4,3,7,0C,0,0,0,A3,768,,-1,3,A3 03 00
 4,3,11,CC,3,0,0,FF,0,,-1,2,FF FF
 4,3,14,FF,3,3,3,FF,0,,-1,1,FF
 4,3,16,DC,3,1,0,00,1033,,-1,4,00 04 09 16
@@ -852,40 +723,32 @@ Oh $n, I was just looking for you.",-1,2,00 7F
 4,3,23,00,0,0,0,6D,0,,-1,1,6D
 4,3,25,0A,0,0,2,10,0,,-1,1,10
 4,3,27,8D,2,0,1,0A,0,,50,4,0A 00 00 32
-4,3,32,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,3,32,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,3,36,C0,3,0,0,01,0,,-1,1,01
 4,3,38,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,41,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 80
+4,3,41,C8,3,0,0,00,128,"Welcome back, $n, Hans, Paula. The sea's treating you all fine, I see!",-1,2,00 80
 4,3,44,C7,3,0,3,00,0,,-1,0,
 4,3,45,C0,3,0,0,01,0,,-1,1,01
 4,3,47,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,50,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 81
+4,3,50,C8,3,0,0,00,129,How about sharing some of the information you've gathered?,-1,2,00 81
 4,3,53,C7,3,0,3,00,0,,-1,0,
 4,3,54,8C,2,0,0,0A,0,,203,4,0A 00 00 CB
-4,3,59,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,3,59,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,3,63,C0,3,0,0,01,0,,-1,1,01
 4,3,65,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,68,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 82
+4,3,68,C8,3,0,0,00,130,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 82
 4,3,71,C7,3,0,3,00,0,,-1,0,
 4,3,72,C0,3,0,0,01,0,,-1,1,01
 4,3,74,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,77,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 83
+4,3,77,C8,3,0,0,00,131,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 83
 4,3,80,C7,3,0,3,00,0,,-1,0,
 4,3,81,C0,3,0,0,01,0,,-1,1,01
 4,3,83,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,86,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 84
+4,3,86,C8,3,0,0,00,132,"Well, I'm going to have you renew your contract with me again.",-1,2,00 84
 4,3,89,C7,3,0,3,00,0,,-1,0,
 4,3,90,C0,3,0,0,01,0,,-1,1,01
 4,3,92,CC,3,0,0,00,0,,-1,2,00 0F
-4,3,95,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 85
+4,3,95,C8,3,0,0,00,133,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 85
 4,3,98,C7,3,0,3,00,0,,-1,0,
 4,3,99,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,3,104,05,0,0,1,01,0,,-1,1,01
@@ -938,100 +801,81 @@ Oh $n, I was just looking for you.",-1,2,00 85
 4,3,220,8C,2,0,0,01,1,,275,4,01 00 01 13
 4,3,225,C0,3,0,0,01,0,,-1,1,01
 4,3,227,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,230,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 86
+4,3,230,C8,3,0,0,00,134,I heard that Mercator's atlas is being published internationally now.,-1,2,00 86
 4,3,233,C7,3,0,3,00,0,,-1,0,
 4,3,234,C0,3,0,0,01,0,,-1,1,01
 4,3,236,CC,3,0,0,00,0,,-1,2,00 27
-4,3,239,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 87
+4,3,239,C8,3,0,0,00,135,Is that so? He ought to be getting a nice bit o' gold then.,-1,2,00 87
 4,3,242,C7,3,0,3,00,0,,-1,0,
 4,3,243,C0,3,0,0,01,0,,-1,1,01
 4,3,245,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,248,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 88
+4,3,248,C8,3,0,0,00,136,"He gets 20,000 gold pieces a month just from royalties!",-1,2,00 88
 4,3,251,C7,3,0,3,00,0,,-1,0,
 4,3,252,C0,3,0,0,01,0,,-1,1,01
 4,3,254,CC,3,0,0,00,0,,-1,2,00 27
-4,3,257,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 89
+4,3,257,C8,3,0,0,00,137,"Arrr, so when are we going to see some of that gold, I wonder?",-1,2,00 89
 4,3,260,C7,3,0,3,00,0,,-1,0,
 4,3,261,C0,3,0,0,02,0,,-1,1,02
 4,3,263,CC,3,0,0,00,0,,-1,2,00 03
-4,3,266,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8A
+4,3,266,C8,3,0,0,00,138,"Oh, forget about him. Who could put a price on all the fantastic things we've seen?",-1,2,00 8A
 4,3,269,C7,3,0,3,00,0,,-1,0,
 4,3,270,C0,3,0,0,02,0,,-1,1,02
 4,3,272,CC,3,0,0,00,0,,-1,2,00 03
-4,3,275,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8B
+4,3,275,C8,3,0,0,00,139,And I'd still be a professor if it wasn't for his help.,-1,2,00 8B
 4,3,278,C7,3,0,3,00,0,,-1,0,
 4,3,279,8C,2,0,0,01,257,,334,4,01 01 01 4E
 4,3,284,C0,3,0,0,02,0,,-1,1,02
 4,3,286,CC,3,0,0,00,0,,-1,2,00 03
-4,3,289,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8C
+4,3,289,C8,3,0,0,00,140,"We haven't had much luck finding Paula's homeland, have we?",-1,2,00 8C
 4,3,292,C7,3,0,3,00,0,,-1,0,
 4,3,293,C0,3,0,0,02,0,,-1,1,02
 4,3,295,CC,3,0,0,00,0,,-1,2,00 27
-4,3,298,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8D
+4,3,298,C8,3,0,0,00,141,We've been to almost every harbor in the world.,-1,2,00 8D
 4,3,301,C7,3,0,3,00,0,,-1,0,
 4,3,302,C0,3,0,0,01,0,,-1,1,01
 4,3,304,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,307,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8E
+4,3,307,C8,3,0,0,00,142,I'm sorry I've caused you so much trouble.,-1,2,00 8E
 4,3,310,C7,3,0,3,00,0,,-1,0,
 4,3,311,C0,3,0,0,02,0,,-1,1,02
 4,3,313,CC,3,0,0,00,0,,-1,2,00 03
-4,3,316,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 8F
+4,3,316,C8,3,0,0,00,143,"Why, it's no trouble at all! But if we can, we just want to find it for you as quickly as possible.",-1,2,00 8F
 4,3,319,C7,3,0,3,00,0,,-1,0,
 4,3,320,C0,3,0,0,02,0,,-1,1,02
 4,3,322,CC,3,0,0,00,0,,-1,2,00 27
-4,3,325,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 90
+4,3,325,C8,3,0,0,00,144,"Exactly. But even if we don't, ye needn't fret. The Captain here said that if he could, he'd like to stay with ye forever.",-1,2,00 90
 4,3,328,C7,3,0,3,00,0,,-1,0,
 4,3,329,C0,3,0,0,02,0,,-1,1,02
 4,3,331,CC,3,0,0,00,0,,-1,2,00 03
-4,3,334,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 91
+4,3,334,C8,3,0,0,00,145,D..Don't say silly things like that! Paula will misunderstand.,-1,2,00 91
 4,3,337,C7,3,0,3,00,0,,-1,0,
 4,3,338,8C,2,0,0,01,513,,402,4,01 02 01 92
 4,3,343,C0,3,0,0,01,0,,-1,1,01
 4,3,345,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,348,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 92
+4,3,348,C8,3,0,0,00,146,"$n, don't you think the sea is fantastic and mysterious?",-1,2,00 92
 4,3,351,C7,3,0,3,00,0,,-1,0,
 4,3,352,C0,3,0,0,02,0,,-1,1,02
 4,3,354,CC,3,0,0,00,0,,-1,2,00 03
-4,3,357,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 93
+4,3,357,C8,3,0,0,00,147,"That's because depending on the latitude and weather, it changes in form.",-1,2,00 93
 4,3,360,C7,3,0,3,00,0,,-1,0,
 4,3,361,C0,3,0,0,02,0,,-1,1,02
 4,3,363,CC,3,0,0,00,0,,-1,2,00 03
-4,3,366,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 94
+4,3,366,C8,3,0,0,00,148,"But, I wouldn't be too upset if I never see a stormy sea.",-1,2,00 94
 4,3,369,C7,3,0,3,00,0,,-1,0,
 4,3,370,C0,3,0,0,01,0,,-1,1,01
 4,3,372,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,375,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 95
+4,3,375,C8,3,0,0,00,149,"The emerald of the Mediterranean, the green of the Aegean Sea, the deep blue of the Indian Sea-",-1,2,00 95
 4,3,378,C7,3,0,3,00,0,,-1,0,
 4,3,379,C0,3,0,0,01,0,,-1,1,01
 4,3,381,CC,3,0,0,00,0,,-1,2,00 1E
-4,3,384,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 96
+4,3,384,C8,3,0,0,00,150,they're all so beautiful.,-1,2,00 96
 4,3,387,C7,3,0,3,00,0,,-1,0,
 4,3,388,C0,3,0,0,02,0,,-1,1,02
 4,3,390,CC,3,0,0,00,0,,-1,2,00 27
-4,3,393,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 97
+4,3,393,C8,3,0,0,00,151,"Ahhh, an old sea dog like meself just can't get excited about such things after so many years.",-1,2,00 97
 4,3,396,C7,3,0,3,00,0,,-1,0,
 4,3,397,C0,3,0,0,02,0,,-1,1,02
 4,3,399,CC,3,0,0,00,0,,-1,2,00 03
-4,3,402,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 98
+4,3,402,C8,3,0,0,00,152,"Oh, Hans, there must be something you dream about!",-1,2,00 98
 4,3,405,C7,3,0,3,00,0,,-1,0,
 4,3,406,DC,3,1,0,00,259,,-1,4,00 01 03 00
 4,3,411,4C,1,0,0,00,0,,-1,1,00
@@ -1048,7 +892,7 @@ Oh $n, I was just looking for you.",-1,2,00 98
 4,4,8,07,0,0,3,04,0,,-1,1,04
 4,4,10,FF,3,3,3,FF,0,,-1,1,FF
 4,4,12,21,0,2,1,07,0,,-1,2,07 00
-4,4,15,0C,0,0,0,A3,768,I take it you have new information for me?,-1,3,A3 03 00
+4,4,15,0C,0,0,0,A3,768,,-1,3,A3 03 00
 4,4,19,C3,3,0,3,00,0,,-1,0,
 4,4,20,FF,3,3,3,FF,0,,-1,1,FF
 4,4,22,FF,3,3,3,FF,0,,-1,1,FF
@@ -1057,35 +901,28 @@ Oh $n, I was just looking for you.",-1,2,00 98
 4,4,31,00,0,0,0,6D,0,,-1,1,6D
 4,4,33,0A,0,0,2,10,0,,-1,1,10
 4,4,35,8D,2,0,1,0A,0,,41,4,0A 00 00 29
-4,4,40,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,40,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,44,C0,3,0,0,01,0,,-1,1,01
 4,4,46,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,49,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 99
+4,4,49,C8,3,0,0,00,153,"Oh $n, I take it you've brought me some new information.",-1,2,00 99
 4,4,52,C7,3,0,3,00,0,,-1,0,
 4,4,53,8C,2,0,0,0A,0,,194,4,0A 00 00 C2
-4,4,58,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,58,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,62,C0,3,0,0,01,0,,-1,1,01
 4,4,64,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,67,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9A
+4,4,67,C8,3,0,0,00,154,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 9A
 4,4,70,C7,3,0,3,00,0,,-1,0,
 4,4,71,C0,3,0,0,01,0,,-1,1,01
 4,4,73,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,76,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9B
+4,4,76,C8,3,0,0,00,155,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 9B
 4,4,79,C7,3,0,3,00,0,,-1,0,
 4,4,80,C0,3,0,0,01,0,,-1,1,01
 4,4,82,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,85,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9C
+4,4,85,C8,3,0,0,00,156,"Well, I'm going to have you renew your contract with me again.",-1,2,00 9C
 4,4,88,C7,3,0,3,00,0,,-1,0,
 4,4,89,C0,3,0,0,01,0,,-1,1,01
 4,4,91,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,94,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9D
+4,4,94,C8,3,0,0,00,157,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 9D
 4,4,97,C7,3,0,3,00,0,,-1,0,
 4,4,98,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,4,103,05,0,0,1,01,0,,-1,1,01
@@ -1136,126 +973,102 @@ Oh $n, I was just looking for you.",-1,2,00 9D
 4,4,217,01,0,0,1,0F,0,,-1,1,0F
 4,4,219,C0,3,0,0,01,0,,-1,1,01
 4,4,221,CC,3,0,0,00,0,,-1,2,00 27
-4,4,224,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9E
+4,4,224,C8,3,0,0,00,158,"Captain, as I'm getting on in me years, there's one wish I have, one dream I've kept in my heart for a long time, that I hope will come true.",-1,2,00 9E
 4,4,227,C7,3,0,3,00,0,,-1,0,
 4,4,228,C0,3,0,0,01,0,,-1,1,01
 4,4,230,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,233,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 9F
+4,4,233,C8,3,0,0,00,159,"What is it, Hans? If you don't mind, I'd like to hear it.",-1,2,00 9F
 4,4,236,C7,3,0,3,00,0,,-1,0,
 4,4,237,C0,3,0,0,01,0,,-1,1,01
 4,4,239,CC,3,0,0,00,0,,-1,2,00 27
-4,4,242,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A0
+4,4,242,C8,3,0,0,00,160,"Well then, Cap'n, Paula, have you two heard about the golden country of Zipangu?",-1,2,00 A0
 4,4,245,C7,3,0,3,00,0,,-1,0,
 4,4,246,C0,3,0,0,02,0,,-1,1,02
 4,4,248,CC,3,0,0,00,0,,-1,2,00 03
-4,4,251,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A1
+4,4,251,C8,3,0,0,00,161,I read about Marco Polo and his voyage to the Far East. Is that the same Zipangu?,-1,2,00 A1
 4,4,254,C7,3,0,3,00,0,,-1,0,
 4,4,255,C0,3,0,0,01,0,,-1,1,01
 4,4,257,CC,3,0,0,00,0,,-1,2,00 27
-4,4,260,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A2
+4,4,260,C8,3,0,0,00,162,"Aye, the same. I read Marco Polo's book when I was just a lad, and ever since I've wanted to go there and see it for meself.",-1,2,00 A2
 4,4,263,C7,3,0,3,00,0,,-1,0,
 4,4,264,C0,3,0,0,02,0,,-1,1,02
 4,4,266,CC,3,0,0,00,0,,-1,2,00 03
-4,4,269,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A3
+4,4,269,C8,3,0,0,00,163,"The golden country of Zipangu? If it really exists, I'd like to go and add it to my map.",-1,2,00 A3
 4,4,272,C7,3,0,3,00,0,,-1,0,
 4,4,273,C0,3,0,0,01,0,,-1,1,01
 4,4,275,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,278,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A4
+4,4,278,C8,3,0,0,00,164,Why don't we go and have a look?,-1,2,00 A4
 4,4,281,C7,3,0,3,00,0,,-1,0,
 4,4,282,F0,3,3,0,00,0,,-1,0,
-4,4,283,AC,2,2,0,00,466,"Well, I'm going to have you renew your contract with me again.",-1,3,00 01 D2
-4,4,287,EB,3,2,3,01,3,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,01 00 03
+4,4,283,AC,2,2,0,00,466,,466,3,00 01 D2
+4,4,287,EB,3,2,3,01,3,,-1,3,01 00 03
 4,4,291,8E,2,0,2,00,11009,,466,4,00 2B 01 D2
 4,4,296,8C,2,0,0,01,1,,316,4,01 00 01 3C
 4,4,301,C0,3,0,0,01,0,,-1,1,01
 4,4,303,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,306,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A5
+4,4,306,C8,3,0,0,00,165,Have you heard the latest news about Mercator? Our maps have earned him election to the Royal Academy of Scholars.,-1,2,00 A5
 4,4,309,C7,3,0,3,00,0,,-1,0,
 4,4,310,C0,3,0,0,01,0,,-1,1,01
 4,4,312,CC,3,0,0,00,0,,-1,2,00 27
-4,4,315,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A6
+4,4,315,C8,3,0,0,00,166,"Aye, he's one shrewd operator, Captain. I feel like he got rich and famous off of ye own hard efforts, Captain.",-1,2,00 A6
 4,4,318,C7,3,0,3,00,0,,-1,0,
 4,4,319,C0,3,0,0,02,0,,-1,1,02
 4,4,321,CC,3,0,0,00,0,,-1,2,00 03
-4,4,324,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A7
+4,4,324,C8,3,0,0,00,167,"Aw, don't let it bother you. I enjoy making accurate maps and knowing that I am somehow helping out other seafarers.",-1,2,00 A7
 4,4,327,C7,3,0,3,00,0,,-1,0,
 4,4,328,8C,2,0,0,01,257,,384,4,01 01 01 80
 4,4,333,C0,3,0,0,01,0,,-1,1,01
 4,4,335,CC,3,0,0,00,0,,-1,2,00 27
-4,4,338,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A8
+4,4,338,C8,3,0,0,00,168,"By the way, don't you two think it's about time you took the oath?",-1,2,00 A8
 4,4,341,C7,3,0,3,00,0,,-1,0,
 4,4,342,C0,3,0,0,02,0,,-1,1,02
 4,4,344,CC,3,0,0,00,0,,-1,2,00 03
-4,4,347,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 A9
+4,4,347,C8,3,0,0,00,169,Take the oath? What are you talking about?,-1,2,00 A9
 4,4,350,C7,3,0,3,00,0,,-1,0,
 4,4,351,C0,3,0,0,01,0,,-1,1,01
 4,4,353,CC,3,0,0,00,0,,-1,2,00 27
-4,4,356,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AA
+4,4,356,C8,3,0,0,00,170,Why your marriage of course! Your marriage oath!,-1,2,00 AA
 4,4,359,C7,3,0,3,00,0,,-1,0,
 4,4,360,C0,3,0,0,02,0,,-1,1,02
 4,4,362,CC,3,0,0,00,0,,-1,2,00 03
-4,4,365,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AB
+4,4,365,C8,3,0,0,00,171,"Come on, cut it out now Hans. It's embarrassing!",-1,2,00 AB
 4,4,368,C7,3,0,3,00,0,,-1,0,
 4,4,369,C0,3,0,0,01,0,,-1,1,01
 4,4,371,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,374,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AC
+4,4,374,C8,3,0,0,00,172,"Stop your joking now, Hans. You know we are not involved in that way. Right $n?",-1,2,00 AC
 4,4,377,C7,3,0,3,00,0,,-1,0,
 4,4,378,C0,3,0,0,01,0,,-1,1,01
 4,4,380,CC,3,0,0,00,0,,-1,2,00 27
-4,4,383,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AD
+4,4,383,C8,3,0,0,00,173,"Well, if you say so...",-1,2,00 AD
 4,4,386,C7,3,0,3,00,0,,-1,0,
 4,4,387,C0,3,0,0,02,0,,-1,1,02
 4,4,389,CC,3,0,0,00,0,,-1,2,00 03
-4,4,392,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AE
+4,4,392,C8,3,0,0,00,174,... Whew.,-1,2,00 AE
 4,4,395,C7,3,0,3,00,0,,-1,0,
 4,4,396,8C,2,0,0,01,513,,443,4,01 02 01 BB
 4,4,401,C0,3,0,0,02,0,,-1,1,02
 4,4,403,CC,3,0,0,00,0,,-1,2,00 03
-4,4,406,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 AF
+4,4,406,C8,3,0,0,00,175,We still haven't found Paula's homeland.,-1,2,00 AF
 4,4,409,C7,3,0,3,00,0,,-1,0,
 4,4,410,C0,3,0,0,02,0,,-1,1,02
 4,4,412,CC,3,0,0,00,0,,-1,2,00 27
-4,4,415,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B0
+4,4,415,C8,3,0,0,00,176,We've been to almost every port I can think of.,-1,2,00 B0
 4,4,418,C7,3,0,3,00,0,,-1,0,
 4,4,419,C0,3,0,0,01,0,,-1,1,01
 4,4,421,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,424,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B1
+4,4,424,C8,3,0,0,00,177,I'm sorry. I didn't mean to cause you so much trouble.,-1,2,00 B1
 4,4,427,C7,3,0,3,00,0,,-1,0,
 4,4,428,C0,3,0,0,02,0,,-1,1,02
 4,4,430,CC,3,0,0,00,0,,-1,2,00 03
-4,4,433,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B2
+4,4,433,C8,3,0,0,00,178,"Stop your nonsense! No one here thinks of you as trouble. We just want to help you find your homeland, that's all.",-1,2,00 B2
 4,4,436,C7,3,0,3,00,0,,-1,0,
 4,4,437,C0,3,0,0,02,0,,-1,1,02
 4,4,439,CC,3,0,0,00,0,,-1,2,00 27
-4,4,442,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B3
+4,4,442,C8,3,0,0,00,179,"Exactly. You don't have to worry about that. Besides, the Captain here said he'd kind of like it if you stayed on with us.",-1,2,00 B3
 4,4,445,C7,3,0,3,00,0,,-1,0,
 4,4,446,C0,3,0,0,02,0,,-1,1,02
 4,4,448,CC,3,0,0,00,0,,-1,2,00 03
-4,4,451,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B4
+4,4,451,C8,3,0,0,00,180,"D..don't say such silly things, Hans. Paula will get the wrong idea.",-1,2,00 B4
 4,4,454,C7,3,0,3,00,0,,-1,0,
 4,4,455,DC,3,1,0,00,259,,-1,4,00 01 03 00
 4,4,460,4C,1,0,0,00,0,,-1,1,00
@@ -1266,7 +1079,7 @@ Oh $n, I was just looking for you.",-1,2,00 B4
 4,4,475,2C,0,2,0,00,0,,-1,2,00 01
 4,4,478,F2,3,3,2,00,0,,-1,0,
 4,4,479,21,0,2,1,07,0,,-1,2,07 00
-4,4,482,0C,0,0,0,A3,768,I take it you have new information for me?,-1,3,A3 03 00
+4,4,482,0C,0,0,0,A3,768,,-1,3,A3 03 00
 4,4,486,CC,3,0,0,FF,0,,-1,2,FF FF
 4,4,489,FF,3,3,3,FF,0,,-1,1,FF
 4,4,491,DC,3,1,0,00,1033,,-1,4,00 04 09 16
@@ -1274,40 +1087,32 @@ Oh $n, I was just looking for you.",-1,2,00 B4
 4,4,498,00,0,0,0,6D,0,,-1,1,6D
 4,4,500,0A,0,0,2,10,0,,-1,1,10
 4,4,502,8D,2,0,1,0A,0,,50,4,0A 00 00 32
-4,4,507,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,507,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,511,C0,3,0,0,01,0,,-1,1,01
 4,4,513,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,516,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B5
+4,4,516,C8,3,0,0,00,181,"Hmmm, you've really become quite the sailor, now haven't you.",-1,2,00 B5
 4,4,519,C7,3,0,3,00,0,,-1,0,
 4,4,520,C0,3,0,0,01,0,,-1,1,01
 4,4,522,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,525,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B6
+4,4,525,C8,3,0,0,00,182,Do you happen to have any new information to give to me?,-1,2,00 B6
 4,4,528,C7,3,0,3,00,0,,-1,0,
 4,4,529,8C,2,0,0,0A,0,,203,4,0A 00 00 CB
-4,4,534,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,534,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,538,C0,3,0,0,01,0,,-1,1,01
 4,4,540,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,543,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B7
+4,4,543,C8,3,0,0,00,183,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 B7
 4,4,546,C7,3,0,3,00,0,,-1,0,
 4,4,547,C0,3,0,0,01,0,,-1,1,01
 4,4,549,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,552,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B8
+4,4,552,C8,3,0,0,00,184,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 B8
 4,4,555,C7,3,0,3,00,0,,-1,0,
 4,4,556,C0,3,0,0,01,0,,-1,1,01
 4,4,558,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,561,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 B9
+4,4,561,C8,3,0,0,00,185,"Well, I'm going to have you renew your contract with me again.",-1,2,00 B9
 4,4,564,C7,3,0,3,00,0,,-1,0,
 4,4,565,C0,3,0,0,01,0,,-1,1,01
 4,4,567,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,570,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BA
+4,4,570,C8,3,0,0,00,186,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 BA
 4,4,573,C7,3,0,3,00,0,,-1,0,
 4,4,574,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,4,579,05,0,0,1,01,0,,-1,1,01
@@ -1356,28 +1161,23 @@ Oh $n, I was just looking for you.",-1,2,00 BA
 4,4,687,00,0,0,0,52,0,,-1,1,52
 4,4,689,01,0,0,1,2A,0,,-1,1,2A
 4,4,691,8F,2,0,3,00,25345,,298,4,00 63 01 2A
-4,4,696,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,696,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,700,C0,3,0,0,02,0,,-1,1,02
 4,4,702,CC,3,0,0,00,0,,-1,2,00 27
-4,4,705,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BB
+4,4,705,C8,3,0,0,00,187,"By any chance, is this land... Zipangu?",-1,2,00 BB
 4,4,708,C7,3,0,3,00,0,,-1,0,
 4,4,709,8F,2,0,3,00,23808,,241,4,00 5D 00 F1
 4,4,714,C0,3,0,0,00,0,,-1,1,00
-4,4,716,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BC
+4,4,716,C8,3,0,0,00,188,"No, it's most certainly not! Zipangu, I never heard of such a place!",-1,2,00 BC
 4,4,719,C7,3,0,3,00,0,,-1,0,
 4,4,720,8E,2,0,2,00,24065,,298,4,00 5E 01 2A
 4,4,725,8F,2,0,3,00,24833,,298,4,00 61 01 2A
 4,4,730,C0,3,0,0,00,0,,-1,1,00
-4,4,732,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BD
+4,4,732,C8,3,0,0,00,189,No. Zipangu is farther to the northeast.,-1,2,00 BD
 4,4,735,C7,3,0,3,00,0,,-1,0,
 4,4,736,C0,3,0,0,02,0,,-1,1,02
 4,4,738,CC,3,0,0,00,0,,-1,2,00 27
-4,4,741,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BE
+4,4,741,C8,3,0,0,00,190,"What? Zipangu is right around here? Captain, let's go!",-1,2,00 BE
 4,4,744,C7,3,0,3,00,0,,-1,0,
 4,4,745,DC,3,1,0,00,3170,,-1,4,00 0C 62 13
 4,4,750,05,0,0,1,01,0,,-1,1,01
@@ -1403,40 +1203,32 @@ Oh $n, I was just looking for you.",-1,2,00 BE
 4,4,801,00,0,0,0,6D,0,,-1,1,6D
 4,4,803,0A,0,0,2,10,0,,-1,1,10
 4,4,805,8D,2,0,1,0A,0,,54,4,0A 00 00 36
-4,4,810,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,810,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,814,C0,3,0,0,01,0,,-1,1,01
 4,4,816,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,819,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 BF
+4,4,819,C8,3,0,0,00,191,"So, $n, it looks like you still haven't found Paula's homeland yet.",-1,2,00 BF
 4,4,822,C7,3,0,3,00,0,,-1,0,
 4,4,823,C0,3,0,0,01,0,,-1,1,01
 4,4,825,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,828,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C0
+4,4,828,C8,3,0,0,00,192,I take it you have new information for me?,-1,2,00 C0
 4,4,831,C7,3,0,3,00,0,,-1,0,
 4,4,832,8C,2,0,0,0A,0,,207,4,0A 00 00 CF
-4,4,837,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,837,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,841,C0,3,0,0,01,0,,-1,1,01
 4,4,843,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,846,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C1
+4,4,846,C8,3,0,0,00,193,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 C1
 4,4,849,C7,3,0,3,00,0,,-1,0,
 4,4,850,C0,3,0,0,01,0,,-1,1,01
 4,4,852,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,855,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C2
+4,4,855,C8,3,0,0,00,194,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 C2
 4,4,858,C7,3,0,3,00,0,,-1,0,
 4,4,859,C0,3,0,0,01,0,,-1,1,01
 4,4,861,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,864,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C3
+4,4,864,C8,3,0,0,00,195,"Well, I'm going to have you renew your contract with me again.",-1,2,00 C3
 4,4,867,C7,3,0,3,00,0,,-1,0,
 4,4,868,C0,3,0,0,01,0,,-1,1,01
 4,4,870,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,873,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C4
+4,4,873,C8,3,0,0,00,196,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 C4
 4,4,876,C7,3,0,3,00,0,,-1,0,
 4,4,877,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,4,882,05,0,0,1,01,0,,-1,1,01
@@ -1484,46 +1276,38 @@ Oh $n, I was just looking for you.",-1,2,00 C4
 4,4,986,0F,0,0,3,00,1422,,-1,3,00 05 8E
 4,4,990,00,0,0,0,5E,0,,-1,1,5E
 4,4,992,01,0,0,1,3F,0,,-1,1,3F
-4,4,994,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,994,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,998,C0,3,0,0,02,0,,-1,1,02
 4,4,1000,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1003,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C5
+4,4,1003,C8,3,0,0,00,197,"By any chance, is this land... Zipangu?",-1,2,00 C5
 4,4,1006,C7,3,0,3,00,0,,-1,0,
 4,4,1007,8F,2,0,3,00,24832,,249,4,00 61 00 F9
 4,4,1012,C0,3,0,0,00,0,,-1,1,00
-4,4,1014,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C6
+4,4,1014,C8,3,0,0,00,198,"No, Zipangu is a little farther northeast.",-1,2,00 C6
 4,4,1017,C7,3,0,3,00,0,,-1,0,
 4,4,1018,C0,3,0,0,02,0,,-1,1,02
 4,4,1020,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1023,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C7
+4,4,1023,C8,3,0,0,00,199,"What? We're almost there! Captain, let's go!",-1,2,00 C7
 4,4,1026,C7,3,0,3,00,0,,-1,0,
 4,4,1027,8E,2,0,2,00,25089,,319,4,00 62 01 3F
 4,4,1032,8F,2,0,3,00,25345,,319,4,00 63 01 3F
 4,4,1037,C0,3,0,0,00,0,,-1,1,00
-4,4,1039,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C8
+4,4,1039,C8,3,0,0,00,200,"Why yes, to westerners our land of the rising sun is known as Zipangu.",-1,2,00 C8
 4,4,1042,C7,3,0,3,00,0,,-1,0,
 4,4,1043,C0,3,0,0,02,0,,-1,1,02
 4,4,1045,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1048,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 C9
+4,4,1048,C8,3,0,0,00,201,"I can't believe me ears, Cap'n! This is Zipangu! We made it!",-1,2,00 C9
 4,4,1051,C7,3,0,3,00,0,,-1,0,
 4,4,1052,C4,3,0,0,00,0,,-1,0,
 4,4,1053,C0,3,0,0,03,0,,-1,1,03
 4,4,1055,CB,3,0,3,00,28672,,-1,5,00 70 00 18 04
 4,4,1061,C0,3,0,0,02,0,,-1,1,02
 4,4,1063,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1066,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CA
+4,4,1066,C8,3,0,0,00,202,Is this really the golden country?,-1,2,00 CA
 4,4,1069,C7,3,0,3,00,0,,-1,0,
 4,4,1070,C0,3,0,0,02,0,,-1,1,02
 4,4,1072,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1075,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CB
+4,4,1075,C8,3,0,0,00,203,It sure doesn't look like a golden country. Let's take a look around the port city.,-1,2,00 CB
 4,4,1078,C7,3,0,3,00,0,,-1,0,
 4,4,1079,DC,3,1,0,00,3169,,-1,4,00 0C 61 13
 4,4,1084,05,0,0,1,01,0,,-1,1,01
@@ -1540,108 +1324,87 @@ Oh $n, I was just looking for you.",-1,2,00 CB
 4,4,1110,8F,2,0,3,00,25346,,530,4,00 63 02 12
 4,4,1115,C0,3,0,0,02,0,,-1,1,02
 4,4,1117,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1120,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CC
+4,4,1120,C8,3,0,0,00,204,"You know, Hans, something has just occurred to me.",-1,2,00 CC
 4,4,1123,C7,3,0,3,00,0,,-1,0,
 4,4,1124,C0,3,0,0,01,0,,-1,1,01
 4,4,1126,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1129,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CD
+4,4,1129,C8,3,0,0,00,205,"What is it, Cap'n?",-1,2,00 CD
 4,4,1132,C7,3,0,3,00,0,,-1,0,
 4,4,1133,C0,3,0,0,02,0,,-1,1,02
 4,4,1135,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1138,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CE
+4,4,1138,C8,3,0,0,00,206,Don't you think that the people here look a lot like Paula?,-1,2,00 CE
 4,4,1141,C7,3,0,3,00,0,,-1,0,
 4,4,1142,C0,3,0,0,01,0,,-1,1,01
 4,4,1144,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1147,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 CF
+4,4,1147,C8,3,0,0,00,207,"Aye, now that ye mention it, I do see a likeness.",-1,2,00 CF
 4,4,1150,C7,3,0,3,00,0,,-1,0,
 4,4,1151,C0,3,0,0,01,0,,-1,1,01
 4,4,1153,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1156,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D0
+4,4,1156,C8,3,0,0,00,208,"So, you think this could be my homeland?",-1,2,00 D0
 4,4,1159,C7,3,0,3,00,0,,-1,0,
 4,4,1160,C0,3,0,0,02,0,,-1,1,02
 4,4,1162,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1165,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D1
+4,4,1165,C8,3,0,0,00,209,"I don't know. Paula, I've refrained from asking this until now, but I want you to tell me everything you remember about yourself.",-1,2,00 D1
 4,4,1168,C7,3,0,3,00,0,,-1,0,
 4,4,1169,C0,3,0,0,02,0,,-1,1,02
 4,4,1171,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1174,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D2
+4,4,1174,C8,3,0,0,00,210,"I think that we might be able to get something, a clue to help find your homeland.",-1,2,00 D2
 4,4,1177,C7,3,0,3,00,0,,-1,0,
 4,4,1178,C0,3,0,0,01,0,,-1,1,01
 4,4,1180,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1183,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D3
+4,4,1183,C8,3,0,0,00,211,"I really don't remember anything at all. Not my parents, my home, nothing. It's all long forgotten.",-1,2,00 D3
 4,4,1186,C7,3,0,3,00,0,,-1,0,
 4,4,1187,C0,3,0,0,02,0,,-1,1,02
 4,4,1189,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1192,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D4
+4,4,1192,C8,3,0,0,00,212,"Don't rush it, just slowly try to remember anything you can.",-1,2,00 D4
 4,4,1195,C7,3,0,3,00,0,,-1,0,
 4,4,1196,C0,3,0,0,01,0,,-1,1,01
 4,4,1198,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1201,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D5
+4,4,1201,C8,3,0,0,00,213,Like the landscape around ye home. Ye must remember something.,-1,2,00 D5
 4,4,1204,C7,3,0,3,00,0,,-1,0,
 4,4,1205,C0,3,0,0,02,0,,-1,1,02
 4,4,1207,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1210,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D6
+4,4,1210,C8,3,0,0,00,214,"For instance, it was surrounded by mountains, or there was a large river...",-1,2,00 D6
 4,4,1213,C7,3,0,3,00,0,,-1,0,
 4,4,1214,C0,3,0,0,01,0,,-1,1,01
 4,4,1216,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1219,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D7
+4,4,1219,C8,3,0,0,00,215,"I don't remember any mountains, or rivers, absolutely noth... wait a minute!",-1,2,00 D7
 4,4,1222,C7,3,0,3,00,0,,-1,0,
 4,4,1223,C0,3,0,0,01,0,,-1,1,01
 4,4,1225,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1228,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D8
+4,4,1228,C8,3,0,0,00,216,"Yes, I remember, there was an ocean... an ocean, but strange. It wasn't blue.",-1,2,00 D8
 4,4,1231,C7,3,0,3,00,0,,-1,0,
 4,4,1232,C0,3,0,0,02,0,,-1,1,02
 4,4,1234,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1237,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 D9
+4,4,1237,C8,3,0,0,00,217,Huh? It wasn't blue? What does that mean?,-1,2,00 D9
 4,4,1240,C7,3,0,3,00,0,,-1,0,
 4,4,1241,C0,3,0,0,01,0,,-1,1,01
 4,4,1243,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1246,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DA
+4,4,1246,C8,3,0,0,00,218,It was muddy. Yellowish... a yellow sea!,-1,2,00 DA
 4,4,1249,C7,3,0,3,00,0,,-1,0,
 4,4,1250,C0,3,0,0,02,0,,-1,1,02
 4,4,1252,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1255,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DB
+4,4,1255,C8,3,0,0,00,219,"A yellow sea? Hans, have you ever heard of anything like that?",-1,2,00 DB
 4,4,1258,C7,3,0,3,00,0,,-1,0,
 4,4,1259,C0,3,0,0,01,0,,-1,1,01
 4,4,1261,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1264,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DC
+4,4,1264,C8,3,0,0,00,220,What foolishness are ye talking about? There's no such thing as a yellow sea!,-1,2,00 DC
 4,4,1267,C7,3,0,3,00,0,,-1,0,
 4,4,1268,C0,3,0,0,01,0,,-1,1,01
 4,4,1270,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1273,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DD
+4,4,1273,C8,3,0,0,00,221,"Oh, but it's true, it's true! I remember it clearly now.",-1,2,00 DD
 4,4,1276,C7,3,0,3,00,0,,-1,0,
 4,4,1277,C0,3,0,0,02,0,,-1,1,02
 4,4,1279,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1282,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DE
+4,4,1282,C8,3,0,0,00,222,What Paula says is probably true. She's got no reason to lie.,-1,2,00 DE
 4,4,1285,C7,3,0,3,00,0,,-1,0,
 4,4,1286,C0,3,0,0,01,0,,-1,1,01
 4,4,1288,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1291,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 DF
+4,4,1291,C8,3,0,0,00,223,"Well, of course, I know that. But, a yellow sea?!",-1,2,00 DF
 4,4,1294,C7,3,0,3,00,0,,-1,0,
 4,4,1295,C0,3,0,0,01,0,,-1,1,01
 4,4,1297,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1300,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E0
+4,4,1300,C8,3,0,0,00,224,"Well, at least we have a clue. Let's go see if anyone knows anything about a yellow sea.",-1,2,00 E0
 4,4,1303,C7,3,0,3,00,0,,-1,0,
 4,4,1304,2C,0,2,0,00,0,,-1,2,00 00
 4,4,1307,F0,3,3,0,00,0,,-1,0,
@@ -1657,40 +1420,32 @@ Oh $n, I was just looking for you.",-1,2,00 E0
 4,4,1332,00,0,0,0,6D,0,,-1,1,6D
 4,4,1334,0A,0,0,2,10,0,,-1,1,10
 4,4,1336,8D,2,0,1,0A,0,,54,4,0A 00 00 36
-4,4,1341,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,1341,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,1345,C0,3,0,0,01,0,,-1,1,01
 4,4,1347,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1350,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E1
+4,4,1350,C8,3,0,0,00,225,Hey $n. Are you and Paula getting along OK?,-1,2,00 E1
 4,4,1353,C7,3,0,3,00,0,,-1,0,
 4,4,1354,C0,3,0,0,01,0,,-1,1,01
 4,4,1356,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1359,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E2
+4,4,1359,C8,3,0,0,00,226,I take it you have some new information for me.,-1,2,00 E2
 4,4,1362,C7,3,0,3,00,0,,-1,0,
 4,4,1363,8C,2,0,0,0A,0,,207,4,0A 00 00 CF
-4,4,1368,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,1368,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,1372,C0,3,0,0,01,0,,-1,1,01
 4,4,1374,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1377,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E3
+4,4,1377,C8,3,0,0,00,227,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 E3
 4,4,1380,C7,3,0,3,00,0,,-1,0,
 4,4,1381,C0,3,0,0,01,0,,-1,1,01
 4,4,1383,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1386,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E4
+4,4,1386,C8,3,0,0,00,228,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,00 E4
 4,4,1389,C7,3,0,3,00,0,,-1,0,
 4,4,1390,C0,3,0,0,01,0,,-1,1,01
 4,4,1392,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1395,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E5
+4,4,1395,C8,3,0,0,00,229,"Well, I'm going to have you renew your contract with me again.",-1,2,00 E5
 4,4,1398,C7,3,0,3,00,0,,-1,0,
 4,4,1399,C0,3,0,0,01,0,,-1,1,01
 4,4,1401,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1404,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E6
+4,4,1404,C8,3,0,0,00,230,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,00 E6
 4,4,1407,C7,3,0,3,00,0,,-1,0,
 4,4,1408,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,4,1413,05,0,0,1,01,0,,-1,1,01
@@ -1739,93 +1494,75 @@ Oh $n, I was just looking for you.",-1,2,00 E6
 4,4,1521,00,0,0,0,5E,0,,-1,1,5E
 4,4,1523,01,0,0,1,95,0,,-1,1,95
 4,4,1525,8F,2,0,3,00,25345,,405,4,00 63 01 95
-4,4,1530,AC,2,2,0,00,293,"I'm lucky to have you, Hans. You know everything!",-1,3,00 01 25
-4,4,1534,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
-4,4,1538,EB,3,2,3,01,3,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,01 00 03
+4,4,1530,AC,2,2,0,00,293,,293,3,00 01 25
+4,4,1534,0C,0,0,0,3F,1,,-1,3,3F 00 01
+4,4,1538,EB,3,2,3,01,3,,-1,3,01 00 03
 4,4,1542,C0,3,0,0,02,0,,-1,1,02
 4,4,1544,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1547,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E7
+4,4,1547,C8,3,0,0,00,231,"Excuse me, I wonder if you might answer a question?",-1,2,00 E7
 4,4,1550,C7,3,0,3,00,0,,-1,0,
 4,4,1551,C0,3,0,0,00,0,,-1,1,00
-4,4,1553,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E8
+4,4,1553,C8,3,0,0,00,232,"Yes, what is it?",-1,2,00 E8
 4,4,1556,C7,3,0,3,00,0,,-1,0,
 4,4,1557,C0,3,0,0,02,0,,-1,1,02
 4,4,1559,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1562,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 E9
+4,4,1562,C8,3,0,0,00,233,Do you know anything about a yellow sea?,-1,2,00 E9
 4,4,1565,C7,3,0,3,00,0,,-1,0,
 4,4,1566,C0,3,0,0,00,0,,-1,1,00
-4,4,1568,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 EA
+4,4,1568,C8,3,0,0,00,234,A yellow sea? Never heard of it.,-1,2,00 EA
 4,4,1571,C7,3,0,3,00,0,,-1,0,
 4,4,1572,8C,2,0,0,01,1,,293,4,01 00 01 25
 4,4,1577,C0,3,0,0,00,0,,-1,1,00
-4,4,1579,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 EB
+4,4,1579,C8,3,0,0,00,235,"If it's a yellow river you're looking for, though, that'd be the Huang He.",-1,2,00 EB
 4,4,1582,C7,3,0,3,00,0,,-1,0,
 4,4,1583,C0,3,0,0,02,0,,-1,1,02
 4,4,1585,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1588,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 EC
+4,4,1588,C8,3,0,0,00,236,The Huang He?,-1,2,00 EC
 4,4,1591,C7,3,0,3,00,0,,-1,0,
 4,4,1592,C0,3,0,0,00,0,,-1,1,00
-4,4,1594,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 ED
+4,4,1594,C8,3,0,0,00,237,"Yes, it's a really wide river. The mouth of the river is at 37@N and 120@E.",-1,2,00 ED
 4,4,1597,C7,3,0,3,00,0,,-1,0,
 4,4,1598,C4,3,0,0,00,0,,-1,0,
 4,4,1599,2C,0,2,0,00,0,,-1,2,00 01
 4,4,1602,AD,2,2,1,00,405,,405,3,00 01 95
 4,4,1606,C0,3,0,0,02,0,,-1,1,02
 4,4,1608,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1611,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 EE
+4,4,1611,C8,3,0,0,00,238,So the only information we could get was about a yellow river.,-1,2,00 EE
 4,4,1614,C7,3,0,3,00,0,,-1,0,
 4,4,1615,C0,3,0,0,01,0,,-1,1,01
 4,4,1617,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1620,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 EF
+4,4,1620,C8,3,0,0,00,239,Isn't this right around the mouth to that yellow river?,-1,2,00 EF
 4,4,1623,C7,3,0,3,00,0,,-1,0,
 4,4,1624,C0,3,0,0,02,0,,-1,1,02
 4,4,1626,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1629,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F0
+4,4,1629,C8,3,0,0,00,240,You may be right!,-1,2,00 F0
 4,4,1632,C7,3,0,3,00,0,,-1,0,
 4,4,1633,C0,3,0,0,01,0,,-1,1,01
 4,4,1635,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1638,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F1
+4,4,1638,C8,3,0,0,00,241,"Wait a minute. That villager said that the Huang He was a wide river, right?",-1,2,00 F1
 4,4,1641,C7,3,0,3,00,0,,-1,0,
 4,4,1642,C0,3,0,0,02,0,,-1,1,02
 4,4,1644,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1647,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F2
+4,4,1647,C8,3,0,0,00,242,"Yes, but what about it?",-1,2,00 F2
 4,4,1650,C7,3,0,3,00,0,,-1,0,
 4,4,1651,C0,3,0,0,01,0,,-1,1,01
 4,4,1653,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1656,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F3
+4,4,1656,C8,3,0,0,00,243,The yellow sea I remember was always flowing in the same direction!,-1,2,00 F3
 4,4,1659,C7,3,0,3,00,0,,-1,0,
 4,4,1660,C0,3,0,0,01,0,,-1,1,01
 4,4,1662,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,1665,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F4
+4,4,1665,C8,3,0,0,00,244,"And there was never a changing of the tides, and I don't think I ever smelled the salty brine of the sea.",-1,2,00 F4
 4,4,1668,C7,3,0,3,00,0,,-1,0,
 4,4,1669,C4,3,0,0,00,0,,-1,0,
 4,4,1670,C0,3,0,0,03,0,,-1,1,03
 4,4,1672,CB,3,0,3,00,28672,,-1,5,00 70 00 18 01
 4,4,1678,C0,3,0,0,02,0,,-1,1,02
 4,4,1680,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1683,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F5
+4,4,1683,C8,3,0,0,00,245,"So it was probably a river, not the sea... It was just so wide that it looked like a sea.",-1,2,00 F5
 4,4,1686,C7,3,0,3,00,0,,-1,0,
 4,4,1687,C0,3,0,0,02,0,,-1,1,02
 4,4,1689,CC,3,0,0,00,0,,-1,2,00 27
-4,4,1692,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F6
+4,4,1692,C8,3,0,0,00,246,"Well then, let's go to this yellow river and check things out.",-1,2,00 F6
 4,4,1695,C7,3,0,3,00,0,,-1,0,
 4,4,1696,DC,3,1,0,00,3169,,-1,4,00 0C 61 13
 4,4,1701,05,0,0,1,01,0,,-1,1,01
@@ -1839,41 +1576,32 @@ Oh $n, I was just looking for you.",-1,2,00 F6
 4,4,1719,00,0,0,0,5E,0,,-1,1,5E
 4,4,1721,01,0,0,1,E6,0,,-1,1,E6
 4,4,1723,8F,2,0,3,00,25345,,486,4,00 63 01 E6
-4,4,1728,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
-4,4,1732,EB,3,2,3,01,3,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,01 00 03
+4,4,1728,0C,0,0,0,3F,1,,-1,3,3F 00 01
+4,4,1732,EB,3,2,3,01,3,,-1,3,01 00 03
 4,4,1736,C0,3,0,0,02,0,,-1,1,02
 4,4,1738,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1741,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F7
+4,4,1741,C8,3,0,0,00,247,"Excuse me, I wonder if you might answer a question?",-1,2,00 F7
 4,4,1744,C7,3,0,3,00,0,,-1,0,
 4,4,1745,C0,3,0,0,00,0,,-1,1,00
-4,4,1747,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F8
+4,4,1747,C8,3,0,0,00,248,"Yes, what is it?",-1,2,00 F8
 4,4,1750,C7,3,0,3,00,0,,-1,0,
 4,4,1751,C0,3,0,0,02,0,,-1,1,02
 4,4,1753,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1756,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 F9
+4,4,1756,C8,3,0,0,00,249,Do you know anything about a yellow sea?,-1,2,00 F9
 4,4,1759,C7,3,0,3,00,0,,-1,0,
 4,4,1760,C0,3,0,0,00,0,,-1,1,00
-4,4,1762,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FA
+4,4,1762,C8,3,0,0,00,250,A yellow sea? Never heard of it.,-1,2,00 FA
 4,4,1765,C7,3,0,3,00,0,,-1,0,
 4,4,1766,8C,2,0,0,01,1,,486,4,01 00 01 E6
 4,4,1771,C0,3,0,0,00,0,,-1,1,00
-4,4,1773,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FB
+4,4,1773,C8,3,0,0,00,251,"If it's a yellow river you're looking for though, that'd be the Huang He.",-1,2,00 FB
 4,4,1776,C7,3,0,3,00,0,,-1,0,
 4,4,1777,C0,3,0,0,02,0,,-1,1,02
 4,4,1779,CC,3,0,0,00,0,,-1,2,00 03
-4,4,1782,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FC
+4,4,1782,C8,3,0,0,00,252,Huang He?,-1,2,00 FC
 4,4,1785,C7,3,0,3,00,0,,-1,0,
 4,4,1786,C0,3,0,0,00,0,,-1,1,00
-4,4,1788,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FD
+4,4,1788,C8,3,0,0,00,253,"Yes, it's a really wide river. The mouth of the river is at 37@N 120@E.",-1,2,00 FD
 4,4,1791,C7,3,0,3,00,0,,-1,0,
 4,4,1792,2C,0,2,0,00,0,,-1,2,00 01
 4,4,1795,F2,3,3,2,00,0,,-1,0,
@@ -1891,35 +1619,28 @@ Oh $n, I was just looking for you.",-1,2,00 FD
 4,4,1823,00,0,0,0,6D,0,,-1,1,6D
 4,4,1825,0A,0,0,2,10,0,,-1,1,10
 4,4,1827,8D,2,0,1,0A,0,,49,4,0A 00 00 31
-4,4,1832,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,1832,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,1836,C0,3,0,0,01,0,,-1,1,01
 4,4,1838,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1841,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FE
+4,4,1841,C8,3,0,0,00,254,I take it you have some new information for me.,-1,2,00 FE
 4,4,1844,C7,3,0,3,00,0,,-1,0,
 4,4,1845,8C,2,0,0,0A,0,,202,4,0A 00 00 CA
-4,4,1850,0C,0,0,0,3F,1,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,3,3F 00 01
+4,4,1850,0C,0,0,0,3F,1,,-1,3,3F 00 01
 4,4,1854,C0,3,0,0,01,0,,-1,1,01
 4,4,1856,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1859,C8,3,0,0,00,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,00 FF
+4,4,1859,C8,3,0,0,00,255,"$n, I want to believe this is just a rumor but... have you made contracts with other cartographers besides me?",-1,2,00 FF
 4,4,1862,C7,3,0,3,00,0,,-1,0,
 4,4,1863,C0,3,0,0,01,0,,-1,1,01
 4,4,1865,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1868,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 00
+4,4,1868,C8,3,0,0,01,256,Really?! I can't believe you would just turn around and stab me in the back like that!,-1,2,01 00
 4,4,1871,C7,3,0,3,00,0,,-1,0,
 4,4,1872,C0,3,0,0,01,0,,-1,1,01
 4,4,1874,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1877,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 01
+4,4,1877,C8,3,0,0,01,257,"Well, I'm going to have you renew your contract with me again.",-1,2,01 01
 4,4,1880,C7,3,0,3,00,0,,-1,0,
 4,4,1881,C0,3,0,0,01,0,,-1,1,01
 4,4,1883,CC,3,0,0,00,0,,-1,2,00 0F
-4,4,1886,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 02
+4,4,1886,C8,3,0,0,01,258,"But you had better not double-cross me again, or it'll mean the end of our friendship and trust.",-1,2,01 02
 4,4,1889,C7,3,0,3,00,0,,-1,0,
 4,4,1890,DC,3,1,0,00,1033,,-1,4,00 04 09 16
 4,4,1895,05,0,0,1,01,0,,-1,1,01
@@ -1967,31 +1688,26 @@ Oh $n, I was just looking for you.",-1,2,01 02
 4,4,1999,CA,3,0,2,07,0,,-1,1,07
 4,4,2001,C0,3,0,0,01,0,,-1,1,01
 4,4,2003,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,2006,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 03
+4,4,2006,C8,3,0,0,01,259,This building...,-1,2,01 03
 4,4,2009,C7,3,0,3,00,0,,-1,0,
 4,4,2010,C0,3,0,0,02,0,,-1,1,02
 4,4,2012,CC,3,0,0,00,0,,-1,2,00 03
-4,4,2015,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 04
+4,4,2015,C8,3,0,0,01,260,"Paula, do you remember anything about this building?",-1,2,01 04
 4,4,2018,C7,3,0,3,00,0,,-1,0,
 4,4,2019,C0,3,0,0,02,0,,-1,1,02
 4,4,2021,CC,3,0,0,00,0,,-1,2,00 27
-4,4,2024,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 05
+4,4,2024,C8,3,0,0,01,261,"Maybe, just maybe, this is her home!",-1,2,01 05
 4,4,2027,C7,3,0,3,00,0,,-1,0,
 4,4,2028,C0,3,0,0,01,0,,-1,1,01
 4,4,2030,CC,3,0,0,00,0,,-1,2,00 1E
-4,4,2033,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 06
+4,4,2033,C8,3,0,0,01,262,"I only remember vaguely, but I'm fairly certain...",-1,2,01 06
 4,4,2036,C7,3,0,3,00,0,,-1,0,
 4,4,2037,C4,3,0,0,00,0,,-1,0,
 4,4,2038,C0,3,0,0,03,0,,-1,1,03
 4,4,2040,CB,3,0,3,00,28672,,-1,5,00 70 00 18 03
 4,4,2046,C0,3,0,0,02,0,,-1,1,02
 4,4,2048,CC,3,0,0,00,0,,-1,2,00 03
-4,4,2051,C8,3,0,0,01,0,"|Geographer Mercator|
-Oh $n, I was just looking for you.",-1,2,01 07
+4,4,2051,C8,3,0,0,01,263,"Ah, you are Paula's...",-1,2,01 07
 4,4,2054,C7,3,0,3,00,0,,-1,0,
 4,4,2055,F4,3,3,0,03,0,,-1,1,03
 4,4,2057,F1,3,3,1,00,0,,-1,0,

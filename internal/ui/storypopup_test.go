@@ -27,9 +27,13 @@ func TestStoryPopupShowsTheDialogue(t *testing.T) {
 		t.Fatalf("the popup is not the window of the conversation: %T", u.popups.Peek())
 	}
 
+	// The opening of the scenario of the start waits for the world of
+	// the game before it says anything, so the runner is told that the
+	// world has moved on and it walks to the first line.
+	advanceToTheFirstLine(t, popup)
+
 	// The window of the conversation shows the line that the runner
-	// gives it, and the runner gives the first line of the opening
-	// before it waits for the world.
+	// gives it.
 	if popup.line.Text == "" && len(popup.choices) == 0 {
 		t.Errorf("the window of the conversation shows nothing at all, and the runner is at the offset %d",
 			popup.runner.Offset())
@@ -37,6 +41,26 @@ func TestStoryPopupShowsTheDialogue(t *testing.T) {
 	t.Logf("the window shows %q, spoken by %q", popup.line.Text, popup.line.Speaker)
 	if popup.Title() != "Story" {
 		t.Errorf("the title of the window is %q and not %q", popup.Title(), "Story")
+	}
+}
+
+// advanceToTheFirstLine tells the runner that the world of the game has
+// moved on until the window of the conversation holds a line.
+//
+// The scenes of the release start with the tests of the conditions, and
+// the opening of the scenario of the start waits for the world before it
+// says anything. The runner stops when it waits, and this helper tells
+// it that the world has done what it was waiting for.
+func advanceToTheFirstLine(t *testing.T, popup *StoryPopup) {
+	t.Helper()
+	for i := 0; i < 64; i++ {
+		if popup.line.Text != "" || len(popup.choices) > 0 {
+			return
+		}
+		popup.runner.WaitFor()
+		step := popup.runner.Step()
+		popup.line = step.Line
+		popup.choices = step.Choices
 	}
 }
 
@@ -68,11 +92,16 @@ func TestStoryRunnerGivesLines(t *testing.T) {
 	// them differ. The test gives every number of the state its own
 	// index, so that no comparison of two of them holds.
 	state := story.NewState(64, 32, 16, 16)
-	for i := 0; i < 64; i++ {
-		state.Set(0, i, i)
-	}
+	// The story reads the date of the session, as the game gives it.
+	state.WorldSource = func() [6]int { return [6]int{17, 5, 1522, 0, 0, 0} }
 	runner := story.New(scenario, state)
 
+	// The opening of the scenario of the start waits for the world of
+	// the game: the loops at the head of the scene run until a number
+	// of the story is above the number that the branch compares it
+	// with, and only the game writes those numbers. The game sets them
+	// when the world has done what the story was waiting for, so the
+	// test does what the game does.
 	lines := 0
 	for i := 0; i < 400; i++ {
 		step := runner.Step()
@@ -84,7 +113,13 @@ func TestStoryRunnerGivesLines(t *testing.T) {
 			break
 		}
 		if step.Kind == story.StepWait {
-			break
+			// The game has moved on, and the numbers of the story
+			// that the loop reads are the ones of the world.
+			for _, place := range []int{0x00, 0x02, 0x0b, 0x0c, 0x11} {
+				state.SetNumber(place, 1)
+			}
+			runner.WaitFor()
+			continue
 		}
 		runner.Advance(-1)
 	}

@@ -22,101 +22,102 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,0,40,01,0,0,1,EB,0,,-1,1,EB
 5,0,42,FF,3,3,3,FF,0,,-1,1,FF
 5,0,44,FF,3,3,3,FF,0,,-1,1,FF
-5,0,46,AC,2,2,0,00,60,"Hmmm.. a chance for adventure, or debtor's prison... ha, that's easy - let's get out of here!",-1,3,00 00 3C
+5,0,46,AC,2,2,0,00,60,,60,3,00 00 3C
 5,0,50,C0,3,0,0,00,0,,-1,1,00
 5,0,52,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 00
 5,0,55,C7,3,0,3,00,0,,-1,0,
 5,0,56,C0,3,0,0,02,0,,-1,1,02
 5,0,58,CC,3,0,0,00,0,,-1,2,00 04
-5,0,61,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 01
+5,0,61,C8,3,0,0,00,1,"Awww, you're a funny guy, there, matey. I know I owe you money, just give me a little more time. I'll pay you soon, I promise!",-1,2,00 01
 5,0,64,C7,3,0,3,00,0,,-1,0,
 5,0,65,F8,3,3,0,00,0,,-1,0,
 5,0,66,AD,2,2,1,00,309,,309,3,00 01 35
 5,0,70,CA,3,0,2,08,0,,-1,1,08
 5,0,72,C0,3,0,0,01,0,,-1,1,01
 5,0,74,CC,3,0,0,00,0,,-1,2,00 26
-5,0,77,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 02
+5,0,77,C8,3,0,0,00,2,"|Comrade Camillo|
+Ahoy there, if it isn't $n.",-1,2,00 02
 5,0,80,C7,3,0,3,00,0,,-1,0,
 5,0,81,C0,3,0,0,02,0,,-1,1,02
 5,0,83,CC,3,0,0,00,0,,-1,2,00 04
-5,0,86,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 03
+5,0,86,C8,3,0,0,00,3,"Camillo, it's great to see you! When did you get back? I know this is sudden, but I have a favor...",-1,2,00 03
 5,0,89,C7,3,0,3,00,0,,-1,0,
 5,0,90,C0,3,0,0,01,0,,-1,1,01
 5,0,92,CC,3,0,0,00,0,,-1,2,00 26
-5,0,95,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 04
+5,0,95,C8,3,0,0,00,4,"I don't have any money, so don't waste your breath.",-1,2,00 04
 5,0,98,C7,3,0,3,00,0,,-1,0,
 5,0,99,C0,3,0,0,02,0,,-1,1,02
 5,0,101,CC,3,0,0,00,0,,-1,2,00 04
-5,0,104,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 05
+5,0,104,C8,3,0,0,00,5,That was cold. Aren't we still friends?,-1,2,00 05
 5,0,107,C7,3,0,3,00,0,,-1,0,
 5,0,108,C0,3,0,0,01,0,,-1,1,01
 5,0,110,CC,3,0,0,00,0,,-1,2,00 26
-5,0,113,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 06
+5,0,113,C8,3,0,0,00,6,"Of course. I don't have any money, but I've got the next best thing, a sponsor.",-1,2,00 06
 5,0,116,C7,3,0,3,00,0,,-1,0,
 5,0,117,C0,3,0,0,02,0,,-1,1,02
 5,0,119,CC,3,0,0,00,0,,-1,2,00 04
-5,0,122,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 07
+5,0,122,C8,3,0,0,00,7,Are you serious? And who might this sponsor be?,-1,2,00 07
 5,0,125,C7,3,0,3,00,0,,-1,0,
 5,0,126,C0,3,0,0,01,0,,-1,1,01
 5,0,128,CC,3,0,0,00,0,,-1,2,00 26
-5,0,131,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 08
+5,0,131,C8,3,0,0,00,8,"The Duchess Franco, in Lisbon. She hired me, and when I told her about you, she offered to become your sponsor.",-1,2,00 08
 5,0,134,C7,3,0,3,00,0,,-1,0,
 5,0,135,C0,3,0,0,02,0,,-1,1,02
 5,0,137,CC,3,0,0,00,0,,-1,2,00 04
-5,0,140,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 09
+5,0,140,C8,3,0,0,00,9,"Really? That would be just the thing to save me from my debts. And, finally, a chance for adventure!",-1,2,00 09
 5,0,143,C7,3,0,3,00,0,,-1,0,
 5,0,144,C0,3,0,0,01,0,,-1,1,01
 5,0,146,CC,3,0,0,00,0,,-1,2,00 26
-5,0,149,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0A
+5,0,149,C8,3,0,0,00,10,"Aye, won't it be exciting? Two wild and crazy guys, cruising the high seas.",-1,2,00 0A
 5,0,152,C7,3,0,3,00,0,,-1,0,
 5,0,153,C0,3,0,0,02,0,,-1,1,02
 5,0,155,CC,3,0,0,00,0,,-1,2,00 04
-5,0,158,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0B
+5,0,158,C8,3,0,0,00,11,"It sounds great, but even if she does give us money, we won't get very far, with all my debts. How much is she offering?",-1,2,00 0B
 5,0,161,C7,3,0,3,00,0,,-1,0,
 5,0,162,C0,3,0,0,01,0,,-1,1,01
 5,0,164,CC,3,0,0,00,0,,-1,2,00 26
-5,0,167,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0C
+5,0,167,C8,3,0,0,00,12,"I don't know the amount exactly, but she said that she would take care of your debts, too. A pretty nice lady, eh?",-1,2,00 0C
 5,0,170,C7,3,0,3,00,0,,-1,0,
 5,0,171,C0,3,0,0,02,0,,-1,1,02
 5,0,173,CC,3,0,0,00,0,,-1,2,00 04
-5,0,176,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0D
+5,0,176,C8,3,0,0,00,13,"Aye, though it sounds too good to be true. She's being too nice to us. There's got to be a catch.",-1,2,00 0D
 5,0,179,C7,3,0,3,00,0,,-1,0,
 5,0,180,C4,3,0,0,00,0,,-1,0,
 5,0,181,C0,3,0,0,03,0,,-1,1,03
 5,0,183,CB,3,0,3,00,28672,,-1,5,00 70 00 18 00
 5,0,189,C0,3,0,0,02,0,,-1,1,02
 5,0,191,CC,3,0,0,00,0,,-1,2,00 26
-5,0,194,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0E
+5,0,194,C8,3,0,0,00,14,"Well, mate, what's it gonna be? Will you stay or go?",-1,2,00 0E
 5,0,197,C7,3,0,3,00,0,,-1,0,
 5,0,198,C0,3,0,0,02,0,,-1,1,02
 5,0,200,CC,3,0,0,00,0,,-1,2,00 04
-5,0,203,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 0F
+5,0,203,C8,3,0,0,00,15,"Hmmm.. a chance for adventure, or debtor's prison... ha, that's easy - let's get out of here!",-1,2,00 0F
 5,0,206,C7,3,0,3,00,0,,-1,0,
 5,0,207,C0,3,0,0,02,0,,-1,1,02
 5,0,209,CC,3,0,0,00,0,,-1,2,00 26
-5,0,212,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 10
+5,0,212,C8,3,0,0,00,16,"Good. I've got a ship, but I'm leaving you in charge as Captain.",-1,2,00 10
 5,0,215,C7,3,0,3,00,0,,-1,0,
 5,0,216,C0,3,0,0,02,0,,-1,1,02
 5,0,218,CC,3,0,0,00,0,,-1,2,00 04
-5,0,221,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 11
+5,0,221,C8,3,0,0,00,17,Alright then. I think I'll call her the Falcon. How's that sound?,-1,2,00 11
 5,0,224,C7,3,0,3,00,0,,-1,0,
 5,0,225,C0,3,0,0,02,0,,-1,1,02
 5,0,227,CC,3,0,0,00,0,,-1,2,00 26
-5,0,230,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 12
+5,0,230,C8,3,0,0,00,18,"Not bad. Unfortunately, we don't even have enough money to buy extra provisions, so we'd better not make any detours.",-1,2,00 12
 5,0,233,C7,3,0,3,00,0,,-1,0,
 5,0,234,C0,3,0,0,02,0,,-1,1,02
 5,0,236,CC,3,0,0,00,0,,-1,2,00 04
-5,0,239,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 13
+5,0,239,C8,3,0,0,00,19,"Well, then we'd better head straight for Lisbon.",-1,2,00 13
 5,0,242,C7,3,0,3,00,0,,-1,0,
 5,0,243,C0,3,0,0,02,0,,-1,1,02
 5,0,245,CC,3,0,0,00,0,,-1,2,00 26
-5,0,248,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 14
+5,0,248,C8,3,0,0,00,20,"We should head southwest and swing up around the Iberian peninsula. Of course, it's easiest to use the Auto Sail command!",-1,2,00 14
 5,0,251,C7,3,0,3,00,0,,-1,0,
 5,0,252,FB,3,3,3,4C,0,,-1,1,4C
 5,0,254,DC,3,1,0,00,844,,-1,4,00 03 4C 26
 5,0,259,1D,0,1,1,00,0,,-1,2,00 03
 5,0,262,F9,3,3,1,05,0,,-1,2,05 05
-5,0,265,FA,3,3,2,05,21,,-1,3,05 00 15
+5,0,265,FA,3,3,2,05,21,Falcon,-1,3,05 00 15
 5,0,269,DC,3,1,0,00,1792,,-1,4,00 07 00 00
 5,0,274,1C,0,1,0,00,0,,-1,2,00 00
 5,0,277,0A,0,0,2,DC,0,,-1,1,DC
@@ -138,47 +139,47 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,0,315,F2,3,3,2,00,0,,-1,0,
 5,0,316,AD,2,2,1,00,335,,335,3,00 01 4F
 5,0,320,C0,3,0,0,00,0,,-1,1,00
-5,0,322,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 16
+5,0,322,C8,3,0,0,00,22,Have ye run into Camillo?,-1,2,00 16
 5,0,325,C7,3,0,3,00,0,,-1,0,
 5,0,326,C0,3,0,0,02,0,,-1,1,02
 5,0,328,CC,3,0,0,00,0,,-1,2,00 04
-5,0,331,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 17
+5,0,331,C8,3,0,0,00,23,"No, not yet.",-1,2,00 17
 5,0,334,C7,3,0,3,00,0,,-1,0,
 5,0,335,C0,3,0,0,00,0,,-1,1,00
-5,0,337,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 18
+5,0,337,C8,3,0,0,00,24,He's probably in the pub. Maybe the two of you can figure out a way to pay me back.,-1,2,00 18
 5,0,340,C7,3,0,3,00,0,,-1,0,
-5,0,341,AC,2,2,0,00,420,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,3,00 01 A4
+5,0,341,AC,2,2,0,00,420,,420,3,00 01 A4
 5,0,345,C0,3,0,0,00,0,,-1,1,00
-5,0,347,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 19
+5,0,347,C8,3,0,0,00,25,"Ahoy there, $n. Ye know, I wouldn't mind seeing some of that money ye owe me.",-1,2,00 19
 5,0,350,C7,3,0,3,00,0,,-1,0,
 5,0,351,C0,3,0,0,02,0,,-1,1,02
 5,0,353,CC,3,0,0,00,0,,-1,2,00 04
-5,0,356,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1A
+5,0,356,C8,3,0,0,00,26,"I want to pay you back, really I do. But I just don't have anything now.",-1,2,00 1A
 5,0,359,C7,3,0,3,00,0,,-1,0,
 5,0,360,C0,3,0,0,00,0,,-1,1,00
-5,0,362,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1B
+5,0,362,C8,3,0,0,00,27,"I know it's not yer fault, being burdened with the debts of yer father. But I need to get my money back from someone. That leaves only ye, my friend.",-1,2,00 1B
 5,0,365,C7,3,0,3,00,0,,-1,0,
 5,0,366,C0,3,0,0,02,0,,-1,1,02
 5,0,368,CC,3,0,0,00,0,,-1,2,00 04
-5,0,371,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1C
+5,0,371,C8,3,0,0,00,28,"Aye, Aye, sir. Once I hear from Camillo, I'm sure that I'll be able to pay you back. Just give me a little more time.",-1,2,00 1C
 5,0,374,C7,3,0,3,00,0,,-1,0,
 5,0,375,C0,3,0,0,02,0,,-1,1,02
 5,0,377,CC,3,0,0,00,0,,-1,2,00 04
-5,0,380,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1D
+5,0,380,C8,3,0,0,00,29,"I sent him a letter asking for help a while back, so I should be hearing something soon.",-1,2,00 1D
 5,0,383,C7,3,0,3,00,0,,-1,0,
 5,0,384,C0,3,0,0,00,0,,-1,1,00
-5,0,386,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1E
+5,0,386,C8,3,0,0,00,30,Are ye talking about the Camillo that went to work for Duke Franco in Lisbon as a merchant sailor? That mate's in town right now!,-1,2,00 1E
 5,0,389,C7,3,0,3,00,0,,-1,0,
 5,0,390,C0,3,0,0,02,0,,-1,1,02
 5,0,392,CC,3,0,0,00,0,,-1,2,00 04
-5,0,395,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 1F
+5,0,395,C8,3,0,0,00,31,Really?!,-1,2,00 1F
 5,0,398,C7,3,0,3,00,0,,-1,0,
 5,0,399,C0,3,0,0,00,0,,-1,1,00
-5,0,401,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 20
+5,0,401,C8,3,0,0,00,32,"Aye, $n. I saw him walking towards the pub.",-1,2,00 20
 5,0,404,C7,3,0,3,00,0,,-1,0,
 5,0,405,C0,3,0,0,02,0,,-1,1,02
 5,0,407,CC,3,0,0,00,0,,-1,2,00 04
-5,0,410,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 21
+5,0,410,C8,3,0,0,00,33,"Really? Hey, I just might be able to pay you back sooner than I thought!",-1,2,00 21
 5,0,413,C7,3,0,3,00,0,,-1,0,
 5,0,414,DC,3,1,0,00,512,,-1,4,00 02 00 04
 5,0,419,1C,0,1,0,00,0,,-1,2,00 FF
@@ -189,45 +190,45 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,0,429,F2,3,3,2,00,0,,-1,0,
 5,0,430,F2,3,3,2,00,0,,-1,0,
 5,0,431,C0,3,0,0,00,0,,-1,1,00
-5,0,433,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 22
+5,0,433,C8,3,0,0,00,34,"Welcome. $n, is today the day you're going to pay back some of your debts?",-1,2,00 22
 5,0,436,C7,3,0,3,00,0,,-1,0,
 5,0,437,C0,3,0,0,02,0,,-1,1,02
 5,0,439,CC,3,0,0,00,0,,-1,2,00 04
-5,0,442,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 23
+5,0,442,C8,3,0,0,00,35,Who said that? I didn't hear anyone say anything like that.,-1,2,00 23
 5,0,445,C7,3,0,3,00,0,,-1,0,
 5,0,446,C0,3,0,0,00,0,,-1,1,00
-5,0,448,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 24
+5,0,448,C8,3,0,0,00,36,"Oh, I see. You're a tricky scoundrel, but I will get my money back. All of it.",-1,2,00 24
 5,0,451,C7,3,0,3,00,0,,-1,0,
 5,0,452,C0,3,0,0,02,0,,-1,1,02
 5,0,454,CC,3,0,0,00,0,,-1,2,00 04
-5,0,457,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 25
+5,0,457,C8,3,0,0,00,37,Uh oh. I'd better get out of here.,-1,2,00 25
 5,0,460,C7,3,0,3,00,0,,-1,0,
 5,0,461,F8,3,3,0,00,0,,-1,0,
 5,0,462,F2,3,3,2,00,0,,-1,0,
 5,0,463,C0,3,0,0,00,0,,-1,1,00
-5,0,465,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 26
+5,0,465,C8,3,0,0,00,38,"Welcome, $n. Have you come to make a donation to the church, or just to return some of the money you owe?",-1,2,00 26
 5,0,468,C7,3,0,3,00,0,,-1,0,
 5,0,469,C0,3,0,0,02,0,,-1,1,02
 5,0,471,CC,3,0,0,00,0,,-1,2,00 04
-5,0,474,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 27
+5,0,474,C8,3,0,0,00,39,Umm... I just remembered an important engagement. Bye!,-1,2,00 27
 5,0,477,C7,3,0,3,00,0,,-1,0,
 5,0,478,F8,3,3,0,00,0,,-1,0,
 5,0,479,F2,3,3,2,00,0,,-1,0,
-5,0,480,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,0,480,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,0,484,C0,3,0,0,00,0,,-1,1,00
-5,0,486,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 28
+5,0,486,C8,3,0,0,00,40,"Poor $n, it looks like you're running in circles trying to get out of paying your debts.",-1,2,00 28
 5,0,489,C7,3,0,3,00,0,,-1,0,
 5,0,490,C0,3,0,0,00,0,,-1,1,00
-5,0,492,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 29
+5,0,492,C8,3,0,0,00,41,"Don't worry, sonny, I'll hide you. You can just rest here for a while.",-1,2,00 29
 5,0,495,C7,3,0,3,00,0,,-1,0,
 5,0,496,F2,3,3,2,00,0,,-1,0,
-5,0,497,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,0,497,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,0,501,C0,3,0,0,00,0,,-1,1,00
-5,0,503,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2A
+5,0,503,C8,3,0,0,00,42,"$n, you dirty crook! You'd better give me my money, or else!",-1,2,00 2A
 5,0,506,C7,3,0,3,00,0,,-1,0,
 5,0,507,C0,3,0,0,02,0,,-1,1,02
 5,0,509,CC,3,0,0,00,0,,-1,2,00 04
-5,0,512,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2B
+5,0,512,C8,3,0,0,00,43,"Uh oh. I think I hear my mother calling. Sorry, gotta go!",-1,2,00 2B
 5,0,515,C7,3,0,3,00,0,,-1,0,
 5,0,516,F8,3,3,0,00,0,,-1,0,
 5,0,517,F2,3,3,2,00,0,,-1,0,
@@ -258,135 +259,136 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,0,566,A3,2,2,3,03,662,,662,3,03 02 96
 5,0,570,FF,3,3,3,FF,0,,-1,1,FF
 5,0,572,FF,3,3,3,FF,0,,-1,1,FF
-5,0,574,AC,2,2,0,00,395,Hello $n. Are you busy running away from all the people you owe money?,-1,3,00 01 8B
+5,0,574,AC,2,2,0,00,395,,395,3,00 01 8B
 5,0,578,C0,3,0,0,01,0,,-1,1,01
 5,0,580,CC,3,0,0,00,0,,-1,2,00 06
-5,0,583,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2C
+5,0,583,C8,3,0,0,00,44,"|Butler Marco|
+How nice to see you again, Sir Camillo. Walk right this way. The Duchess is waiting for you.",-1,2,00 2C
 5,0,586,C7,3,0,3,00,0,,-1,0,
 5,0,587,C4,3,0,0,00,0,,-1,0,
 5,0,588,C0,3,0,0,03,0,,-1,1,03
 5,0,590,CB,3,0,3,00,28672,,-1,5,00 70 00 18 02
 5,0,596,C0,3,0,0,02,0,,-1,1,02
 5,0,598,CC,3,0,0,00,0,,-1,2,00 13
-5,0,601,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2D
+5,0,601,C8,3,0,0,00,45,You must be $n. I'm glad you were able to make it. I've heard a great deal about you from Camillo.,-1,2,00 2D
 5,0,604,C7,3,0,3,00,0,,-1,0,
 5,0,605,C0,3,0,0,02,0,,-1,1,02
 5,0,607,CC,3,0,0,00,0,,-1,2,00 13
-5,0,610,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2E
+5,0,610,C8,3,0,0,00,46,I expect he has informed you that I plan to assist you in your adventures.,-1,2,00 2E
 5,0,613,C7,3,0,3,00,0,,-1,0,
 5,0,614,C0,3,0,0,02,0,,-1,1,02
 5,0,616,CC,3,0,0,00,0,,-1,2,00 04
-5,0,619,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 2F
+5,0,619,C8,3,0,0,00,47,He also said that you were going to take care of my debts.,-1,2,00 2F
 5,0,622,C7,3,0,3,00,0,,-1,0,
 5,0,623,C0,3,0,0,02,0,,-1,1,02
 5,0,625,CC,3,0,0,00,0,,-1,2,00 04
-5,0,628,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 30
+5,0,628,C8,3,0,0,00,48,"And that all I would have to do is sail around, discover amazing things, and report back to you.",-1,2,00 30
 5,0,631,C7,3,0,3,00,0,,-1,0,
 5,0,632,C0,3,0,0,02,0,,-1,1,02
 5,0,634,CC,3,0,0,00,0,,-1,2,00 13
-5,0,637,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 31
+5,0,637,C8,3,0,0,00,49,"That's correct. And when you find a village, I would like you to disembark and search for rare items.",-1,2,00 31
 5,0,640,C7,3,0,3,00,0,,-1,0,
 5,0,641,C0,3,0,0,02,0,,-1,1,02
 5,0,643,CC,3,0,0,00,0,,-1,2,00 04
-5,0,646,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 32
+5,0,646,C8,3,0,0,00,50,"And if we don't find anything, we should befriend the villagers, and they might help us find something.",-1,2,00 32
 5,0,649,C7,3,0,3,00,0,,-1,0,
 5,0,650,C0,3,0,0,02,0,,-1,1,02
 5,0,652,CC,3,0,0,00,0,,-1,2,00 04
-5,0,655,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 33
+5,0,655,C8,3,0,0,00,51,"Come on, lady, every adventurer knows that. What do you think, I'm stupid?",-1,2,00 33
 5,0,658,C7,3,0,3,00,0,,-1,0,
 5,0,659,C0,3,0,0,02,0,,-1,1,02
 5,0,661,CC,3,0,0,00,0,,-1,2,00 13
-5,0,664,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 34
+5,0,664,C8,3,0,0,00,52,My apologies.,-1,2,00 34
 5,0,667,C7,3,0,3,00,0,,-1,0,
 5,0,668,C0,3,0,0,02,0,,-1,1,02
 5,0,670,CC,3,0,0,00,0,,-1,2,00 04
-5,0,673,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 35
+5,0,673,C8,3,0,0,00,53,"I don't know, Camillo. We couldn't ask for a better offer. And that makes me think there's something she's not telling us.",-1,2,00 35
 5,0,676,C7,3,0,3,00,0,,-1,0,
 5,0,677,C0,3,0,0,02,0,,-1,1,02
 5,0,679,CC,3,0,0,00,0,,-1,2,00 13
-5,0,682,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 36
+5,0,682,C8,3,0,0,00,54,............,-1,2,00 36
 5,0,685,C7,3,0,3,00,0,,-1,0,
 5,0,686,C0,3,0,0,02,0,,-1,1,02
 5,0,688,CC,3,0,0,00,0,,-1,2,00 26
-5,0,691,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 37
+5,0,691,C8,3,0,0,00,55,"$n! That's an insult to the Duchess! A thousand pardons, my lady.",-1,2,00 37
 5,0,694,C7,3,0,3,00,0,,-1,0,
 5,0,695,C0,3,0,0,02,0,,-1,1,02
 5,0,697,CC,3,0,0,00,0,,-1,2,00 13
-5,0,700,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 38
+5,0,700,C8,3,0,0,00,56,"Don't think anything of it, Camillo. $n, you're a very perceptive man.",-1,2,00 38
 5,0,703,C7,3,0,3,00,0,,-1,0,
 5,0,704,C0,3,0,0,02,0,,-1,1,02
 5,0,706,CC,3,0,0,00,0,,-1,2,00 13
-5,0,709,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 39
+5,0,709,C8,3,0,0,00,57,"Actually, I do have one more thing I require of you.",-1,2,00 39
 5,0,712,C7,3,0,3,00,0,,-1,0,
 5,0,713,C0,3,0,0,02,0,,-1,1,02
 5,0,715,CC,3,0,0,00,0,,-1,2,00 13
-5,0,718,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3A
+5,0,718,C8,3,0,0,00,58,"My husband, Leon, sent my only son, Joao, off on a long voyage the other day.",-1,2,00 3A
 5,0,721,C7,3,0,3,00,0,,-1,0,
 5,0,722,C0,3,0,0,02,0,,-1,1,02
 5,0,724,CC,3,0,0,00,0,,-1,2,00 13
-5,0,727,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3B
+5,0,727,C8,3,0,0,00,59,"I'm sure there was a good reason for that, but I just can't stop worrying about my son.",-1,2,00 3B
 5,0,730,C7,3,0,3,00,0,,-1,0,
 5,0,731,C0,3,0,0,02,0,,-1,1,02
 5,0,733,CC,3,0,0,00,0,,-1,2,00 04
-5,0,736,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3C
+5,0,736,C8,3,0,0,00,60,Are you saying you want me to be your son's bodyguard?,-1,2,00 3C
 5,0,739,C7,3,0,3,00,0,,-1,0,
 5,0,740,C0,3,0,0,02,0,,-1,1,02
 5,0,742,CC,3,0,0,00,0,,-1,2,00 04
-5,0,745,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3D
+5,0,745,C8,3,0,0,00,61,"Sorry, but I'm not about to waste my time baby-sitting some spoiled rich kid.",-1,2,00 3D
 5,0,748,C7,3,0,3,00,0,,-1,0,
 5,0,749,C0,3,0,0,02,0,,-1,1,02
 5,0,751,CC,3,0,0,00,0,,-1,2,00 13
-5,0,754,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3E
+5,0,754,C8,3,0,0,00,62,You've got the wrong idea. I just want to know whether he's alright or not...,-1,2,00 3E
 5,0,757,C7,3,0,3,00,0,,-1,0,
 5,0,758,C0,3,0,0,02,0,,-1,1,02
 5,0,760,CC,3,0,0,00,0,,-1,2,00 04
-5,0,763,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 3F
+5,0,763,C8,3,0,0,00,63,So you just want me to spy on him a little bit and then let you know how he's doing?,-1,2,00 3F
 5,0,766,C7,3,0,3,00,0,,-1,0,
 5,0,767,C0,3,0,0,02,0,,-1,1,02
 5,0,769,CC,3,0,0,00,0,,-1,2,00 13
-5,0,772,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 40
+5,0,772,C8,3,0,0,00,64,If you please.,-1,2,00 40
 5,0,775,C7,3,0,3,00,0,,-1,0,
 5,0,776,C0,3,0,0,02,0,,-1,1,02
 5,0,778,CC,3,0,0,00,0,,-1,2,00 04
-5,0,781,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 41
+5,0,781,C8,3,0,0,00,65,"If that's all, then, we accept your offer.",-1,2,00 41
 5,0,784,C7,3,0,3,00,0,,-1,0,
 5,0,785,C0,3,0,0,02,0,,-1,1,02
 5,0,787,CC,3,0,0,00,0,,-1,2,00 13
-5,0,790,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 42
+5,0,790,C8,3,0,0,00,66,Thank you! Here is the money I promised. And I will take care of your debts.,-1,2,00 42
 5,0,793,C7,3,0,3,00,0,,-1,0,
 5,0,794,0C,0,0,0,00,5000,,-1,3,00 13 88
 5,0,798,E4,3,2,0,00,0,,-1,1,00
 5,0,800,C0,3,0,0,02,0,,-1,1,02
 5,0,802,CC,3,0,0,00,0,,-1,2,00 13
-5,0,805,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 43
+5,0,805,C8,3,0,0,00,67,"I will reward you for each report you give me, depending on the importance of the information.",-1,2,00 43
 5,0,808,C7,3,0,3,00,0,,-1,0,
 5,0,809,C0,3,0,0,02,0,,-1,1,02
 5,0,811,CC,3,0,0,00,0,,-1,2,00 13
-5,0,814,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 44
+5,0,814,C8,3,0,0,00,68,I am also giving you this telescope and sextant. My husband Leon used them a long time ago when he sailed the high seas.,-1,2,00 44
 5,0,817,C7,3,0,3,00,0,,-1,0,
 5,0,818,C0,3,0,0,02,0,,-1,1,02
 5,0,820,CC,3,0,0,00,0,,-1,2,00 04
-5,0,823,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 45
+5,0,823,C8,3,0,0,00,69,"Thanks, these'll really help, as any seafarer knows.",-1,2,00 45
 5,0,826,C7,3,0,3,00,0,,-1,0,
 5,0,827,C0,3,0,0,02,0,,-1,1,02
 5,0,829,CC,3,0,0,00,0,,-1,2,00 04
-5,0,832,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 46
+5,0,832,C8,3,0,0,00,70,"If I look through the telescope near a shore, I'll be able to see if there are ports or villages nearby.",-1,2,00 46
 5,0,835,C7,3,0,3,00,0,,-1,0,
 5,0,836,C0,3,0,0,02,0,,-1,1,02
 5,0,838,CC,3,0,0,00,0,,-1,2,00 04
-5,0,841,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 47
+5,0,841,C8,3,0,0,00,71,"With the sextant, I'll be able to track my latitude and longitude.",-1,2,00 47
 5,0,844,C7,3,0,3,00,0,,-1,0,
 5,0,845,C0,3,0,0,02,0,,-1,1,02
 5,0,847,CC,3,0,0,00,0,,-1,2,00 13
-5,0,850,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 48
+5,0,850,C8,3,0,0,00,72,"Please, make sure my son is alright.",-1,2,00 48
 5,0,853,C7,3,0,3,00,0,,-1,0,
 5,0,854,C0,3,0,0,02,0,,-1,1,02
 5,0,856,CC,3,0,0,00,0,,-1,2,00 04
-5,0,859,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 49
+5,0,859,C8,3,0,0,00,73,"Don't worry about a thing, leave everything to me.",-1,2,00 49
 5,0,862,C7,3,0,3,00,0,,-1,0,
 5,0,863,C0,3,0,0,02,0,,-1,1,02
 5,0,865,CC,3,0,0,00,0,,-1,2,00 04
-5,0,868,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4A
+5,0,868,C8,3,0,0,00,74,"Well, since everything's settled, we'll be off to the docks. Ciao!",-1,2,00 4A
 5,0,871,C7,3,0,3,00,0,,-1,0,
 5,0,872,DC,3,1,0,00,512,,-1,4,00 02 00 04
 5,0,877,1C,0,1,0,00,0,,-1,2,00 00
@@ -405,134 +407,134 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,0,909,2C,0,2,0,00,0,,-1,2,00 01
 5,0,912,F8,3,3,0,00,0,,-1,0,
 5,0,913,F2,3,3,2,00,0,,-1,0,
-5,0,914,AC,2,2,0,00,428,I never agreed to this kind of contract!,-1,3,00 01 AC
+5,0,914,AC,2,2,0,00,428,,428,3,00 01 AC
 5,0,918,C0,3,0,0,01,0,,-1,1,01
 5,0,920,CC,3,0,0,00,0,,-1,2,00 26
-5,0,923,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4B
+5,0,923,C8,3,0,0,00,75,"Hey $n, where do you think you're going? You haven't even met your sponsor yet.",-1,2,00 4B
 5,0,926,C7,3,0,3,00,0,,-1,0,
 5,0,927,C0,3,0,0,02,0,,-1,1,02
 5,0,929,CC,3,0,0,00,0,,-1,2,00 04
-5,0,932,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4C
+5,0,932,C8,3,0,0,00,76,Oops! Sorry about that. Where does our sponsor live anyway?,-1,2,00 4C
 5,0,935,C7,3,0,3,00,0,,-1,0,
 5,0,936,C0,3,0,0,01,0,,-1,1,01
 5,0,938,CC,3,0,0,00,0,,-1,2,00 26
-5,0,941,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4D
+5,0,941,C8,3,0,0,00,77,"Why, the biggest house in town, mate!",-1,2,00 4D
 5,0,944,C7,3,0,3,00,0,,-1,0,
 5,0,945,F8,3,3,0,00,0,,-1,0,
 5,0,946,AD,2,2,1,00,526,,526,3,00 02 0E
 5,0,950,C0,3,0,0,01,0,,-1,1,01
 5,0,952,CC,3,0,0,00,0,,-1,2,00 26
-5,0,955,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4E
+5,0,955,C8,3,0,0,00,78,"Wow, $n, I can't believe you were so blunt with the Duchess. I broke out in a cold sweat just listening to you!",-1,2,00 4E
 5,0,958,C7,3,0,3,00,0,,-1,0,
 5,0,959,C0,3,0,0,02,0,,-1,1,02
 5,0,961,CC,3,0,0,00,0,,-1,2,00 04
-5,0,964,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 4F
+5,0,964,C8,3,0,0,00,79,"Sorry, royalty makes me nervous. By the way, whereabouts is this Joao character?",-1,2,00 4F
 5,0,967,C7,3,0,3,00,0,,-1,0,
 5,0,968,C0,3,0,0,01,0,,-1,1,01
 5,0,970,CC,3,0,0,00,0,,-1,2,00 26
-5,0,973,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 50
+5,0,973,C8,3,0,0,00,80,Don't ask me. How should I know?,-1,2,00 50
 5,0,976,C7,3,0,3,00,0,,-1,0,
 5,0,977,C0,3,0,0,02,0,,-1,1,02
 5,0,979,CC,3,0,0,00,0,,-1,2,00 04
-5,0,982,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 51
+5,0,982,C8,3,0,0,00,81,Never mind. We don't really need to go and find him anyway. We'll just make up stories to tell the Duchess.,-1,2,00 51
 5,0,985,C7,3,0,3,00,0,,-1,0,
 5,0,986,C0,3,0,0,01,0,,-1,1,01
 5,0,988,CC,3,0,0,00,0,,-1,2,00 26
-5,0,991,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 52
+5,0,991,C8,3,0,0,00,82,What are you crazy?! Don't you feel even the slightest bit of responsibility?,-1,2,00 52
 5,0,994,C7,3,0,3,00,0,,-1,0,
 5,0,995,C0,3,0,0,02,0,,-1,1,02
 5,0,997,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1000,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 53
+5,0,1000,C8,3,0,0,00,83,"Don't worry, don't worry. Let's just get this adventure underway.",-1,2,00 53
 5,0,1003,C7,3,0,3,00,0,,-1,0,
 5,0,1004,C0,3,0,0,01,0,,-1,1,01
 5,0,1006,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1009,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 54
+5,0,1009,C8,3,0,0,00,84,What do you have in mind?,-1,2,00 54
 5,0,1012,C7,3,0,3,00,0,,-1,0,
 5,0,1013,C0,3,0,0,02,0,,-1,1,02
 5,0,1015,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1018,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 55
+5,0,1018,C8,3,0,0,00,85,Hmmm...Why don't we go check out the Nile River?,-1,2,00 55
 5,0,1021,C7,3,0,3,00,0,,-1,0,
 5,0,1022,C0,3,0,0,01,0,,-1,1,01
 5,0,1024,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1027,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 56
+5,0,1027,C8,3,0,0,00,86,The Nile? Then we've got to go all the way to the deep Mediterranean and the port of Alexandria.,-1,2,00 56
 5,0,1030,C7,3,0,3,00,0,,-1,0,
 5,0,1031,C0,3,0,0,01,0,,-1,1,01
 5,0,1033,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1036,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 57
+5,0,1036,C8,3,0,0,00,87,"But, if that's where you want to go, Captain, then let's batten down the hatches, trim the jib and set sail for Alexandria!",-1,2,00 57
 5,0,1039,C7,3,0,3,00,0,,-1,0,
 5,0,1040,2C,0,2,0,00,0,,-1,2,00 00
 5,0,1043,F1,3,3,1,00,0,,-1,0,
 5,0,1044,F2,3,3,2,00,0,,-1,0,
-5,0,1045,AC,2,2,0,00,544,So the golden medallion is the only treasure marked on this map?,-1,3,00 02 20
-5,0,1049,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,0,1045,AC,2,2,0,00,544,,544,3,00 02 20
+5,0,1049,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,0,1053,C0,3,0,0,01,0,,-1,1,01
 5,0,1055,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1058,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 58
+5,0,1058,C8,3,0,0,00,88,"$n, we had better hurry up and see the Duchess.",-1,2,00 58
 5,0,1061,C7,3,0,3,00,0,,-1,0,
 5,0,1062,F2,3,3,2,00,0,,-1,0,
 5,0,1063,C0,3,0,0,00,0,,-1,1,00
-5,0,1065,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 59
+5,0,1065,C8,3,0,0,00,89,"Ohhhhhh, Welcome $n! Such a wealthy man will want some of our best - bilge water! Ha ha ha!",-1,2,00 59
 5,0,1068,C7,3,0,3,00,0,,-1,0,
 5,0,1069,C0,3,0,0,02,0,,-1,1,02
 5,0,1071,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1074,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5A
+5,0,1074,C8,3,0,0,00,90,You're just too funny. Just give me a little more time. I promise I'll pay you back.,-1,2,00 5A
 5,0,1077,C7,3,0,3,00,0,,-1,0,
 5,0,1078,F8,3,3,0,00,0,,-1,0,
 5,0,1079,F2,3,3,2,00,0,,-1,0,
 5,0,1080,C0,3,0,0,01,0,,-1,1,01
 5,0,1082,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1085,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5B
+5,0,1085,C8,3,0,0,00,91,"$n, we had better be on our way to Lisbon. Our provisions are running low.",-1,2,00 5B
 5,0,1088,C7,3,0,3,00,0,,-1,0,
 5,0,1089,F2,3,3,2,00,0,,-1,0,
 5,0,1090,F2,3,3,2,00,0,,-1,0,
 5,0,1091,F2,3,3,2,00,0,,-1,0,
 5,0,1092,F2,3,3,2,00,0,,-1,0,
 5,0,1093,C0,3,0,0,00,0,,-1,1,00
-5,0,1095,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5C
+5,0,1095,C8,3,0,0,00,92,"Well, well! If it's not $n. Are you here to pay your debts?",-1,2,00 5C
 5,0,1098,C7,3,0,3,00,0,,-1,0,
 5,0,1099,C0,3,0,0,02,0,,-1,1,02
 5,0,1101,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1104,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5D
+5,0,1104,C8,3,0,0,00,93,"That's funny, I don't remember saying I was here to pay my debts.",-1,2,00 5D
 5,0,1107,C7,3,0,3,00,0,,-1,0,
 5,0,1108,C0,3,0,0,00,0,,-1,1,00
-5,0,1110,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5E
+5,0,1110,C8,3,0,0,00,94,"Hmph, a wise guy. Just remember, I will get my money. I never forget a debt. Never!",-1,2,00 5E
 5,0,1113,C7,3,0,3,00,0,,-1,0,
 5,0,1114,C0,3,0,0,02,0,,-1,1,02
 5,0,1116,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1119,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 5F
+5,0,1119,C8,3,0,0,00,95,Blast! I'd better get out of here.,-1,2,00 5F
 5,0,1122,C7,3,0,3,00,0,,-1,0,
 5,0,1123,F8,3,3,0,00,0,,-1,0,
 5,0,1124,F2,3,3,2,00,0,,-1,0,
 5,0,1125,C0,3,0,0,00,0,,-1,1,00
-5,0,1127,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 60
+5,0,1127,C8,3,0,0,00,96,"Hello there, $n. Have you come to make a donation, or perhaps to return the money you owe us?",-1,2,00 60
 5,0,1130,C7,3,0,3,00,0,,-1,0,
 5,0,1131,C0,3,0,0,02,0,,-1,1,02
 5,0,1133,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1136,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 61
+5,0,1136,C8,3,0,0,00,97,"Ah! I just remembered an important engagement. Sorry, got to run.",-1,2,00 61
 5,0,1139,C7,3,0,3,00,0,,-1,0,
 5,0,1140,F8,3,3,0,00,0,,-1,0,
 5,0,1141,F2,3,3,2,00,0,,-1,0,
-5,0,1142,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,0,1142,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,0,1146,C0,3,0,0,00,0,,-1,1,00
-5,0,1148,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 62
+5,0,1148,C8,3,0,0,00,98,Hello $n. Are you busy running away from all the people you owe money?,-1,2,00 62
 5,0,1151,C7,3,0,3,00,0,,-1,0,
 5,0,1152,C0,3,0,0,00,0,,-1,1,00
-5,0,1154,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 63
+5,0,1154,C8,3,0,0,00,99,"Don't worry, sonny, you're safe here. Just rest here quietly.",-1,2,00 63
 5,0,1157,C7,3,0,3,00,0,,-1,0,
 5,0,1158,F2,3,3,2,00,0,,-1,0,
-5,0,1159,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,0,1159,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,0,1163,C0,3,0,0,00,0,,-1,1,00
-5,0,1165,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 64
+5,0,1165,C8,3,0,0,00,100,"$n, you dirty crook! Give me my money!",-1,2,00 64
 5,0,1168,C7,3,0,3,00,0,,-1,0,
 5,0,1169,C0,3,0,0,02,0,,-1,1,02
 5,0,1171,CC,3,0,0,00,0,,-1,2,00 04
-5,0,1174,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 65
+5,0,1174,C8,3,0,0,00,101,Uh-oh.,-1,2,00 65
 5,0,1177,C7,3,0,3,00,0,,-1,0,
 5,0,1178,F8,3,3,0,00,0,,-1,0,
 5,0,1179,F2,3,3,2,00,0,,-1,0,
 5,0,1180,C0,3,0,0,01,0,,-1,1,01
 5,0,1182,CC,3,0,0,00,0,,-1,2,00 26
-5,0,1185,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 66
+5,0,1185,C8,3,0,0,00,102,Hey $n. We had better be on our way to Lisbon. Our provisions are running low.,-1,2,00 66
 5,0,1188,C7,3,0,3,00,0,,-1,0,
 5,0,1189,F2,3,3,2,00,0,,-1,0,
 5,1,0,00,0,0,0,06,0,,-1,1,06
@@ -548,26 +550,26 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,25,00,0,0,0,6D,0,,-1,1,6D
 5,1,27,0A,0,0,2,10,0,,-1,1,10
 5,1,29,8C,2,0,0,0A,0,,185,4,0A 00 00 B9
-5,1,34,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,1,34,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,1,38,C0,3,0,0,01,0,,-1,1,01
 5,1,40,CC,3,0,0,00,0,,-1,2,00 06
-5,1,43,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 67
+5,1,43,C8,3,0,0,00,103,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 67
 5,1,46,C7,3,0,3,00,0,,-1,0,
 5,1,47,C0,3,0,0,02,0,,-1,1,02
 5,1,49,CC,3,0,0,00,0,,-1,2,00 04
-5,1,52,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 68
+5,1,52,C8,3,0,0,00,104,"Aye, it's true.",-1,2,00 68
 5,1,55,C7,3,0,3,00,0,,-1,0,
 5,1,56,C0,3,0,0,01,0,,-1,1,01
 5,1,58,CC,3,0,0,00,0,,-1,2,00 06
-5,1,61,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 69
+5,1,61,C8,3,0,0,00,105,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 69
 5,1,64,C7,3,0,3,00,0,,-1,0,
 5,1,65,C0,3,0,0,01,0,,-1,1,01
 5,1,67,CC,3,0,0,00,0,,-1,2,00 06
-5,1,70,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6A
+5,1,70,C8,3,0,0,00,106,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,00 6A
 5,1,73,C7,3,0,3,00,0,,-1,0,
 5,1,74,C0,3,0,0,02,0,,-1,1,02
 5,1,76,CC,3,0,0,00,0,,-1,2,00 04
-5,1,79,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6B
+5,1,79,C8,3,0,0,00,107,I never agreed to this kind of contract!,-1,2,00 6B
 5,1,82,C7,3,0,3,00,0,,-1,0,
 5,1,83,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,1,88,05,0,0,1,01,0,,-1,1,01
@@ -617,8 +619,8 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,198,01,0,0,1,01,0,,-1,1,01
 5,1,200,02,0,0,2,25,0,,-1,1,25
 5,1,202,8E,2,0,2,00,10754,,549,4,00 2A 02 25
-5,1,207,0C,0,0,0,02,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,02 00 00
-5,1,211,0C,0,0,0,03,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,03 00 00
+5,1,207,0C,0,0,0,02,0,,-1,3,02 00 00
+5,1,211,0C,0,0,0,03,0,,-1,3,03 00 00
 5,1,215,D0,3,1,0,04,1538,,-1,4,04 06 02 3F
 5,1,220,05,0,0,1,03,0,,-1,1,03
 5,1,222,04,0,0,0,8D,0,,-1,1,8D
@@ -630,124 +632,124 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,234,8E,2,0,2,02,5120,,236,4,02 14 00 EC
 5,1,239,FE,3,3,2,02,0,,549,2,02 25
 5,1,242,FE,3,3,2,00,0,,214,2,00 D6
-5,1,245,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,1,245,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,1,249,C0,3,0,0,00,0,,-1,1,00
-5,1,251,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6C
+5,1,251,C8,3,0,0,00,108,"Ye're $n, the adventurer, right?",-1,2,00 6C
 5,1,254,C7,3,0,3,00,0,,-1,0,
 5,1,255,C0,3,0,0,02,0,,-1,1,02
 5,1,257,CC,3,0,0,00,0,,-1,2,00 04
-5,1,260,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6D
+5,1,260,C8,3,0,0,00,109,What's it to you?,-1,2,00 6D
 5,1,263,C7,3,0,3,00,0,,-1,0,
 5,1,264,C0,3,0,0,00,0,,-1,1,00
-5,1,266,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6E
+5,1,266,C8,3,0,0,00,110,Every adventurer knows about the gold medallion. Do ye?,-1,2,00 6E
 5,1,269,C7,3,0,3,00,0,,-1,0,
 5,1,270,C0,3,0,0,02,0,,-1,1,02
 5,1,272,CC,3,0,0,00,0,,-1,2,00 04
-5,1,275,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 6F
+5,1,275,C8,3,0,0,00,111,"The gold medallion? Sorry, never heard of it. What is it?",-1,2,00 6F
 5,1,278,C7,3,0,3,00,0,,-1,0,
 5,1,279,C0,3,0,0,00,0,,-1,1,00
-5,1,281,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 70
+5,1,281,C8,3,0,0,00,112,"Ye mean ye don't know? Well ye must have heard of the golden city of El Dorado, then.",-1,2,00 70
 5,1,284,C7,3,0,3,00,0,,-1,0,
 5,1,285,C0,3,0,0,02,0,,-1,1,02
 5,1,287,CC,3,0,0,00,0,,-1,2,00 04
-5,1,290,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 71
+5,1,290,C8,3,0,0,00,113,Never heard of that either.,-1,2,00 71
 5,1,293,C7,3,0,3,00,0,,-1,0,
 5,1,294,C0,3,0,0,00,0,,-1,1,00
-5,1,296,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 72
+5,1,296,C8,3,0,0,00,114,"Shiver me timbers! Why it's the city of legend, El Dorado, made entirely of gold! From the buildings to the toothpicks, everything gold!",-1,2,00 72
 5,1,299,C7,3,0,3,00,0,,-1,0,
 5,1,300,C0,3,0,0,00,0,,-1,1,00
-5,1,302,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 73
+5,1,302,C8,3,0,0,00,115,Have ye really never heard tell of it?,-1,2,00 73
 5,1,305,C7,3,0,3,00,0,,-1,0,
 5,1,306,C0,3,0,0,02,0,,-1,1,02
 5,1,308,CC,3,0,0,00,0,,-1,2,00 04
-5,1,311,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 74
+5,1,311,C8,3,0,0,00,116,"Not a word, mate. But what about it? And what about that gold medallion?",-1,2,00 74
 5,1,314,C7,3,0,3,00,0,,-1,0,
 5,1,315,C0,3,0,0,00,0,,-1,1,00
-5,1,317,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 75
+5,1,317,C8,3,0,0,00,117,"Well, I happens to have a map which tells where the gold medallion is hidden. I picked it from the pocket of a greenhorn sailor.",-1,2,00 75
 5,1,320,C7,3,0,3,00,0,,-1,0,
 5,1,321,C0,3,0,0,00,0,,-1,1,00
-5,1,323,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 76
+5,1,323,C8,3,0,0,00,118,"I'll sell it to ye for 2000 gold pieces. What do ye say, mate?",-1,2,00 76
 5,1,326,C7,3,0,3,00,0,,-1,0,
 5,1,327,E9,3,2,1,0A,0,,-1,1,0A
-5,1,329,AC,2,2,0,0A,405,Uh-oh.,-1,3,0A 01 95
-5,1,333,0C,0,0,0,0A,1000,By Joao?,-1,3,0A 03 E8
+5,1,329,AC,2,2,0,0A,405,,405,3,0A 01 95
+5,1,333,0C,0,0,0,0A,1000,,-1,3,0A 03 E8
 5,1,337,C0,3,0,0,02,0,,-1,1,02
 5,1,339,CC,3,0,0,00,0,,-1,2,00 04
-5,1,342,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 77
+5,1,342,C8,3,0,0,00,119,Sounds like bunk to me.,-1,2,00 77
 5,1,345,C7,3,0,3,00,0,,-1,0,
 5,1,346,C0,3,0,0,00,0,,-1,1,00
-5,1,348,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 78
+5,1,348,C8,3,0,0,00,120,"Criminy! Don't say that. Why, I'd be out there searching meself if I weren't so old.",-1,2,00 78
 5,1,351,C7,3,0,3,00,0,,-1,0,
 5,1,352,C0,3,0,0,00,0,,-1,1,00
-5,1,354,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 79
+5,1,354,C8,3,0,0,00,121,How about I sell it to ye for 1000 gold pieces then. That shouldn't lighten your purse too much.,-1,2,00 79
 5,1,357,C7,3,0,3,00,0,,-1,0,
 5,1,358,C0,3,0,0,00,0,,-1,1,00
-5,1,360,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7A
+5,1,360,C8,3,0,0,00,122,"If there were anything buried there, it'd be quite a haul.",-1,2,00 7A
 5,1,363,C7,3,0,3,00,0,,-1,0,
 5,1,364,C0,3,0,0,02,0,,-1,1,02
 5,1,366,CC,3,0,0,00,0,,-1,2,00 04
-5,1,369,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7B
+5,1,369,C8,3,0,0,00,123,"Hmmm, well... here's the money then.",-1,2,00 7B
 5,1,372,C7,3,0,3,00,0,,-1,0,
 5,1,373,E7,3,2,3,0A,0,,-1,1,0A
 5,1,375,C0,3,0,0,00,0,,-1,1,00
-5,1,377,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7C
+5,1,377,C8,3,0,0,00,124,"Thank you sirs. Since ye were so kind, let me tell ye where the map comes from.",-1,2,00 7C
 5,1,380,C7,3,0,3,00,0,,-1,0,
 5,1,381,C0,3,0,0,00,0,,-1,1,00
-5,1,383,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7D
+5,1,383,C8,3,0,0,00,125,"That medallion was hidden, long ago, by pirates.",-1,2,00 7D
 5,1,386,C7,3,0,3,00,0,,-1,0,
 5,1,387,C0,3,0,0,00,0,,-1,1,00
-5,1,389,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7E
+5,1,389,C8,3,0,0,00,126,It is said that an adventurer from Portugal went forth in search of El Dorado to bring back some of the treasure.,-1,2,00 7E
 5,1,392,C7,3,0,3,00,0,,-1,0,
 5,1,393,C0,3,0,0,00,0,,-1,1,00
-5,1,395,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 7F
+5,1,395,C8,3,0,0,00,127,"The natives treated the adventurer well, so he gave them the medallion. But after that, he was never seen again.",-1,2,00 7F
 5,1,398,C7,3,0,3,00,0,,-1,0,
 5,1,399,C0,3,0,0,00,0,,-1,1,00
-5,1,401,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 80
+5,1,401,C8,3,0,0,00,128,"Later on, pirates stole the medallion from the natives and hid it.",-1,2,00 80
 5,1,404,C7,3,0,3,00,0,,-1,0,
 5,1,405,C0,3,0,0,00,0,,-1,1,00
-5,1,407,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 81
+5,1,407,C8,3,0,0,00,129,"I heard this yarn meself from an old sailor, but I don't know how much is true. But, if it is...",-1,2,00 81
 5,1,410,C7,3,0,3,00,0,,-1,0,
 5,1,411,AD,2,2,1,0A,481,,481,3,0A 01 E1
 5,1,415,0C,0,0,0,0A,2000,,-1,3,0A 07 D0
 5,1,419,C0,3,0,0,02,0,,-1,1,02
 5,1,421,CC,3,0,0,00,0,,-1,2,00 04
-5,1,424,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 82
+5,1,424,C8,3,0,0,00,130,"I think you're lying to us, but I'll buy it off you anyway. Here, your 2000 gold pieces.",-1,2,00 82
 5,1,427,C7,3,0,3,00,0,,-1,0,
 5,1,428,E7,3,2,3,0A,0,,-1,1,0A
 5,1,430,C0,3,0,0,02,0,,-1,1,02
 5,1,432,CC,3,0,0,00,0,,-1,2,00 04
-5,1,435,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 83
+5,1,435,C8,3,0,0,00,131,"So the city of El Dorado is in the vicinity of this map too, right?",-1,2,00 83
 5,1,438,C7,3,0,3,00,0,,-1,0,
 5,1,439,C0,3,0,0,00,0,,-1,1,00
-5,1,441,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 84
+5,1,441,C8,3,0,0,00,132,"Eh? Oh, aye, aye, matey. I forgot to tell ye something. That medallion was hidden by pirates a long time ago.",-1,2,00 84
 5,1,444,C7,3,0,3,00,0,,-1,0,
 5,1,445,C0,3,0,0,00,0,,-1,1,00
-5,1,447,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 85
+5,1,447,C8,3,0,0,00,133,It is said that an adventurer from Portugal went on a quest for El Dorado to bring back some of the treasure.,-1,2,00 85
 5,1,450,C7,3,0,3,00,0,,-1,0,
 5,1,451,C0,3,0,0,00,0,,-1,1,00
-5,1,453,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 86
+5,1,453,C8,3,0,0,00,134,"The natives had treated the adventurer well, so he gave them the medallion. But after that, he was never seen or heard from again.",-1,2,00 86
 5,1,456,C7,3,0,3,00,0,,-1,0,
 5,1,457,C0,3,0,0,00,0,,-1,1,00
-5,1,459,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 87
+5,1,459,C8,3,0,0,00,135,"Later on, pirates stole the medallion from the natives and hid it.",-1,2,00 87
 5,1,462,C7,3,0,3,00,0,,-1,0,
 5,1,463,C0,3,0,0,02,0,,-1,1,02
 5,1,465,CC,3,0,0,00,0,,-1,2,00 04
-5,1,468,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 88
+5,1,468,C8,3,0,0,00,136,So the golden medallion is the only treasure marked on this map?,-1,2,00 88
 5,1,471,C7,3,0,3,00,0,,-1,0,
 5,1,472,C0,3,0,0,00,0,,-1,1,00
-5,1,474,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 89
+5,1,474,C8,3,0,0,00,137,"Aye. But if ye find it, 2000 gold pieces would be like a drop in the bucket. If ye find it.",-1,2,00 89
 5,1,477,C7,3,0,3,00,0,,-1,0,
 5,1,478,C0,3,0,0,02,0,,-1,1,02
 5,1,480,CC,3,0,0,00,0,,-1,2,00 04
-5,1,483,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8A
+5,1,483,C8,3,0,0,00,138,"Well, he was probably pulling our leg, but you never know. I have a feeling we'll find something.",-1,2,00 8A
 5,1,486,C7,3,0,3,00,0,,-1,0,
-5,1,487,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
+5,1,487,0C,0,0,0,00,0,,-1,3,00 00 00
 5,1,491,D0,3,1,0,01,4096,,-1,4,01 10 00 06
 5,1,496,05,0,0,1,02,0,,-1,1,02
 5,1,498,01,0,0,1,6D,0,,-1,1,6D
 5,1,500,02,0,0,2,F0,0,,-1,1,F0
 5,1,502,D0,3,1,0,03,4096,,-1,4,03 10 00 04
-5,1,507,0C,0,0,0,05,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,05 00 00
+5,1,507,0C,0,0,0,05,0,,-1,3,05 00 00
 5,1,511,05,0,0,1,05,0,,-1,1,05
 5,1,513,03,0,0,3,8C,0,,-1,1,8C
 5,1,515,02,0,0,2,80,0,,-1,1,80
@@ -758,7 +760,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,529,01,0,0,1,FE,0,,-1,1,FE
 5,1,531,01,0,0,1,E5,0,,-1,1,E5
 5,1,533,D0,3,1,0,01,4096,,-1,4,01 10 00 06
-5,1,538,0C,0,0,0,02,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,02 00 00
+5,1,538,0C,0,0,0,02,0,,-1,3,02 00 00
 5,1,542,05,0,0,1,02,0,,-1,1,02
 5,1,544,01,0,0,1,6C,0,,-1,1,6C
 5,1,546,02,0,0,2,20,0,,-1,1,20
@@ -776,26 +778,26 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,575,00,0,0,0,6D,0,,-1,1,6D
 5,1,577,0A,0,0,2,10,0,,-1,1,10
 5,1,579,8C,2,0,0,0A,0,,185,4,0A 00 00 B9
-5,1,584,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,1,584,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,1,588,C0,3,0,0,01,0,,-1,1,01
 5,1,590,CC,3,0,0,00,0,,-1,2,00 06
-5,1,593,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8B
+5,1,593,C8,3,0,0,00,139,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 8B
 5,1,596,C7,3,0,3,00,0,,-1,0,
 5,1,597,C0,3,0,0,02,0,,-1,1,02
 5,1,599,CC,3,0,0,00,0,,-1,2,00 04
-5,1,602,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8C
+5,1,602,C8,3,0,0,00,140,"Aye, it's true.",-1,2,00 8C
 5,1,605,C7,3,0,3,00,0,,-1,0,
 5,1,606,C0,3,0,0,01,0,,-1,1,01
 5,1,608,CC,3,0,0,00,0,,-1,2,00 06
-5,1,611,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8D
+5,1,611,C8,3,0,0,00,141,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 8D
 5,1,614,C7,3,0,3,00,0,,-1,0,
 5,1,615,C0,3,0,0,01,0,,-1,1,01
 5,1,617,CC,3,0,0,00,0,,-1,2,00 06
-5,1,620,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8E
+5,1,620,C8,3,0,0,00,142,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,00 8E
 5,1,623,C7,3,0,3,00,0,,-1,0,
 5,1,624,C0,3,0,0,02,0,,-1,1,02
 5,1,626,CC,3,0,0,00,0,,-1,2,00 04
-5,1,629,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 8F
+5,1,629,C8,3,0,0,00,143,I don't remember agreeing to a contract like this!,-1,2,00 8F
 5,1,632,C7,3,0,3,00,0,,-1,0,
 5,1,633,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,1,638,05,0,0,1,01,0,,-1,1,01
@@ -840,8 +842,8 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,737,02,0,0,2,10,0,,-1,1,10
 5,1,739,00,0,0,0,01,0,,-1,1,01
 5,1,741,F2,3,3,2,00,0,,-1,0,
-5,1,742,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,1,746,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,1,742,0C,0,0,0,00,0,,-1,3,00 00 00
+5,1,746,0C,0,0,0,01,0,,-1,3,01 00 00
 5,1,750,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,1,755,05,0,0,1,01,0,,-1,1,01
 5,1,757,02,0,0,2,8D,0,,-1,1,8D
@@ -859,30 +861,30 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,1,785,CB,3,0,3,00,28672,,-1,5,00 70 00 18 01
 5,1,791,C0,3,0,0,02,0,,-1,1,02
 5,1,793,CC,3,0,0,00,0,,-1,2,00 26
-5,1,796,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 90
+5,1,796,C8,3,0,0,00,144,"Say $n, could I take a look at the gold medallion?",-1,2,00 90
 5,1,799,C7,3,0,3,00,0,,-1,0,
 5,1,800,C0,3,0,0,02,0,,-1,1,02
 5,1,802,CC,3,0,0,00,0,,-1,2,00 04
-5,1,805,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 91
+5,1,805,C8,3,0,0,00,145,"Here you go, pal. Check out the detail of the artwork - pretty amazing, eh?",-1,2,00 91
 5,1,808,C7,3,0,3,00,0,,-1,0,
 5,1,809,C0,3,0,0,02,0,,-1,1,02
 5,1,811,CC,3,0,0,00,0,,-1,2,00 26
-5,1,814,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 92
+5,1,814,C8,3,0,0,00,146,There's a mountain of gold just like this medallion in El Dorado...,-1,2,00 92
 5,1,817,C7,3,0,3,00,0,,-1,0,
 5,1,818,C0,3,0,0,02,0,,-1,1,02
 5,1,820,CC,3,0,0,00,0,,-1,2,00 26
-5,1,823,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 93
+5,1,823,C8,3,0,0,00,147,"Come on $n, what do you say? Let's go search for El Dorado!",-1,2,00 93
 5,1,826,C7,3,0,3,00,0,,-1,0,
 5,1,827,C0,3,0,0,02,0,,-1,1,02
 5,1,829,CC,3,0,0,00,0,,-1,2,00 04
-5,1,832,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 94
+5,1,832,C8,3,0,0,00,148,"You bet, Camillo! I'm sure we'll find it. The search for the legendary city of gold. Now this is adventure!",-1,2,00 94
 5,1,835,C7,3,0,3,00,0,,-1,0,
 5,1,836,C4,3,0,0,00,0,,-1,0,
 5,1,837,DC,3,1,0,00,260,,-1,4,00 01 04 00
 5,1,842,4C,1,0,0,00,0,,-1,1,00
 5,1,844,04,0,0,0,04,0,,-1,1,04
 5,1,846,01,0,0,1,00,0,,-1,1,00
-5,1,848,0C,0,0,0,02,1000,By Joao?,-1,3,02 03 E8
+5,1,848,0C,0,0,0,02,1000,,-1,3,02 03 E8
 5,1,852,40,1,0,0,01,0,,-1,2,01 02
 5,1,855,0C,0,0,0,03,50000,,-1,3,03 C3 50
 5,1,859,82,2,0,2,01,769,,312,4,01 03 01 38
@@ -905,26 +907,26 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,27,00,0,0,0,6D,0,,-1,1,6D
 5,2,29,0A,0,0,2,10,0,,-1,1,10
 5,2,31,8C,2,0,0,0A,0,,185,4,0A 00 00 B9
-5,2,36,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,36,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,40,C0,3,0,0,01,0,,-1,1,01
 5,2,42,CC,3,0,0,00,0,,-1,2,00 06
-5,2,45,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 95
+5,2,45,C8,3,0,0,00,149,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 95
 5,2,48,C7,3,0,3,00,0,,-1,0,
 5,2,49,C0,3,0,0,02,0,,-1,1,02
 5,2,51,CC,3,0,0,00,0,,-1,2,00 04
-5,2,54,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 96
+5,2,54,C8,3,0,0,00,150,"Aye, it's true.",-1,2,00 96
 5,2,57,C7,3,0,3,00,0,,-1,0,
 5,2,58,C0,3,0,0,01,0,,-1,1,01
 5,2,60,CC,3,0,0,00,0,,-1,2,00 06
-5,2,63,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 97
+5,2,63,C8,3,0,0,00,151,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 97
 5,2,66,C7,3,0,3,00,0,,-1,0,
 5,2,67,C0,3,0,0,01,0,,-1,1,01
 5,2,69,CC,3,0,0,00,0,,-1,2,00 06
-5,2,72,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 98
+5,2,72,C8,3,0,0,00,152,Please don't ever do this again. We would lose all our faith in you.,-1,2,00 98
 5,2,75,C7,3,0,3,00,0,,-1,0,
 5,2,76,C0,3,0,0,02,0,,-1,1,02
 5,2,78,CC,3,0,0,00,0,,-1,2,00 04
-5,2,81,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 99
+5,2,81,C8,3,0,0,00,153,What kind of restrictive contract is this!,-1,2,00 99
 5,2,84,C7,3,0,3,00,0,,-1,0,
 5,2,85,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,2,90,05,0,0,1,01,0,,-1,1,01
@@ -975,90 +977,90 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,207,01,0,0,1,00,0,,-1,1,00
 5,2,209,0C,0,0,0,02,10000,,-1,3,02 27 10
 5,2,213,82,2,0,2,01,513,,404,4,01 02 01 94
-5,2,218,AC,2,2,0,00,404,Uh-oh.,-1,3,00 01 94
-5,2,222,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,218,AC,2,2,0,00,404,,404,3,00 01 94
+5,2,222,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,226,C0,3,0,0,00,0,,-1,1,00
-5,2,228,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9A
+5,2,228,C8,3,0,0,00,154,"Welcome, Master $n. The Duchess is entertaining a visitor right now.",-1,2,00 9A
 5,2,231,C7,3,0,3,00,0,,-1,0,
 5,2,232,C0,3,0,0,00,0,,-1,1,00
-5,2,234,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9B
+5,2,234,C8,3,0,0,00,155,I will go and see if she is ready to receive you. Please wait here.,-1,2,00 9B
 5,2,237,C7,3,0,3,00,0,,-1,0,
 5,2,238,C0,3,0,0,00,0,,-1,1,00
-5,2,240,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9C
+5,2,240,C8,3,0,0,00,156,I apologize for the wait. This way please.,-1,2,00 9C
 5,2,243,C7,3,0,3,00,0,,-1,0,
 5,2,244,C4,3,0,0,00,0,,-1,0,
 5,2,245,C0,3,0,0,01,0,,-1,1,01
 5,2,247,CC,3,0,0,00,0,,-1,2,00 13
-5,2,250,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9D
+5,2,250,C8,3,0,0,00,157,"Perfect timing, gentlemen! What a coincidence.",-1,2,00 9D
 5,2,253,C7,3,0,3,00,0,,-1,0,
 5,2,254,C0,3,0,0,01,0,,-1,1,01
 5,2,256,CC,3,0,0,00,0,,-1,2,00 13
-5,2,259,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9E
+5,2,259,C8,3,0,0,00,158,"Let me introduce you. This is my son, Joao.",-1,2,00 9E
 5,2,262,C7,3,0,3,00,0,,-1,0,
 5,2,263,C0,3,0,0,01,0,,-1,1,01
 5,2,265,CC,3,0,0,00,0,,-1,2,00 13
-5,2,268,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 9F
+5,2,268,C8,3,0,0,00,159,"Joao, this is $n, an adventurer.",-1,2,00 9F
 5,2,271,C7,3,0,3,00,0,,-1,0,
 5,2,272,C4,3,0,0,00,0,,-1,0,
 5,2,273,C0,3,0,0,01,0,,-1,1,01
 5,2,275,CC,3,0,0,00,0,,-1,2,00 00
-5,2,278,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A0
+5,2,278,C8,3,0,0,00,160,"It's a pleasure to meet you, $n. Actually, I have a favor to ask of you.",-1,2,00 A0
 5,2,281,C7,3,0,3,00,0,,-1,0,
 5,2,282,C0,3,0,0,02,0,,-1,1,02
 5,2,284,CC,3,0,0,00,0,,-1,2,00 04
-5,2,287,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A1
+5,2,287,C8,3,0,0,00,161,"A favor? Wow, imagine that, the Franco house asking me for a favor?",-1,2,00 A1
 5,2,290,C7,3,0,3,00,0,,-1,0,
 5,2,291,C0,3,0,0,02,0,,-1,1,02
 5,2,293,CC,3,0,0,00,0,,-1,2,00 04
-5,2,296,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A2
+5,2,296,C8,3,0,0,00,162,"I'll be happy to listen, as long as you're not looking for money.",-1,2,00 A2
 5,2,299,C7,3,0,3,00,0,,-1,0,
 5,2,300,C0,3,0,0,01,0,,-1,1,01
 5,2,302,CC,3,0,0,00,0,,-1,2,00 00
-5,2,305,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A3
+5,2,305,C8,3,0,0,00,163,"Do you know anything about Poseidon's Staff? According to legend, it's the secret treasure of Atlantis.",-1,2,00 A3
 5,2,308,C7,3,0,3,00,0,,-1,0,
 5,2,309,C0,3,0,0,02,0,,-1,1,02
 5,2,311,CC,3,0,0,00,0,,-1,2,00 04
-5,2,314,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A4
+5,2,314,C8,3,0,0,00,164,"Sorry, never heard of it.",-1,2,00 A4
 5,2,317,C7,3,0,3,00,0,,-1,0,
 5,2,318,C0,3,0,0,01,0,,-1,1,01
 5,2,320,CC,3,0,0,00,0,,-1,2,00 00
-5,2,323,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A5
+5,2,323,C8,3,0,0,00,165,"Well, I need you to find it for me. It's extremely important!",-1,2,00 A5
 5,2,326,C7,3,0,3,00,0,,-1,0,
 5,2,327,C0,3,0,0,02,0,,-1,1,02
 5,2,329,CC,3,0,0,00,0,,-1,2,00 04
-5,2,332,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A6
+5,2,332,C8,3,0,0,00,166,"Whoa, sounds serious! Why is this staff so special? What do you need it for?",-1,2,00 A6
 5,2,335,C7,3,0,3,00,0,,-1,0,
 5,2,336,C0,3,0,0,01,0,,-1,1,01
 5,2,338,CC,3,0,0,00,0,,-1,2,00 00
-5,2,341,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A7
+5,2,341,C8,3,0,0,00,167,Atlantis was a land with very advanced technology.,-1,2,00 A7
 5,2,344,C7,3,0,3,00,0,,-1,0,
 5,2,345,C0,3,0,0,01,0,,-1,1,01
 5,2,347,CC,3,0,0,00,0,,-1,2,00 00
-5,2,350,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A8
+5,2,350,C8,3,0,0,00,168,"But many, many years ago it sank into the sea in a terrible earthquake. Only a few survivors managed to escape.",-1,2,00 A8
 5,2,353,C7,3,0,3,00,0,,-1,0,
 5,2,354,C0,3,0,0,01,0,,-1,1,01
 5,2,356,CC,3,0,0,00,0,,-1,2,00 00
-5,2,359,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 A9
+5,2,359,C8,3,0,0,00,169,"The descendants of those survivors are now scattered around the globe, but a large group of them ended up settling in the port of Massawa.",-1,2,00 A9
 5,2,362,C7,3,0,3,00,0,,-1,0,
 5,2,363,C0,3,0,0,01,0,,-1,1,01
 5,2,365,CC,3,0,0,00,0,,-1,2,00 00
-5,2,368,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AA
+5,2,368,C8,3,0,0,00,170,"The Atlanteans feared that their knowledge, their secret technology, would fall into the wrong hands. They decided to keep it hidden, and started to live normal lives.",-1,2,00 AA
 5,2,371,C7,3,0,3,00,0,,-1,0,
 5,2,372,C0,3,0,0,01,0,,-1,1,01
 5,2,374,CC,3,0,0,00,0,,-1,2,00 00
-5,2,377,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AB
+5,2,377,C8,3,0,0,00,171,But the Turkish Empire has learned of the Atlantean's technology and is preparing to wage war on them.,-1,2,00 AB
 5,2,380,C7,3,0,3,00,0,,-1,0,
 5,2,381,C0,3,0,0,01,0,,-1,1,01
 5,2,383,CC,3,0,0,00,0,,-1,2,00 00
-5,2,386,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AC
+5,2,386,C8,3,0,0,00,172,"I don't know why, but they say that in order to defeat the Turks, they must unleash the power of Atlantis. To do that, they need Poseidon's Staff.",-1,2,00 AC
 5,2,389,C7,3,0,3,00,0,,-1,0,
 5,2,390,C0,3,0,0,02,0,,-1,1,02
 5,2,392,CC,3,0,0,00,0,,-1,2,00 04
-5,2,395,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AD
+5,2,395,C8,3,0,0,00,173,"Hmmm, sounds intriguing. And how can I turn down a request from the great house of Franco? Sure, I'll go look for your Staff.",-1,2,00 AD
 5,2,398,C7,3,0,3,00,0,,-1,0,
 5,2,399,C0,3,0,0,01,0,,-1,1,01
 5,2,401,CC,3,0,0,00,0,,-1,2,00 00
-5,2,404,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AE
+5,2,404,C8,3,0,0,00,174,"Thank you. I won't forget this. When you find it, do you think you could bring it to the port of Massawa?",-1,2,00 AE
 5,2,407,C7,3,0,3,00,0,,-1,0,
 5,2,408,2C,0,2,0,00,0,,-1,2,00 01
 5,2,411,F8,3,3,0,00,0,,-1,0,
@@ -1066,23 +1068,23 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,413,AD,2,2,1,00,458,,458,3,00 01 CA
 5,2,417,C0,3,0,0,01,0,,-1,1,01
 5,2,419,CC,3,0,0,00,0,,-1,2,00 26
-5,2,422,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 AF
+5,2,422,C8,3,0,0,00,175,"Say $n, are you sure we should have taken on this job? He is the Duke's son, but...",-1,2,00 AF
 5,2,425,C7,3,0,3,00,0,,-1,0,
 5,2,426,C0,3,0,0,01,0,,-1,1,01
 5,2,428,CC,3,0,0,00,0,,-1,2,00 26
-5,2,431,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B0
+5,2,431,C8,3,0,0,00,176,We don't even know where to start.,-1,2,00 B0
 5,2,434,C7,3,0,3,00,0,,-1,0,
 5,2,435,C0,3,0,0,02,0,,-1,1,02
 5,2,437,CC,3,0,0,00,0,,-1,2,00 04
-5,2,440,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B1
+5,2,440,C8,3,0,0,00,177,"Don't worry. Que sera, sera!",-1,2,00 B1
 5,2,443,C7,3,0,3,00,0,,-1,0,
 5,2,444,C0,3,0,0,01,0,,-1,1,01
 5,2,446,CC,3,0,0,00,0,,-1,2,00 26
-5,2,449,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B2
+5,2,449,C8,3,0,0,00,178,But those people are counting on you! Don't you feel any responsibility at all?,-1,2,00 B2
 5,2,452,C7,3,0,3,00,0,,-1,0,
 5,2,453,C0,3,0,0,02,0,,-1,1,02
 5,2,455,CC,3,0,0,00,0,,-1,2,00 04
-5,2,458,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B3
+5,2,458,C8,3,0,0,00,179,"Don't worry! As long as we start out on our way to Arabia, something will come up.",-1,2,00 B3
 5,2,461,C7,3,0,3,00,0,,-1,0,
 5,2,462,2C,0,2,0,00,0,,-1,2,00 00
 5,2,465,F0,3,3,0,00,0,,-1,0,
@@ -1099,18 +1101,18 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,494,00,0,0,0,6D,0,,-1,1,6D
 5,2,496,0A,0,0,2,10,0,,-1,1,10
 5,2,498,8C,2,0,0,0A,0,,175,4,0A 00 00 AF
-5,2,503,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,503,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,507,C0,3,0,0,01,0,,-1,1,01
 5,2,509,CC,3,0,0,00,0,,-1,2,00 06
-5,2,512,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B4
+5,2,512,C8,3,0,0,00,180,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 B4
 5,2,515,C7,3,0,3,00,0,,-1,0,
 5,2,516,C0,3,0,0,01,0,,-1,1,01
 5,2,518,CC,3,0,0,00,0,,-1,2,00 06
-5,2,521,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B5
+5,2,521,C8,3,0,0,00,181,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 B5
 5,2,524,C7,3,0,3,00,0,,-1,0,
 5,2,525,C0,3,0,0,01,0,,-1,1,01
 5,2,527,CC,3,0,0,00,0,,-1,2,00 06
-5,2,530,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B6
+5,2,530,C8,3,0,0,00,182,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,00 B6
 5,2,533,C7,3,0,3,00,0,,-1,0,
 5,2,534,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,2,539,05,0,0,1,01,0,,-1,1,01
@@ -1159,45 +1161,45 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,647,00,0,0,0,01,0,,-1,1,01
 5,2,649,1C,0,1,0,80,0,,-1,2,80 00
 5,2,652,10,0,1,0,01,0,,-1,2,01 1C
-5,2,655,EB,3,2,3,12,6,"Awww, you're a funny guy, there, matey. I know I owe you money, just give me a little more time. I'll pay you soon, I promise!",-1,3,12 00 06
+5,2,655,EB,3,2,3,12,6,,-1,3,12 00 06
 5,2,659,4C,1,0,0,12,0,,-1,1,12
 5,2,661,4B,1,0,3,80,4625,,-1,4,80 12 11 00
 5,2,666,CB,3,0,3,FE,188,,-1,5,FE 00 BC D0 13
-5,2,672,0C,0,0,0,12,1216,What medallion? Th..this is the medallion that saved my life. I gave it to the villagers as thanks for their hospitality.,-1,3,12 04 C0
+5,2,672,0C,0,0,0,12,1216,,-1,3,12 04 C0
 5,2,676,02,0,0,2,CC,0,,-1,1,CC
 5,2,678,00,0,0,0,04,0,,-1,1,04
-5,2,680,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B7
+5,2,680,C8,3,0,0,00,183,"Excuse me, but I was wondering if you've ever heard of Poseidon's Staff?",-1,2,00 B7
 5,2,683,C7,3,0,3,00,0,,-1,0,
 5,2,684,C0,3,0,0,00,0,,-1,1,00
-5,2,686,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B8
+5,2,686,C8,3,0,0,00,184,P..Poseidon's Staff?! Oh my goodness.,-1,2,00 B8
 5,2,689,C7,3,0,3,00,0,,-1,0,
 5,2,690,C0,3,0,0,00,0,,-1,1,00
-5,2,692,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 B9
+5,2,692,C8,3,0,0,00,185,The staff gives the holder incredible power. It changes a man's spirit into power.,-1,2,00 B9
 5,2,695,C7,3,0,3,00,0,,-1,0,
 5,2,696,C0,3,0,0,00,0,,-1,1,00
-5,2,698,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BA
+5,2,698,C8,3,0,0,00,186,"Evil men gain evil power, and good men gain good power. Long ago, men, fearing that the staff would fall into evil hands, hid the staff for safe-keeping.",-1,2,00 BA
 5,2,701,C7,3,0,3,00,0,,-1,0,
 5,2,702,C0,3,0,0,00,0,,-1,1,00
-5,2,704,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BB
+5,2,704,C8,3,0,0,00,187,"As time passed, the warnings of the elders were abandoned, and the staff was brought forth once again. The results were devastating, and the staff was lost again.",-1,2,00 BB
 5,2,707,C7,3,0,3,00,0,,-1,0,
 5,2,708,C0,3,0,0,00,0,,-1,1,00
-5,2,710,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BC
+5,2,710,C8,3,0,0,00,188,"That is the legend passed down over the ages. As you have heard, the staff was lost and remains so today. You're looking for this staff?",-1,2,00 BC
 5,2,713,C7,3,0,3,00,0,,-1,0,
 5,2,714,C0,3,0,0,02,0,,-1,1,02
 5,2,716,CC,3,0,0,00,0,,-1,2,00 04
-5,2,719,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BD
+5,2,719,C8,3,0,0,00,189,"I was asked by someone to find it, for the people of Massawa. So they can restore the power of Atlantis.",-1,2,00 BD
 5,2,722,C7,3,0,3,00,0,,-1,0,
 5,2,723,C0,3,0,0,00,0,,-1,1,00
-5,2,725,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BE
+5,2,725,C8,3,0,0,00,190,The restoration of the power of Atlantis... There's more to the legend.,-1,2,00 BE
 5,2,728,C7,3,0,3,00,0,,-1,0,
 5,2,729,C0,3,0,0,00,0,,-1,1,00
-5,2,731,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 BF
+5,2,731,C8,3,0,0,00,191,"When the people of Atlantis fear the power, and are in great need of help, the staff will appear again.",-1,2,00 BF
 5,2,734,C7,3,0,3,00,0,,-1,0,
 5,2,735,C0,3,0,0,00,0,,-1,1,00
-5,2,737,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C0
+5,2,737,C8,3,0,0,00,192,Go to the pub in $r19.,-1,2,00 C0
 5,2,740,C7,3,0,3,00,0,,-1,0,
 5,2,741,C0,3,0,0,00,0,,-1,1,00
-5,2,743,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C1
+5,2,743,C8,3,0,0,00,193,"If you tell them you heard about the staff from me, I'm sure they will tell you more.",-1,2,00 C1
 5,2,746,C7,3,0,3,00,0,,-1,0,
 5,2,747,2C,0,2,0,01,0,,-1,2,01 01
 5,2,750,F8,3,3,0,00,0,,-1,0,
@@ -1206,7 +1208,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,756,00,0,0,0,48,0,,-1,1,48
 5,2,758,02,0,0,2,92,0,,-1,1,92
 5,2,760,8F,2,0,3,00,20482,,658,4,00 50 02 92
-5,2,765,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,765,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,769,AD,2,2,1,02,314,,314,3,02 01 3A
 5,2,773,80,2,0,0,12,1,,314,4,12 00 01 3A
 5,2,778,FE,3,3,2,01,0,,505,2,01 F9
@@ -1214,96 +1216,96 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,786,4C,1,0,0,01,0,,-1,1,01
 5,2,788,07,0,0,3,EB,0,,-1,1,EB
 5,2,790,02,0,0,2,00,0,,-1,1,00
-5,2,792,C8,3,0,0,C0,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,C0 02
+5,2,792,C8,3,0,0,C0,49154,,-1,2,C0 02
 5,2,795,CC,3,0,0,00,0,,-1,2,00 04
-5,2,798,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C2
+5,2,798,C8,3,0,0,00,194,Excuse me. Have you ever heard of the legend of Poseidon's Staff?,-1,2,00 C2
 5,2,801,C7,3,0,3,00,0,,-1,0,
 5,2,802,C0,3,0,0,00,0,,-1,1,00
-5,2,804,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C3
+5,2,804,C8,3,0,0,00,195,"Ah, yes. There are many rumors about its fantastic history and special powers.",-1,2,00 C3
 5,2,807,C7,3,0,3,00,0,,-1,0,
 5,2,808,C0,3,0,0,02,0,,-1,1,02
 5,2,810,CC,3,0,0,00,0,,-1,2,00 04
-5,2,813,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C4
+5,2,813,C8,3,0,0,00,196,Where is it?,-1,2,00 C4
 5,2,816,C7,3,0,3,00,0,,-1,0,
 5,2,817,AD,2,2,1,00,362,,362,3,00 01 6A
 5,2,821,80,2,0,0,11,1,,362,4,11 00 01 6A
 5,2,826,FE,3,3,2,01,0,,378,2,01 7A
 5,2,829,82,2,0,2,01,513,,407,4,01 02 01 97
-5,2,834,AC,2,2,0,00,407,Uh-oh.,-1,3,00 01 97
-5,2,838,EB,3,2,3,10,3,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,10 00 03
+5,2,834,AC,2,2,0,00,407,,407,3,00 01 97
+5,2,838,EB,3,2,3,10,3,,-1,3,10 00 03
 5,2,842,4C,1,0,0,10,0,,-1,1,10
 5,2,844,12,0,1,2,D0,0,,-1,2,D0 13
-5,2,847,0C,0,0,0,10,1216,What medallion? Th..this is the medallion that saved my life. I gave it to the villagers as thanks for their hospitality.,-1,3,10 04 C0
+5,2,847,0C,0,0,0,10,1216,,-1,3,10 04 C0
 5,2,851,00,0,0,0,C8,0,,-1,1,C8
 5,2,853,00,0,0,0,C5,0,,-1,1,C5
 5,2,855,C7,3,0,3,00,0,,-1,0,
 5,2,856,C0,3,0,0,02,0,,-1,1,02
 5,2,858,CC,3,0,0,00,0,,-1,2,00 04
-5,2,861,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C6
+5,2,861,C8,3,0,0,00,198,Thanks. You've been a big help.,-1,2,00 C6
 5,2,864,C7,3,0,3,00,0,,-1,0,
 5,2,865,0F,0,0,3,11,1324,,-1,3,11 05 2C
 5,2,869,00,0,0,0,01,0,,-1,1,01
 5,2,871,FE,3,3,2,02,0,,658,2,02 92
 5,2,874,C0,3,0,0,00,0,,-1,1,00
-5,2,876,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C7
+5,2,876,C8,3,0,0,00,199,You said it yourself -  it's only a legend. It exists only in our minds.,-1,2,00 C7
 5,2,879,C7,3,0,3,00,0,,-1,0,
 5,2,880,AD,2,2,1,01,649,,649,3,01 02 89
 5,2,884,80,2,0,0,12,2,,649,4,12 00 02 89
 5,2,889,D0,3,1,0,13,3088,,-1,4,13 0C 10 04
 5,2,894,C0,3,0,0,02,0,,-1,1,02
 5,2,896,CC,3,0,0,00,0,,-1,2,00 04
-5,2,899,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C8
+5,2,899,C8,3,0,0,00,200,"Excuse me, but I was told by the fortune teller in the port of $r19 that someone here would tell me where I can find the staff.",-1,2,00 C8
 5,2,902,C7,3,0,3,00,0,,-1,0,
 5,2,903,C0,3,0,0,00,0,,-1,1,00
-5,2,905,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 C9
+5,2,905,C8,3,0,0,00,201,"...Oh, so you heard about it from my sister. The Atlanteans are in trouble, eh?",-1,2,00 C9
 5,2,908,C7,3,0,3,00,0,,-1,0,
 5,2,909,C0,3,0,0,02,0,,-1,1,02
 5,2,911,CC,3,0,0,00,0,,-1,2,00 04
-5,2,914,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CA
+5,2,914,C8,3,0,0,00,202,They need the staff to reunite their people and unlock their hidden power. I'm just looking for it as a favor to a friend.,-1,2,00 CA
 5,2,917,C7,3,0,3,00,0,,-1,0,
 5,2,918,C0,3,0,0,00,0,,-1,1,00
-5,2,920,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CB
+5,2,920,C8,3,0,0,00,203,A favor? For whom?,-1,2,00 CB
 5,2,923,C7,3,0,3,00,0,,-1,0,
 5,2,924,C0,3,0,0,02,0,,-1,1,02
 5,2,926,CC,3,0,0,00,0,,-1,2,00 04
-5,2,929,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CC
+5,2,929,C8,3,0,0,00,204,"I'm doing it for Joao, a Portuguese noble who's trying to help the descendants of Atlantis, the people of Massawa.",-1,2,00 CC
 5,2,932,C7,3,0,3,00,0,,-1,0,
 5,2,933,C0,3,0,0,00,0,,-1,1,00
-5,2,935,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CD
+5,2,935,C8,3,0,0,00,205,"Oh, I see. Well, if your friend is helping the people of Massawa, then I will trust you.",-1,2,00 CD
 5,2,938,C7,3,0,3,00,0,,-1,0,
 5,2,939,C0,3,0,0,00,0,,-1,1,00
-5,2,941,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CE
+5,2,941,C8,3,0,0,00,206,The legend that's been passed down in my family for generations is that our ancestor was saved by the Atlanteans after he was found drifting at sea.,-1,2,00 CE
 5,2,944,C7,3,0,3,00,0,,-1,0,
 5,2,945,C0,3,0,0,00,0,,-1,1,00
-5,2,947,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 CF
+5,2,947,C8,3,0,0,00,207,"The elders, knowing that only Atlanteans could use the staff and unlock its incredible power, had my ancestor hide it away.",-1,2,00 CF
 5,2,950,C7,3,0,3,00,0,,-1,0,
 5,2,951,C0,3,0,0,00,0,,-1,1,00
-5,2,953,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D0
+5,2,953,C8,3,0,0,00,208,"Ever since that time, my family has been the protectors of the map that shows where the staff is hidden. But we must now bring it forth.",-1,2,00 D0
 5,2,956,C7,3,0,3,00,0,,-1,0,
 5,2,957,C0,3,0,0,00,0,,-1,1,00
-5,2,959,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D1
+5,2,959,C8,3,0,0,00,209,"Please, I sincerely ask for your help. Take this map, find the staff, and lend the Atlanteans your strength.",-1,2,00 D1
 5,2,962,C7,3,0,3,00,0,,-1,0,
 5,2,963,C0,3,0,0,02,0,,-1,1,02
 5,2,965,CC,3,0,0,00,0,,-1,2,00 04
-5,2,968,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D2
+5,2,968,C8,3,0,0,00,210,"Alright. As long as I have the map, it'll be easy to find. You can leave it to me!",-1,2,00 D2
 5,2,971,C7,3,0,3,00,0,,-1,0,
 5,2,972,C0,3,0,0,00,0,,-1,1,00
-5,2,974,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D3
+5,2,974,C8,3,0,0,00,211,This is the map which shows where the staff is buried.,-1,2,00 D3
 5,2,977,C7,3,0,3,00,0,,-1,0,
-5,2,978,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,982,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,978,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,982,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,986,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,991,05,0,0,1,01,0,,-1,1,01
 5,2,993,02,0,0,2,8C,0,,-1,1,8C
 5,2,995,01,0,0,1,FF,0,,-1,1,FF
 5,2,997,02,0,0,2,72,0,,-1,1,72
-5,2,999,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
+5,2,999,0C,0,0,0,00,0,,-1,3,00 00 00
 5,2,1003,D0,3,1,0,01,4096,,-1,4,01 10 00 06
 5,2,1008,05,0,0,1,03,0,,-1,1,03
 5,2,1010,01,0,0,1,6D,0,,-1,1,6D
 5,2,1012,03,0,0,3,F0,0,,-1,1,F0
 5,2,1014,D0,3,1,0,04,4096,,-1,4,04 10 00 04
-5,2,1019,0C,0,0,0,05,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,05 00 00
+5,2,1019,0C,0,0,0,05,0,,-1,3,05 00 00
 5,2,1023,05,0,0,1,05,0,,-1,1,05
 5,2,1025,04,0,0,0,8C,0,,-1,1,8C
 5,2,1027,03,0,0,3,80,0,,-1,1,80
@@ -1314,7 +1316,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1041,01,0,0,1,FE,0,,-1,1,FE
 5,2,1043,02,0,0,2,18,0,,-1,1,18
 5,2,1045,D0,3,1,0,06,4096,,-1,4,06 10 00 06
-5,2,1050,0C,0,0,0,07,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,07 00 00
+5,2,1050,0C,0,0,0,07,0,,-1,3,07 00 00
 5,2,1054,05,0,0,1,07,0,,-1,1,07
 5,2,1056,06,0,0,2,6C,0,,-1,1,6C
 5,2,1058,07,0,0,3,20,0,,-1,1,20
@@ -1323,7 +1325,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1066,DC,3,1,0,08,4440,,-1,4,08 11 58 14
 5,2,1071,11,0,1,1,08,0,,-1,2,08 00
 5,2,1074,C0,3,0,0,00,0,,-1,1,00
-5,2,1076,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D4
+5,2,1076,C8,3,0,0,00,212,"Please..you must find it. I, my whole family, owe our lives to the Atlanteans.",-1,2,00 D4
 5,2,1079,C7,3,0,3,00,0,,-1,0,
 5,2,1080,2C,0,2,0,00,0,,-1,2,00 00
 5,2,1083,2C,0,2,0,01,0,,-1,2,01 00
@@ -1336,12 +1338,12 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1099,8F,2,0,3,00,4866,,640,4,00 13 02 80
 5,2,1104,FE,3,3,2,02,0,,524,2,02 0C
 5,2,1107,C0,3,0,0,00,0,,-1,1,00
-5,2,1109,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D5
+5,2,1109,C8,3,0,0,00,213,"Say, you're stowing quite a bit of luggage there. Why don't you come back after you've unloaded something.",-1,2,00 D5
 5,2,1112,C7,3,0,3,00,0,,-1,0,
 5,2,1113,2C,0,2,0,02,0,,-1,2,02 01
 5,2,1116,C0,3,0,0,02,0,,-1,1,02
 5,2,1118,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1121,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D6
+5,2,1121,C8,3,0,0,00,214,Thanks.,-1,2,00 D6
 5,2,1124,C7,3,0,3,00,0,,-1,0,
 5,2,1125,F2,3,3,2,00,0,,-1,0,
 5,2,1126,0F,0,0,3,00,1453,,-1,3,00 05 AD
@@ -1356,23 +1358,23 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1154,80,2,0,0,00,4098,,704,4,00 10 02 C0
 5,2,1159,C0,3,0,0,02,0,,-1,1,02
 5,2,1161,CC,3,0,0,00,0,,-1,2,00 26
-5,2,1164,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D8
+5,2,1164,C8,3,0,0,00,216,"Do you think the fortune teller in this town really knows about Poseidon's Staff? Well, let's go and see.",-1,2,00 D8
 5,2,1167,C7,3,0,3,00,0,,-1,0,
 5,2,1168,FE,3,3,2,02,0,,744,2,02 E8
 5,2,1171,8E,2,0,2,00,18434,,735,4,00 48 02 DF
 5,2,1176,8F,2,0,3,00,20482,,735,4,00 50 02 DF
 5,2,1181,C0,3,0,0,02,0,,-1,1,02
 5,2,1183,CC,3,0,0,00,0,,-1,2,00 26
-5,2,1186,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 D9
+5,2,1186,C8,3,0,0,00,217,There's bound to be somebody who knows about the legend of Poseidon's Staff in this port.,-1,2,00 D9
 5,2,1189,C7,3,0,3,00,0,,-1,0,
 5,2,1190,C0,3,0,0,02,0,,-1,1,02
 5,2,1192,CC,3,0,0,00,0,,-1,2,00 26
-5,2,1195,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DA
+5,2,1195,C8,3,0,0,00,218,Why don't we go to the pub and ask around?,-1,2,00 DA
 5,2,1198,C7,3,0,3,00,0,,-1,0,
 5,2,1199,FE,3,3,2,02,0,,744,2,02 E8
 5,2,1202,C0,3,0,0,01,0,,-1,1,01
 5,2,1204,CC,3,0,0,00,0,,-1,2,00 26
-5,2,1207,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DB
+5,2,1207,C8,3,0,0,00,219,"$n, let's get on our way to Arabia.",-1,2,00 DB
 5,2,1210,C7,3,0,3,00,0,,-1,0,
 5,2,1211,F2,3,3,2,00,0,,-1,0,
 5,2,1212,00,0,0,0,07,0,,-1,1,07
@@ -1391,18 +1393,18 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1251,00,0,0,0,6D,0,,-1,1,6D
 5,2,1253,0A,0,0,2,10,0,,-1,1,10
 5,2,1255,8C,2,0,0,0A,0,,187,4,0A 00 00 BB
-5,2,1260,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,1260,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,1264,C0,3,0,0,01,0,,-1,1,01
 5,2,1266,CC,3,0,0,00,0,,-1,2,00 06
-5,2,1269,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DC
+5,2,1269,C8,3,0,0,00,220,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 DC
 5,2,1272,C7,3,0,3,00,0,,-1,0,
 5,2,1273,C0,3,0,0,01,0,,-1,1,01
 5,2,1275,CC,3,0,0,00,0,,-1,2,00 06
-5,2,1278,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DD
+5,2,1278,C8,3,0,0,00,221,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 DD
 5,2,1281,C7,3,0,3,00,0,,-1,0,
 5,2,1282,C0,3,0,0,01,0,,-1,1,01
 5,2,1284,CC,3,0,0,00,0,,-1,2,00 06
-5,2,1287,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DE
+5,2,1287,C8,3,0,0,00,222,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,00 DE
 5,2,1290,C7,3,0,3,00,0,,-1,0,
 5,2,1291,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,2,1296,05,0,0,1,01,0,,-1,1,01
@@ -1447,8 +1449,8 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1395,02,0,0,2,10,0,,-1,1,10
 5,2,1397,00,0,0,0,01,0,,-1,1,01
 5,2,1399,F2,3,3,2,00,0,,-1,0,
-5,2,1400,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1404,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1400,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1404,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1408,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1413,05,0,0,1,01,0,,-1,1,01
 5,2,1415,02,0,0,2,8D,0,,-1,1,8D
@@ -1465,23 +1467,23 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1443,CB,3,0,3,00,28672,,-1,5,00 70 00 18 04
 5,2,1449,C0,3,0,0,02,0,,-1,1,02
 5,2,1451,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1454,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 DF
+5,2,1454,C8,3,0,0,00,223,"Joao, we've found the staff.",-1,2,00 DF
 5,2,1457,C7,3,0,3,00,0,,-1,0,
 5,2,1458,C0,3,0,0,02,0,,-1,1,02
 5,2,1460,CC,3,0,0,00,0,,-1,2,00 00
-5,2,1463,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E0
+5,2,1463,C8,3,0,0,00,224,"Really? I can't thank you enough. Ah, yes a reward. Is there anything you want? Just name it.",-1,2,00 E0
 5,2,1466,C7,3,0,3,00,0,,-1,0,
 5,2,1467,C0,3,0,0,02,0,,-1,1,02
 5,2,1469,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1472,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E1
+5,2,1472,C8,3,0,0,00,225,"Hmmm. Have you ever heard of the Land of Gold, El Dorado?",-1,2,00 E1
 5,2,1475,C7,3,0,3,00,0,,-1,0,
 5,2,1476,C0,3,0,0,02,0,,-1,1,02
 5,2,1478,CC,3,0,0,00,0,,-1,2,00 00
-5,2,1481,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E2
+5,2,1481,C8,3,0,0,00,226,"No, I've never heard of it, but if I learn anything, I'll let you know.",-1,2,00 E2
 5,2,1484,C7,3,0,3,00,0,,-1,0,
 5,2,1485,C0,3,0,0,02,0,,-1,1,02
 5,2,1487,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1490,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E3
+5,2,1490,C8,3,0,0,00,227,Thank you.,-1,2,00 E3
 5,2,1493,C7,3,0,3,00,0,,-1,0,
 5,2,1494,C4,3,0,0,00,0,,-1,0,
 5,2,1495,DC,3,1,0,00,260,,-1,4,00 01 04 00
@@ -1496,8 +1498,8 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1526,10,0,1,0,00,0,,-1,2,00 01
 5,2,1529,F1,3,3,1,00,0,,-1,0,
 5,2,1530,F2,3,3,2,00,0,,-1,0,
-5,2,1531,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1535,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1531,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1535,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1539,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1544,05,0,0,1,01,0,,-1,1,01
 5,2,1546,02,0,0,2,8D,0,,-1,1,8D
@@ -1509,23 +1511,23 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1558,8E,2,0,2,00,5121,,354,4,00 14 01 62
 5,2,1563,FE,3,3,2,01,0,,389,2,01 85
 5,2,1566,FE,3,3,2,01,0,,332,2,01 4C
-5,2,1569,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,1569,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,1573,C0,3,0,0,02,0,,-1,1,02
 5,2,1575,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1578,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E4
+5,2,1578,C8,3,0,0,00,228,"Say, do you know where I could find a guy named Joao?",-1,2,00 E4
 5,2,1581,C7,3,0,3,00,0,,-1,0,
 5,2,1582,C0,3,0,0,01,0,,-1,1,01
 5,2,1584,CC,3,0,0,00,0,,-1,2,00 5F
-5,2,1587,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E5
+5,2,1587,C8,3,0,0,00,229,"Master Joao is in the pub I think, but... who are you people?",-1,2,00 E5
 5,2,1590,C7,3,0,3,00,0,,-1,0,
 5,2,1591,C0,3,0,0,02,0,,-1,1,02
 5,2,1593,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1596,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E6
+5,2,1596,C8,3,0,0,00,230,"Sorry, but we're in a hurry. Later, old man.",-1,2,00 E6
 5,2,1599,C7,3,0,3,00,0,,-1,0,
 5,2,1600,F8,3,3,0,00,0,,-1,0,
 5,2,1601,F2,3,3,2,00,0,,-1,0,
-5,2,1602,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1606,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1602,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1606,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1610,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1615,05,0,0,1,01,0,,-1,1,01
 5,2,1617,02,0,0,2,8D,0,,-1,1,8D
@@ -1537,24 +1539,24 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1629,8E,2,0,2,00,5121,,425,4,00 14 01 A9
 5,2,1634,FE,3,3,2,01,0,,447,2,01 BF
 5,2,1637,FE,3,3,2,01,0,,403,2,01 93
-5,2,1640,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,1640,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,1644,C0,3,0,0,02,0,,-1,1,02
 5,2,1646,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1649,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E7
+5,2,1649,C8,3,0,0,00,231,"Say, do you happen to know a guy named Joao?",-1,2,00 E7
 5,2,1652,C7,3,0,3,00,0,,-1,0,
 5,2,1653,C0,3,0,0,00,0,,-1,1,00
-5,2,1655,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E8
+5,2,1655,C8,3,0,0,00,232,Joao is over in the pub.,-1,2,00 E8
 5,2,1658,C7,3,0,3,00,0,,-1,0,
 5,2,1659,F2,3,3,2,00,0,,-1,0,
 5,2,1660,0F,0,0,3,00,1408,,-1,3,00 05 80
 5,2,1664,00,0,0,0,10,0,,-1,1,10
 5,2,1666,02,0,0,2,17,0,,-1,1,17
-5,2,1668,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,2,1668,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,2,1672,C0,3,0,0,00,0,,-1,1,00
-5,2,1674,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 E9
+5,2,1674,C8,3,0,0,00,233,Did you find Poseidon's Staff?,-1,2,00 E9
 5,2,1677,C7,3,0,3,00,0,,-1,0,
-5,2,1678,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1682,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1678,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1682,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1686,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1691,05,0,0,1,01,0,,-1,1,01
 5,2,1693,02,0,0,2,8C,0,,-1,1,8C
@@ -1565,11 +1567,11 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1702,CB,3,0,3,00,28672,,-1,5,00 70 00 18 04
 5,2,1708,C0,3,0,0,02,0,,-1,1,02
 5,2,1710,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1713,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 EA
+5,2,1713,C8,3,0,0,00,234,We sure did. Here it is.,-1,2,00 EA
 5,2,1716,C7,3,0,3,00,0,,-1,0,
 5,2,1717,C4,3,0,0,00,0,,-1,0,
 5,2,1718,C0,3,0,0,00,0,,-1,1,00
-5,2,1720,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 EB
+5,2,1720,C8,3,0,0,00,235,"So, this is Poseidon's Staff?... Please take it to Massawa, and hurry!",-1,2,00 EB
 5,2,1723,C7,3,0,3,00,0,,-1,0,
 5,2,1724,FE,3,3,2,02,0,,535,2,02 17
 5,2,1727,4C,1,0,0,00,0,,-1,1,00
@@ -1578,7 +1580,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1733,8F,2,0,3,00,4866,,529,4,00 13 02 11
 5,2,1738,FE,3,3,2,01,0,,479,2,01 DF
 5,2,1741,C0,3,0,0,00,0,,-1,1,00
-5,2,1743,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 EC
+5,2,1743,C8,3,0,0,00,236,"You haven't found it yet? Please hurry, it's very important.",-1,2,00 EC
 5,2,1746,C7,3,0,3,00,0,,-1,0,
 5,2,1747,F2,3,3,2,00,0,,-1,0,
 5,2,1748,0F,0,0,3,00,1408,,-1,3,00 05 80
@@ -1586,10 +1588,10 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1755,6F,1,2,3,0C,0,,-1,2,0C 3F
 5,2,1758,00,0,0,0,01,0,,-1,1,01
 5,2,1760,C0,3,0,0,00,0,,-1,1,00
-5,2,1762,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 ED
+5,2,1762,C8,3,0,0,00,237,Have you found Poseidon's Staff yet?,-1,2,00 ED
 5,2,1765,C7,3,0,3,00,0,,-1,0,
-5,2,1766,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1770,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1766,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1770,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1774,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1779,05,0,0,1,01,0,,-1,1,01
 5,2,1781,02,0,0,2,8C,0,,-1,1,8C
@@ -1600,11 +1602,11 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1790,CB,3,0,3,00,28672,,-1,5,00 70 00 18 04
 5,2,1796,C0,3,0,0,02,0,,-1,1,02
 5,2,1798,CC,3,0,0,00,0,,-1,2,00 04
-5,2,1801,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 EE
+5,2,1801,C8,3,0,0,00,238,We sure did. Here.,-1,2,00 EE
 5,2,1804,C7,3,0,3,00,0,,-1,0,
 5,2,1805,C4,3,0,0,00,0,,-1,0,
 5,2,1806,C0,3,0,0,00,0,,-1,1,00
-5,2,1808,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 EF
+5,2,1808,C8,3,0,0,00,239,"So, this is Poseidon's Staff?... You must take it to Massawa, and hurry!",-1,2,00 EF
 5,2,1811,C7,3,0,3,00,0,,-1,0,
 5,2,1812,FE,3,3,2,02,0,,623,2,02 6F
 5,2,1815,4C,1,0,0,00,0,,-1,1,00
@@ -1613,11 +1615,11 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1821,8F,2,0,3,00,4866,,617,4,00 13 02 69
 5,2,1826,FE,3,3,2,02,0,,567,2,02 37
 5,2,1829,C0,3,0,0,00,0,,-1,1,00
-5,2,1831,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F0
+5,2,1831,C8,3,0,0,00,240,"You haven't found it yet? Please hurry, it's very important that you find it.",-1,2,00 F0
 5,2,1834,C7,3,0,3,00,0,,-1,0,
 5,2,1835,F2,3,3,2,00,0,,-1,0,
-5,2,1836,0C,0,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,00 00 00
-5,2,1840,0C,0,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,01 00 00
+5,2,1836,0C,0,0,0,00,0,,-1,3,00 00 00
+5,2,1840,0C,0,0,0,01,0,,-1,3,01 00 00
 5,2,1844,D0,3,1,0,02,1536,,-1,4,02 06 00 3F
 5,2,1849,05,0,0,1,01,0,,-1,1,01
 5,2,1851,02,0,0,2,8D,0,,-1,1,8D
@@ -1631,7 +1633,7 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,2,1871,FE,3,3,2,02,0,,637,2,02 7D
 5,2,1874,C0,3,0,0,01,0,,-1,1,01
 5,2,1876,CC,3,0,0,00,0,,-1,2,00 26
-5,2,1879,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F1
+5,2,1879,C8,3,0,0,00,241,Let's take the staff to Joao in Massawa. Hoist those sails!,-1,2,00 F1
 5,2,1882,C7,3,0,3,00,0,,-1,0,
 5,2,1883,F2,3,3,2,00,0,,-1,0,
 5,3,0,00,0,0,0,0A,0,,-1,1,0A
@@ -1649,26 +1651,26 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,29,00,0,0,0,6D,0,,-1,1,6D
 5,3,31,0A,0,0,2,10,0,,-1,1,10
 5,3,33,8C,2,0,0,0A,0,,185,4,0A 00 00 B9
-5,3,38,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,3,38,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,3,42,C0,3,0,0,01,0,,-1,1,01
 5,3,44,CC,3,0,0,00,0,,-1,2,00 06
-5,3,47,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F2
+5,3,47,C8,3,0,0,00,242,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,00 F2
 5,3,50,C7,3,0,3,00,0,,-1,0,
 5,3,51,C0,3,0,0,02,0,,-1,1,02
 5,3,53,CC,3,0,0,00,0,,-1,2,00 04
-5,3,56,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F3
+5,3,56,C8,3,0,0,00,243,"Aye, it's true.",-1,2,00 F3
 5,3,59,C7,3,0,3,00,0,,-1,0,
 5,3,60,C0,3,0,0,01,0,,-1,1,01
 5,3,62,CC,3,0,0,00,0,,-1,2,00 06
-5,3,65,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F4
+5,3,65,C8,3,0,0,00,244,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,00 F4
 5,3,68,C7,3,0,3,00,0,,-1,0,
 5,3,69,C0,3,0,0,01,0,,-1,1,01
 5,3,71,CC,3,0,0,00,0,,-1,2,00 06
-5,3,74,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F5
+5,3,74,C8,3,0,0,00,245,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,00 F5
 5,3,77,C7,3,0,3,00,0,,-1,0,
 5,3,78,C0,3,0,0,02,0,,-1,1,02
 5,3,80,CC,3,0,0,00,0,,-1,2,00 04
-5,3,83,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F6
+5,3,83,C8,3,0,0,00,246,Where the blazes is the fine print to get us out of this contract?!,-1,2,00 F6
 5,3,86,C7,3,0,3,00,0,,-1,0,
 5,3,87,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,3,92,05,0,0,1,01,0,,-1,1,01
@@ -1721,39 +1723,39 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,211,82,2,0,2,01,513,,288,4,01 02 01 20
 5,3,216,C0,3,0,0,01,0,,-1,1,01
 5,3,218,CC,3,0,0,00,0,,-1,2,00 05
-5,3,221,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F7
+5,3,221,C8,3,0,0,00,247,"Are you $n, the adventurer?",-1,2,00 F7
 5,3,224,C7,3,0,3,00,0,,-1,0,
 5,3,225,C0,3,0,0,02,0,,-1,1,02
 5,3,227,CC,3,0,0,00,0,,-1,2,00 04
-5,3,230,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F8
+5,3,230,C8,3,0,0,00,248,Who are you?,-1,2,00 F8
 5,3,233,C7,3,0,3,00,0,,-1,0,
 5,3,234,C0,3,0,0,01,0,,-1,1,01
 5,3,236,CC,3,0,0,00,0,,-1,2,00 05
-5,3,239,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 F9
+5,3,239,C8,3,0,0,00,249,"I'm Ali Vezas, a merchant. I was sent by Joao to find you.",-1,2,00 F9
 5,3,242,C7,3,0,3,00,0,,-1,0,
 5,3,243,C0,3,0,0,02,0,,-1,1,02
 5,3,245,CC,3,0,0,00,0,,-1,2,00 04
-5,3,248,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FA
+5,3,248,C8,3,0,0,00,250,By Joao?,-1,2,00 FA
 5,3,251,C7,3,0,3,00,0,,-1,0,
 5,3,252,C0,3,0,0,01,0,,-1,1,01
 5,3,254,CC,3,0,0,00,0,,-1,2,00 05
-5,3,257,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FB
+5,3,257,C8,3,0,0,00,251,"Right. I'm doing him a favor. Trading favors, trading goods, it's all business to me! So I have a message for you.",-1,2,00 FB
 5,3,260,C7,3,0,3,00,0,,-1,0,
 5,3,261,C0,3,0,0,01,0,,-1,1,01
 5,3,263,CC,3,0,0,00,0,,-1,2,00 05
-5,3,266,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FC
+5,3,266,C8,3,0,0,00,252,"'It's not El Dorado, but around the coordinates 35@N 135@E, there is a country called Zipangu, the Golden Country.'",-1,2,00 FC
 5,3,269,C7,3,0,3,00,0,,-1,0,
 5,3,270,C0,3,0,0,01,0,,-1,1,01
 5,3,272,CC,3,0,0,00,0,,-1,2,00 05
-5,3,275,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FD
+5,3,275,C8,3,0,0,00,253,That's all. Gotta go!,-1,2,00 FD
 5,3,278,C7,3,0,3,00,0,,-1,0,
 5,3,279,C0,3,0,0,01,0,,-1,1,01
 5,3,281,CC,3,0,0,00,0,,-1,2,00 26
-5,3,284,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FE
+5,3,284,C8,3,0,0,00,254,"What do you think, $n? Should we go to Zipangu?",-1,2,00 FE
 5,3,287,C7,3,0,3,00,0,,-1,0,
 5,3,288,C0,3,0,0,02,0,,-1,1,02
 5,3,290,CC,3,0,0,00,0,,-1,2,00 04
-5,3,293,C8,3,0,0,00,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,00 FF
+5,3,293,C8,3,0,0,00,255,Sounds pretty interesting. Let's go.,-1,2,00 FF
 5,3,296,C7,3,0,3,00,0,,-1,0,
 5,3,297,F0,3,3,0,00,0,,-1,0,
 5,3,298,F2,3,3,2,00,0,,-1,0,
@@ -1767,18 +1769,18 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,318,00,0,0,0,6D,0,,-1,1,6D
 5,3,320,0A,0,0,2,10,0,,-1,1,10
 5,3,322,8C,2,0,0,0A,0,,167,4,0A 00 00 A7
-5,3,327,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,3,327,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,3,331,C0,3,0,0,01,0,,-1,1,01
 5,3,333,CC,3,0,0,00,0,,-1,2,00 06
-5,3,336,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 00
+5,3,336,C8,3,0,0,01,256,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,01 00
 5,3,339,C7,3,0,3,00,0,,-1,0,
 5,3,340,C0,3,0,0,01,0,,-1,1,01
 5,3,342,CC,3,0,0,00,0,,-1,2,00 06
-5,3,345,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 01
+5,3,345,C8,3,0,0,01,257,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,01 01
 5,3,348,C7,3,0,3,00,0,,-1,0,
 5,3,349,C0,3,0,0,01,0,,-1,1,01
 5,3,351,CC,3,0,0,00,0,,-1,2,00 06
-5,3,354,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 02
+5,3,354,C8,3,0,0,01,258,Please don't ever do this again. We would lose all faith in you.,-1,2,01 02
 5,3,357,C7,3,0,3,00,0,,-1,0,
 5,3,358,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,3,363,05,0,0,1,01,0,,-1,1,01
@@ -1828,15 +1830,15 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,473,00,0,0,0,B8,0,,-1,1,B8
 5,3,475,8D,2,0,1,00,25344,,184,4,00 63 00 B8
 5,3,480,FE,3,3,2,01,0,,368,2,01 70
-5,3,483,AC,2,2,0,00,229,"Actually, I do have one more thing I require of you.",-1,3,00 00 E5
-5,3,487,AC,2,2,0,01,229,"Actually, I do have one more thing I require of you.",-1,3,01 00 E5
+5,3,483,AC,2,2,0,00,229,,229,3,00 00 E5
+5,3,487,AC,2,2,0,01,229,,229,3,01 00 E5
 5,3,491,C0,3,0,0,01,0,,-1,1,01
 5,3,493,CC,3,0,0,00,0,,-1,2,00 26
-5,3,496,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 03
+5,3,496,C8,3,0,0,01,259,"Say $n, this is Zipangu, but it sure doesn't look like the golden country of El Dorado.",-1,2,01 03
 5,3,499,C7,3,0,3,00,0,,-1,0,
 5,3,500,C0,3,0,0,02,0,,-1,1,02
 5,3,502,CC,3,0,0,00,0,,-1,2,00 04
-5,3,505,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 04
+5,3,505,C8,3,0,0,01,260,Let's look around some more.,-1,2,01 04
 5,3,508,C7,3,0,3,00,0,,-1,0,
 5,3,509,8C,2,0,0,00,25088,,218,4,00 62 00 DA
 5,3,514,2C,0,2,0,00,0,,-1,2,00 01
@@ -1851,49 +1853,49 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,549,FE,3,3,2,01,0,,368,2,01 70
 5,3,552,C0,3,0,0,01,0,,-1,1,01
 5,3,554,CC,3,0,0,00,0,,-1,2,00 26
-5,3,557,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 05
+5,3,557,C8,3,0,0,01,261,"Say $n, this is Zipangu, but it's sure not the golden country of El Dorado.",-1,2,01 05
 5,3,560,C7,3,0,3,00,0,,-1,0,
 5,3,561,C0,3,0,0,02,0,,-1,1,02
 5,3,563,CC,3,0,0,00,0,,-1,2,00 04
-5,3,566,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 06
+5,3,566,C8,3,0,0,01,262,Where in the world is El Dorado anyway?,-1,2,01 06
 5,3,569,C7,3,0,3,00,0,,-1,0,
 5,3,570,C0,3,0,0,01,0,,-1,1,01
 5,3,572,CC,3,0,0,00,0,,-1,2,00 03
-5,3,575,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 07
+5,3,575,C8,3,0,0,01,263,Are you fellows looking for a place called El Dorado?,-1,2,01 07
 5,3,578,C7,3,0,3,00,0,,-1,0,
 5,3,579,C0,3,0,0,02,0,,-1,1,02
 5,3,581,CC,3,0,0,00,0,,-1,2,00 04
-5,3,584,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 08
+5,3,584,C8,3,0,0,01,264,Who're you?,-1,2,01 08
 5,3,587,C7,3,0,3,00,0,,-1,0,
 5,3,588,C0,3,0,0,01,0,,-1,1,01
 5,3,590,CC,3,0,0,00,0,,-1,2,00 03
-5,3,593,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 09
+5,3,593,C8,3,0,0,01,265,My name is Ernst. I've been traveling the globe in order to make an accurate world map.,-1,2,01 09
 5,3,596,C7,3,0,3,00,0,,-1,0,
 5,3,597,C0,3,0,0,02,0,,-1,1,02
 5,3,599,CC,3,0,0,00,0,,-1,2,00 04
-5,3,602,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0A
+5,3,602,C8,3,0,0,01,266,"Well then, do you know where El Dorado is?",-1,2,01 0A
 5,3,605,C7,3,0,3,00,0,,-1,0,
 5,3,606,C0,3,0,0,01,0,,-1,1,01
 5,3,608,CC,3,0,0,00,0,,-1,2,00 03
-5,3,611,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0B
+5,3,611,C8,3,0,0,01,267,"No, I've never heard of it. I can't tell just by the name. (Sigh) I guess the sooner I finish this map the better.",-1,2,01 0B
 5,3,614,C7,3,0,3,00,0,,-1,0,
 5,3,615,C0,3,0,0,02,0,,-1,1,02
 5,3,617,CC,3,0,0,00,0,,-1,2,00 04
-5,3,620,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0C
+5,3,620,C8,3,0,0,01,268,"Hmmm. Well, it's probably a place that not too many people have been to.",-1,2,01 0C
 5,3,623,C7,3,0,3,00,0,,-1,0,
 5,3,624,C0,3,0,0,01,0,,-1,1,01
 5,3,626,CC,3,0,0,00,0,,-1,2,00 03
-5,3,629,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0D
+5,3,629,C8,3,0,0,01,269,Then I think your best bet would be the South American Continent.,-1,2,01 0D
 5,3,632,C7,3,0,3,00,0,,-1,0,
 5,3,633,C0,3,0,0,01,0,,-1,1,01
 5,3,635,CC,3,0,0,00,0,,-1,2,00 03
-5,3,638,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0E
+5,3,638,C8,3,0,0,01,270,"Try around the equator, somewhere between 50 and 70 degrees west.",-1,2,01 0E
 5,3,641,C7,3,0,3,00,0,,-1,0,
 5,3,642,C0,3,0,0,02,0,,-1,1,02
 5,3,644,CC,3,0,0,00,0,,-1,2,00 04
-5,3,647,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 0F
+5,3,647,C8,3,0,0,01,271,Thanks. We might as well go and check it out.,-1,2,01 0F
 5,3,650,C7,3,0,3,00,0,,-1,0,
-5,3,651,EB,3,2,3,10,15,"Camillo, it's great to see you! When did you get back? I know this is sudden, but I have a favor...",-1,3,10 00 0F
+5,3,651,EB,3,2,3,10,15,,-1,3,10 00 0F
 5,3,655,4C,1,0,0,10,0,,-1,1,10
 5,3,657,2A,0,2,2,8C,0,,-1,1,8C
 5,3,659,10,0,1,0,2E,0,,-1,2,2E 01
@@ -1915,18 +1917,18 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,707,00,0,0,0,6D,0,,-1,1,6D
 5,3,709,0A,0,0,2,10,0,,-1,1,10
 5,3,711,8C,2,0,0,0A,0,,187,4,0A 00 00 BB
-5,3,716,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,3,716,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,3,720,C0,3,0,0,01,0,,-1,1,01
 5,3,722,CC,3,0,0,00,0,,-1,2,00 06
-5,3,725,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 10
+5,3,725,C8,3,0,0,01,272,"Master $n, is it true that you hold other contracts besides that with the Duchess?",-1,2,01 10
 5,3,728,C7,3,0,3,00,0,,-1,0,
 5,3,729,C0,3,0,0,01,0,,-1,1,01
 5,3,731,CC,3,0,0,00,0,,-1,2,00 06
-5,3,734,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 11
+5,3,734,C8,3,0,0,01,273,Well then what do you plan to do about your deal with the Duchess? I'm afraid I need you to renew your contract with us.,-1,2,01 11
 5,3,737,C7,3,0,3,00,0,,-1,0,
 5,3,738,C0,3,0,0,01,0,,-1,1,01
 5,3,740,CC,3,0,0,00,0,,-1,2,00 06
-5,3,743,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 12
+5,3,743,C8,3,0,0,01,274,"Please don't ever do this again. If you do, we will lose all faith in you.",-1,2,01 12
 5,3,746,C7,3,0,3,00,0,,-1,0,
 5,3,747,DC,3,1,0,00,1024,,-1,4,00 04 00 16
 5,3,752,05,0,0,1,01,0,,-1,1,01
@@ -1978,262 +1980,262 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,869,8F,2,0,3,00,14339,,792,4,00 38 03 18
 5,3,874,C0,3,0,0,01,0,,-1,1,01
 5,3,876,CC,3,0,0,00,0,,-1,2,00 26
-5,3,879,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 13
+5,3,879,C8,3,0,0,01,275,"Well, $n, I guess we're in South America now! But it's so big, I don't know how we're going to find El Dorado.",-1,2,01 13
 5,3,882,C7,3,0,3,00,0,,-1,0,
 5,3,883,82,2,0,2,00,4099,,774,4,00 10 03 06
 5,3,888,C0,3,0,0,02,0,,-1,1,02
 5,3,890,CC,3,0,0,00,0,,-1,2,00 04
-5,3,893,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 14
+5,3,893,C8,3,0,0,01,276,"Sounds pretty tough, eh? Oh! Camillo, look! That guy looks hurt!",-1,2,01 14
 5,3,896,C7,3,0,3,00,0,,-1,0,
 5,3,897,C0,3,0,0,01,0,,-1,1,01
 5,3,899,CC,3,0,0,00,0,,-1,2,00 26
-5,3,902,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 15
+5,3,902,C8,3,0,0,01,277,"You're right! Come on, let's go help him.",-1,2,01 15
 5,3,905,C7,3,0,3,00,0,,-1,0,
 5,3,906,C4,3,0,0,00,0,,-1,0,
 5,3,907,C0,3,0,0,03,0,,-1,1,03
 5,3,909,CB,3,0,3,00,28672,,-1,5,00 70 00 18 03
 5,3,915,C0,3,0,0,02,0,,-1,1,02
 5,3,917,CC,3,0,0,00,0,,-1,2,00 04
-5,3,920,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 16
+5,3,920,C8,3,0,0,01,278,"He's still breathing. Hey, wake up!",-1,2,01 16
 5,3,923,C7,3,0,3,00,0,,-1,0,
 5,3,924,C0,3,0,0,02,0,,-1,1,02
 5,3,926,CC,3,0,0,00,0,,-1,2,00 16
-5,3,929,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 17
+5,3,929,C8,3,0,0,01,279,Huh? Where am I? What happened to me?,-1,2,01 17
 5,3,932,C7,3,0,3,00,0,,-1,0,
 5,3,933,C0,3,0,0,02,0,,-1,1,02
 5,3,935,CC,3,0,0,00,0,,-1,2,00 04
-5,3,938,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 18
+5,3,938,C8,3,0,0,01,280,"This is the port of $r01. You must have washed up on shore, and then stumbled in here. Do you remember anything?",-1,2,01 18
 5,3,941,C7,3,0,3,00,0,,-1,0,
 5,3,942,C0,3,0,0,02,0,,-1,1,02
 5,3,944,CC,3,0,0,00,0,,-1,2,00 16
-5,3,947,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 19
+5,3,947,C8,3,0,0,01,281,Thank you for helping me. I owe you a great debt.,-1,2,01 19
 5,3,950,C7,3,0,3,00,0,,-1,0,
 5,3,951,C0,3,0,0,02,0,,-1,1,02
 5,3,953,CC,3,0,0,00,0,,-1,2,00 04
-5,3,956,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1A
+5,3,956,C8,3,0,0,01,282,"What happened? By the way, I'm an adventurer, $n $s's the name.",-1,2,01 1A
 5,3,959,C7,3,0,3,00,0,,-1,0,
 5,3,960,C4,3,0,0,00,0,,-1,0,
 5,3,961,C0,3,0,0,01,0,,-1,1,01
 5,3,963,CC,3,0,0,00,0,,-1,2,00 16
-5,3,966,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1B
+5,3,966,C8,3,0,0,01,283,"$n, huh? I am.. was.. an adventurer myself, Raul Franco of Portugal.",-1,2,01 1B
 5,3,969,C7,3,0,3,00,0,,-1,0,
 5,3,970,C0,3,0,0,02,0,,-1,1,02
 5,3,972,CC,3,0,0,00,0,,-1,2,00 04
-5,3,975,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1C
+5,3,975,C8,3,0,0,01,284,Franco?! Any relationship to Duke Franco?,-1,2,01 1C
 5,3,978,C7,3,0,3,00,0,,-1,0,
 5,3,979,C0,3,0,0,01,0,,-1,1,01
 5,3,981,CC,3,0,0,00,0,,-1,2,00 16
-5,3,984,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1D
+5,3,984,C8,3,0,0,01,285,Duke?,-1,2,01 1D
 5,3,987,C7,3,0,3,00,0,,-1,0,
 5,3,988,C0,3,0,0,02,0,,-1,1,02
 5,3,990,CC,3,0,0,00,0,,-1,2,00 04
-5,3,993,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1E
+5,3,993,C8,3,0,0,01,286,"Yes, The Duchess Franco is sponsoring my travels.",-1,2,01 1E
 5,3,996,C7,3,0,3,00,0,,-1,0,
 5,3,997,C0,3,0,0,01,0,,-1,1,01
 5,3,999,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1002,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 1F
+5,3,1002,C8,3,0,0,01,287,"My ancestors were nobles, but in my generation we were just poor merchants. Aye, that was a long time ago!",-1,2,01 1F
 5,3,1005,C7,3,0,3,00,0,,-1,0,
 5,3,1006,C0,3,0,0,01,0,,-1,1,01
 5,3,1008,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1011,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 20
+5,3,1011,C8,3,0,0,01,288,I've been a prisoner for the past 10 or 15 years.,-1,2,01 20
 5,3,1014,C7,3,0,3,00,0,,-1,0,
 5,3,1015,C0,3,0,0,02,0,,-1,1,02
 5,3,1017,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1020,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 21
+5,3,1020,C8,3,0,0,01,289,Prison? Would you mind telling us what happened? I'm sure we can help you.,-1,2,01 21
 5,3,1023,C7,3,0,3,00,0,,-1,0,
 5,3,1024,C0,3,0,0,01,0,,-1,1,01
 5,3,1026,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1029,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 22
+5,3,1029,C8,3,0,0,01,290,It was over 20 years ago... my ship was destroyed in a storm. Somehow I made it ashore and found my way to a village.,-1,2,01 22
 5,3,1032,C7,3,0,3,00,0,,-1,0,
 5,3,1033,C0,3,0,0,01,0,,-1,1,01
 5,3,1035,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1038,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 23
+5,3,1038,C8,3,0,0,01,291,"For several years, I lived in that village, enjoying peaceful days, waiting for a ship to sail by and take me home.",-1,2,01 23
 5,3,1041,C7,3,0,3,00,0,,-1,0,
 5,3,1042,C0,3,0,0,01,0,,-1,1,01
 5,3,1044,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1047,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 24
+5,3,1047,C8,3,0,0,01,292,"But one day, an army invaded, so I ran deep, deep into the heart of the mainland.",-1,2,01 24
 5,3,1050,C7,3,0,3,00,0,,-1,0,
 5,3,1051,C0,3,0,0,01,0,,-1,1,01
 5,3,1053,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1056,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 25
+5,3,1056,C8,3,0,0,01,293,"Suddenly, before my eyes, a wondrous sight appeared. Aye, it was amazing...",-1,2,01 25
 5,3,1059,C7,3,0,3,00,0,,-1,0,
 5,3,1060,C0,3,0,0,02,0,,-1,1,02
 5,3,1062,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1065,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 26
+5,3,1065,C8,3,0,0,01,294,"Raul, what was it? What did you see?",-1,2,01 26
 5,3,1068,C7,3,0,3,00,0,,-1,0,
 5,3,1069,C0,3,0,0,01,0,,-1,1,01
 5,3,1071,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1074,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 27
+5,3,1074,C8,3,0,0,01,295,"The legendary city, in the Land of Gold, El Dorado.",-1,2,01 27
 5,3,1077,C7,3,0,3,00,0,,-1,0,
 5,3,1078,C0,3,0,0,02,0,,-1,1,02
 5,3,1080,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1083,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 28
+5,3,1083,C8,3,0,0,01,296,What?! You mean you found El Dorado?!,-1,2,01 28
 5,3,1086,C7,3,0,3,00,0,,-1,0,
 5,3,1087,C0,3,0,0,01,0,,-1,1,01
 5,3,1089,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1092,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 29
+5,3,1092,C8,3,0,0,01,297,"Aye, that was El Dorado alright, so bright and beautiful...",-1,2,01 29
 5,3,1095,C7,3,0,3,00,0,,-1,0,
 5,3,1096,C0,3,0,0,01,0,,-1,1,01
 5,3,1098,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1101,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2A
+5,3,1101,C8,3,0,0,01,298,You wouldn't believe how shiny and bright it was. Everything was made of gold. It hurt my eyes just to look at it!,-1,2,01 2A
 5,3,1104,C7,3,0,3,00,0,,-1,0,
 5,3,1105,C0,3,0,0,01,0,,-1,1,01
 5,3,1107,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1110,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2B
+5,3,1110,C8,3,0,0,01,299,I took several trinkets and left El Dorado.,-1,2,01 2B
 5,3,1113,C7,3,0,3,00,0,,-1,0,
 5,3,1114,C0,3,0,0,01,0,,-1,1,01
 5,3,1116,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1119,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2C
+5,3,1119,C8,3,0,0,01,300,"I continued walking into the heart of the mainland, and eventually emerged on the other side, at another village.",-1,2,01 2C
 5,3,1122,C7,3,0,3,00,0,,-1,0,
 5,3,1123,C0,3,0,0,01,0,,-1,1,01
 5,3,1125,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1128,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2D
+5,3,1128,C8,3,0,0,01,301,"I must have spent years there, waiting for a ship from Portugal to come by.",-1,2,01 2D
 5,3,1131,C7,3,0,3,00,0,,-1,0,
 5,3,1132,C0,3,0,0,01,0,,-1,1,01
 5,3,1134,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1137,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2E
+5,3,1137,C8,3,0,0,01,302,"One day, I heard that some Portuguese were building a town nearby, so I went to have a look.",-1,2,01 2E
 5,3,1140,C7,3,0,3,00,0,,-1,0,
 5,3,1141,C0,3,0,0,02,0,,-1,1,02
 5,3,1143,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1146,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 2F
+5,3,1146,C8,3,0,0,01,303,"Raul, have you ever seen this medallion before?",-1,2,01 2F
 5,3,1149,C7,3,0,3,00,0,,-1,0,
 5,3,1150,C0,3,0,0,01,0,,-1,1,01
 5,3,1152,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1155,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 30
+5,3,1155,C8,3,0,0,01,304,What medallion? Th..this is the medallion that saved my life. I gave it to the villagers as thanks for their hospitality.,-1,2,01 30
 5,3,1158,C7,3,0,3,00,0,,-1,0,
 5,3,1159,C0,3,0,0,02,0,,-1,1,02
 5,3,1161,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1164,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 31
+5,3,1164,C8,3,0,0,01,305,"Hmmm, I thought it was just a yarn, but I found what the pirates that attacked your village had hidden.",-1,2,01 31
 5,3,1167,C7,3,0,3,00,0,,-1,0,
 5,3,1168,C0,3,0,0,02,0,,-1,1,02
 5,3,1170,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1173,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 32
+5,3,1173,C8,3,0,0,01,306,"I believed that El Dorado really exists, and came here to search for it.",-1,2,01 32
 5,3,1176,C7,3,0,3,00,0,,-1,0,
 5,3,1177,C0,3,0,0,01,0,,-1,1,01
 5,3,1179,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1182,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 33
+5,3,1182,C8,3,0,0,01,307,"This medallion has been around the world and yet again saves my life. Ach, the winds of fate are a strange thing, my lad.",-1,2,01 33
 5,3,1185,C7,3,0,3,00,0,,-1,0,
 5,3,1186,C0,3,0,0,01,0,,-1,1,01
 5,3,1188,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1191,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 34
+5,3,1191,C8,3,0,0,01,308,"But where was I? Oh yes, I went to go see the Portuguese town.",-1,2,01 34
 5,3,1194,C7,3,0,3,00,0,,-1,0,
 5,3,1195,C0,3,0,0,01,0,,-1,1,01
 5,3,1197,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1200,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 35
+5,3,1200,C8,3,0,0,01,309,"As soon as I reached the town, I was arrested and thrown into prison.",-1,2,01 35
 5,3,1203,C7,3,0,3,00,0,,-1,0,
 5,3,1204,C0,3,0,0,01,0,,-1,1,01
 5,3,1206,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1209,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 36
+5,3,1209,C8,3,0,0,01,310,"I found out later, it was the army that had attacked my village before.",-1,2,01 36
 5,3,1212,C7,3,0,3,00,0,,-1,0,
 5,3,1213,C0,3,0,0,01,0,,-1,1,01
 5,3,1215,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1218,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 37
+5,3,1218,C8,3,0,0,01,311,"They are Portuguese, but they have betrayed their king, in order to try for world domination.",-1,2,01 37
 5,3,1221,C7,3,0,3,00,0,,-1,0,
 5,3,1222,C0,3,0,0,01,0,,-1,1,01
 5,3,1224,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1227,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 38
+5,3,1227,C8,3,0,0,01,312,"I spent many long years in that prison. But several days ago, suddenly the camp was buzzing with activity.",-1,2,01 38
 5,3,1230,C7,3,0,3,00,0,,-1,0,
 5,3,1231,C0,3,0,0,01,0,,-1,1,01
 5,3,1233,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1236,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 39
+5,3,1236,C8,3,0,0,01,313,"I don't know what caused the commotion, but I saw my chance and escaped.",-1,2,01 39
 5,3,1239,C7,3,0,3,00,0,,-1,0,
 5,3,1240,C0,3,0,0,02,0,,-1,1,02
 5,3,1242,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1245,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3A
+5,3,1245,C8,3,0,0,01,314,You were lucky to get away safely.,-1,2,01 3A
 5,3,1248,C7,3,0,3,00,0,,-1,0,
 5,3,1249,C0,3,0,0,01,0,,-1,1,01
 5,3,1251,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1254,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3B
+5,3,1254,C8,3,0,0,01,315,"Don't I know it! Now, all I want is to go home to Lisbon. Every day in prison, all I thought about was Lisbon.",-1,2,01 3B
 5,3,1257,C7,3,0,3,00,0,,-1,0,
 5,3,1258,C0,3,0,0,01,0,,-1,1,01
 5,3,1260,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1263,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3C
+5,3,1263,C8,3,0,0,01,316,"Ah, the beautiful port of Lisbon. My first mate Rocco.",-1,2,01 3C
 5,3,1266,C7,3,0,3,00,0,,-1,0,
 5,3,1267,C0,3,0,0,02,0,,-1,1,02
 5,3,1269,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1272,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3D
+5,3,1272,C8,3,0,0,01,317,Rocco?,-1,2,01 3D
 5,3,1275,C7,3,0,3,00,0,,-1,0,
 5,3,1276,C0,3,0,0,01,0,,-1,1,01
 5,3,1278,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1281,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3E
+5,3,1281,C8,3,0,0,01,318,"And the son I left behind, Leon.",-1,2,01 3E
 5,3,1284,C7,3,0,3,00,0,,-1,0,
 5,3,1285,C0,3,0,0,02,0,,-1,1,02
 5,3,1287,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1290,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 3F
+5,3,1290,C8,3,0,0,01,319,Wai..Wait a minute! Your son's name is Leon?!,-1,2,01 3F
 5,3,1293,C7,3,0,3,00,0,,-1,0,
 5,3,1294,C0,3,0,0,01,0,,-1,1,01
 5,3,1296,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1299,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 40
+5,3,1299,C8,3,0,0,01,320,"Yes, Leon Franco.",-1,2,01 40
 5,3,1302,C7,3,0,3,00,0,,-1,0,
 5,3,1303,C0,3,0,0,02,0,,-1,1,02
 5,3,1305,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1308,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 41
+5,3,1308,C8,3,0,0,01,321,"Leon Franco... as I mentioned earlier there is a Duke Franco, and his name is Leon!",-1,2,01 41
 5,3,1311,C7,3,0,3,00,0,,-1,0,
 5,3,1312,C0,3,0,0,01,0,,-1,1,01
 5,3,1314,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1317,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 42
+5,3,1317,C8,3,0,0,01,322,Is that true? Could it really be?,-1,2,01 42
 5,3,1320,C7,3,0,3,00,0,,-1,0,
 5,3,1321,C0,3,0,0,02,0,,-1,1,02
 5,3,1323,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1326,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 43
+5,3,1326,C8,3,0,0,01,323,I'm certain I heard that Duke Leon used to be an adventurer.,-1,2,01 43
 5,3,1329,C7,3,0,3,00,0,,-1,0,
 5,3,1330,C0,3,0,0,02,0,,-1,1,02
 5,3,1332,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1335,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 44
+5,3,1335,C8,3,0,0,01,324,"He rescued the Princess of Portugal, who had been kidnapped by pirates. She fell in love and married him, and the King made him a Duke.",-1,2,01 44
 5,3,1338,C7,3,0,3,00,0,,-1,0,
 5,3,1339,C0,3,0,0,02,0,,-1,1,02
 5,3,1341,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1344,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 45
+5,3,1344,C8,3,0,0,01,325,"And the old sailor with the Duke's son, Joao, is called Rocco.",-1,2,01 45
 5,3,1347,C7,3,0,3,00,0,,-1,0,
 5,3,1348,C0,3,0,0,02,0,,-1,1,02
 5,3,1350,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1353,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 46
+5,3,1353,C8,3,0,0,01,326,Duke Leon must be your son!,-1,2,01 46
 5,3,1356,C7,3,0,3,00,0,,-1,0,
 5,3,1357,C0,3,0,0,01,0,,-1,1,01
 5,3,1359,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1362,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 47
+5,3,1362,C8,3,0,0,01,327,Then it's true. So my boy Leon has become a Duke...,-1,2,01 47
 5,3,1365,C7,3,0,3,00,0,,-1,0,
 5,3,1366,C0,3,0,0,02,0,,-1,1,02
 5,3,1368,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1371,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 48
+5,3,1371,C8,3,0,0,01,328,Let's go. We're taking you to Lisbon.,-1,2,01 48
 5,3,1374,C7,3,0,3,00,0,,-1,0,
 5,3,1375,C0,3,0,0,01,0,,-1,1,01
 5,3,1377,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1380,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 49
+5,3,1380,C8,3,0,0,01,329,"But, you came all this way to search for El Dorado, right?",-1,2,01 49
 5,3,1383,C7,3,0,3,00,0,,-1,0,
 5,3,1384,C0,3,0,0,02,0,,-1,1,02
 5,3,1386,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1389,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4A
+5,3,1389,C8,3,0,0,01,330,"Don't worry about it. It's not going anywhere! And you remember the way, don't you?",-1,2,01 4A
 5,3,1392,C7,3,0,3,00,0,,-1,0,
 5,3,1393,C0,3,0,0,01,0,,-1,1,01
 5,3,1395,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1398,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4B
+5,3,1398,C8,3,0,0,01,331,I think I can still draw a map of the area.,-1,2,01 4B
 5,3,1401,C7,3,0,3,00,0,,-1,0,
 5,3,1402,C0,3,0,0,02,0,,-1,1,02
 5,3,1404,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1407,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4C
+5,3,1407,C8,3,0,0,01,332,That's good enough. You're the one who found El Dorado anyway. I don't want to take credit for someone else's discovery.,-1,2,01 4C
 5,3,1410,C7,3,0,3,00,0,,-1,0,
 5,3,1411,C0,3,0,0,02,0,,-1,1,02
 5,3,1413,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1416,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4D
+5,3,1416,C8,3,0,0,01,333,You're quite an adventurer. My respects.,-1,2,01 4D
 5,3,1419,C7,3,0,3,00,0,,-1,0,
 5,3,1420,C0,3,0,0,01,0,,-1,1,01
 5,3,1422,CC,3,0,0,00,0,,-1,2,00 16
-5,3,1425,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4E
+5,3,1425,C8,3,0,0,01,334,"Thank you, thank you very much.",-1,2,01 4E
 5,3,1428,C7,3,0,3,00,0,,-1,0,
 5,3,1429,C0,3,0,0,02,0,,-1,1,02
 5,3,1431,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1434,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 4F
+5,3,1434,C8,3,0,0,01,335,"OK then, let's get back to Lisbon. Duke Leon will sure be happy to see you!",-1,2,01 4F
 5,3,1437,C7,3,0,3,00,0,,-1,0,
 5,3,1438,F0,3,3,0,00,0,,-1,0,
 5,3,1439,FE,3,3,2,03,0,,792,2,03 18
 5,3,1442,C0,3,0,0,02,0,,-1,1,02
 5,3,1444,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1447,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 50
+5,3,1447,C8,3,0,0,01,336,"It's going to be tough. But that's why it's called an adventure. Besides, it wouldn't be a legend if just anyone could find it.",-1,2,01 50
 5,3,1450,C7,3,0,3,00,0,,-1,0,
 5,3,1451,C0,3,0,0,02,0,,-1,1,02
 5,3,1453,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1456,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 51
+5,3,1456,C8,3,0,0,01,337,Let's stop by a port and see if we can find anything out.,-1,2,01 51
 5,3,1459,C7,3,0,3,00,0,,-1,0,
 5,3,1460,F2,3,3,2,00,0,,-1,0,
 5,3,1461,F2,3,3,2,00,0,,-1,0,
@@ -2245,20 +2247,20 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,1471,00,0,0,0,04,0,,-1,1,04
 5,3,1473,8E,2,0,2,00,10755,,849,4,00 2A 03 51
 5,3,1478,8F,2,0,3,00,14339,,849,4,00 38 03 51
-5,3,1483,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,3,1483,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,3,1487,C0,3,0,0,02,0,,-1,1,02
 5,3,1489,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1492,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 52
+5,3,1492,C8,3,0,0,01,338,"Say, have you ever heard of El Dorado?",-1,2,01 52
 5,3,1495,C7,3,0,3,00,0,,-1,0,
 5,3,1496,C0,3,0,0,00,0,,-1,1,00
-5,3,1498,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 53
+5,3,1498,C8,3,0,0,01,339,"Sure. That's the legendary city in the land of gold, right?",-1,2,01 53
 5,3,1501,C7,3,0,3,00,0,,-1,0,
 5,3,1502,C0,3,0,0,02,0,,-1,1,02
 5,3,1504,CC,3,0,0,00,0,,-1,2,00 04
-5,3,1507,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 54
+5,3,1507,C8,3,0,0,01,340,Where is it?,-1,2,01 54
 5,3,1510,C7,3,0,3,00,0,,-1,0,
 5,3,1511,C0,3,0,0,00,0,,-1,1,00
-5,3,1513,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 55
+5,3,1513,C8,3,0,0,01,341,"Where is it? If I knew that, I'd be a rich man now. Just a legend, my friend. Just a legend...",-1,2,01 55
 5,3,1516,C7,3,0,3,00,0,,-1,0,
 5,3,1517,F2,3,3,2,00,0,,-1,0,
 5,3,1518,00,0,0,0,07,0,,-1,1,07
@@ -2271,14 +2273,14 @@ scenario,block,offset,opcode,kind,field,command,sub,value,line,target,length,ope
 5,3,1534,F4,3,3,0,04,0,,-1,1,04
 5,3,1536,F1,3,3,1,00,0,,-1,0,
 5,3,1537,F2,3,3,2,00,0,,-1,0,
-5,3,1538,0C,0,0,0,3F,1,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,3,3F 00 01
+5,3,1538,0C,0,0,0,3F,1,,-1,3,3F 00 01
 5,3,1542,C0,3,0,0,01,0,,-1,1,01
 5,3,1544,CC,3,0,0,00,0,,-1,2,00 26
-5,3,1547,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 56
+5,3,1547,C8,3,0,0,01,342,"Hey $n, we'd better go straight to Duke Leon's.",-1,2,01 56
 5,3,1550,C7,3,0,3,00,0,,-1,0,
 5,3,1551,F2,3,3,2,00,0,,-1,0,
 5,3,1552,C0,3,0,0,01,0,,-1,1,01
 5,3,1554,CC,3,0,0,00,0,,-1,2,00 26
-5,3,1557,C8,3,0,0,01,0,"Ohhh, $n. Our favorite customer! You want something to drink, eh? Why not try some of this sludge? It's sooooo delicious! Ha!",-1,2,01 57
+5,3,1557,C8,3,0,0,01,343,Come on men! We've got to get Raul back to Lisbon!,-1,2,01 57
 5,3,1560,C7,3,0,3,00,0,,-1,0,
 5,3,1561,F2,3,3,2,00,0,,-1,0,

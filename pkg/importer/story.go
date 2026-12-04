@@ -97,6 +97,14 @@ const (
 	// in the window that the story has opened. It is the command that
 	// the release uses for most of the lines of the dialogue.
 	storyOpShow = 0xc8
+	// storyOpResolve resolves a line of the dialogue without drawing it.
+	// Its handler at 0x57E5 reads a word and calls 0x4DB5, and it does
+	// not call 0x4330.
+	storyOpResolve = 0xd4
+	// storyOpResolveSub resolves a line of the dialogue with a sub-code.
+	// Its handler at 0x5911 reads a byte and a word and calls 0x4DB5 and
+	// 0x4BA3.
+	storyOpResolveSub = 0xfa
 )
 
 // storyLineOpcodes holds the opcodes that name a line of the dialogue.
@@ -116,10 +124,9 @@ const (
 // operand is the sub-code and the number that the branch compares. The
 // line that the operand happens to name is a coincidence of the numbers.
 var storyLineOpcodes = map[byte]bool{
-	storyOpText: true,
-	storyOpLine: true,
-	storyOpTell: true,
-	storyOpShow: true,
+	storyOpShow:       true,
+	storyOpResolve:    true,
+	storyOpResolveSub: true,
 }
 
 // The sub-codes of the two opcodes that carry the text.
@@ -218,6 +225,20 @@ func (i StoryInstruction) Sub() byte {
 // the entry of a line of the dialogue in the table of the text file, or a
 // number of the story.
 func (i StoryInstruction) Value() int {
+	switch i.Opcode {
+	case storyOpShow, storyOpResolve:
+		// The operand is the number of the line, in two bytes.
+		if len(i.Operand) < 2 {
+			return 0
+		}
+		return int(i.Operand[0])<<8 | int(i.Operand[1])
+	case storyOpResolveSub:
+		// The operand is a sub-code and the number of the line.
+		if len(i.Operand) < 3 {
+			return 0
+		}
+		return int(i.Operand[1])<<8 | int(i.Operand[2])
+	}
 	if len(i.Operand) < 3 {
 		return 0
 	}
@@ -229,12 +250,15 @@ func (i StoryInstruction) Value() int {
 // The opcode decides it: the five opcodes that name a line do, and the
 // rest name a number of the story.
 func (i StoryInstruction) NamesLine() bool {
-	if len(i.Operand) < 3 {
-		// The opcode 0xC8 carries no sub-code: its operand is the
-		// number of the line alone, in two bytes.
-		return i.Opcode == storyOpShow && len(i.Operand) == 2
+	switch i.Opcode {
+	case storyOpShow, storyOpResolve:
+		// The operand is the number of the line alone, in two bytes.
+		return len(i.Operand) == 2
+	case storyOpResolveSub:
+		// The operand is a sub-code and the number of the line.
+		return len(i.Operand) == 3
 	}
-	return storyLineOpcodes[i.Opcode]
+	return false
 }
 
 // LineIndex returns the number of the line of the dialogue that the
@@ -243,8 +267,14 @@ func (i StoryInstruction) NamesLine() bool {
 // The instruction names the line by the offset of its entry in the table
 // of the text file, and the table holds four byte offsets, so the number
 // of the line is the offset divided by four.
+// LineIndex returns the number of the line of the dialogue that the
+// instruction names.
+//
+// The operand of the three opcodes that name a line is the number of the
+// line itself: the numbers run from 0 to one less than the number of the
+// lines of the file of the text of the scenario, one after the other.
 func (i StoryInstruction) LineIndex() int {
-	return i.Value() / 4
+	return i.Value()
 }
 
 // StoryText is the text of the lines of a scenario.
@@ -363,19 +393,18 @@ func parseStoryText(data []byte) (*StoryText, error) {
 	}
 }
 
-// Line returns the line of the dialogue that the given offset names.
+// Line returns the line of the dialogue that the given number names.
 //
-// The offset is the one that the instructions of the story carry: it is
-// the offset of the entry of the line in the table of the offsets of the
-// text file, and the table holds four byte offsets, so the number of the
-// line is the offset divided by four.
+// The number is the one that the instructions of the story carry: the
+// operand of the three opcodes that name a line is the number of the
+// line itself, and the numbers run from zero to one less than the number
+// of the lines of the file of the text of the scenario.
 //
-// The result is empty when the offset names no line.
-func (t *StoryText) Line(offset int) string {
-	if t == nil || offset < 0 {
+// The result is empty when the number names no line.
+func (t *StoryText) Line(index int) string {
+	if t == nil || index < 0 {
 		return ""
 	}
-	index := offset / 4
 	if 4*index+4 > len(t.data) {
 		return ""
 	}

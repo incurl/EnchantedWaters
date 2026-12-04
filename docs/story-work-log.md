@@ -1054,3 +1054,201 @@ shifts it right three bits, and tests one bit of the mask.
   instruction that adds to it is `add word ptr [bx], ax` at 0x47B3, and
   the search for a store to the address of the table found nothing,
   because the address of the table is in a word and not a constant.
+
+## The gates of the story of Joao Franco (scenario 1)
+
+The scenario 1 of the release is the story of Joao Franco, and it is the
+scenario whose text holds every event of the story: the father and son
+talk at the line 22, the 1000 gold at the line 76, the rapier at the line
+182, the Latin ship at the line 136, the aquamarine tiara at the line 15,
+Lucia at the line 63 and Martinez and Atlantis all the way through.
+
+### The six blocks are scenes, not a chain
+
+The release does not run one long chain of events. It has **six blocks**,
+and each one is a scene that starts with the refusal of the butler:
+
+| block | instructions | lines | what the scene holds |
+|---|---|---|---|
+| 0 |  998 | 253 | the opening: the tiara, Rocco as first mate, the stowaway |
+| 1 | 1012 | 220 | the shipyard and the Latin, the prince |
+| 2 | 1137 | 237 | the father and son talk, the rapier |
+| 3 | 1677 | 346 | Catalina, the Hermes II |
+| 4 |  275 |  51 | the prince and the palace |
+| 5 | 1413 | 252 | Enrico, the tiara, the secret of Atlantis |
+
+### How the release chooses a block
+
+The routine at `0x5B39` of the segment `0x2DFF` runs a block. It takes
+the number of the block in `dl` and the place in `al`, and the routine at
+`0x5A95` sets the stream pointer from `DS:0x730` and zeroes the counter
+`DS:0x614`. The counter is an **offset inside the block**, so every branch
+target is an offset inside the block of the scene.
+
+The callers of `0x5B39` are:
+
+- `0x16197`, which passes the block number in `DS:0xF64` and the place
+  `0xA2`;
+- `0x30482`, which passes the block `5` and the place `DS:0xE32`;
+- `0x3049D`, which passes the block `21` and the place `DS:0xE32`.
+
+So the game picks the scene, and the scene branches on the place. There
+is no fame test on this path.
+
+### The conditions of scenario 1
+
+The conditions are the bits of the mask at `DS:0xEE4`, and scenario 1
+tests **twelve bits**: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, and also
+the bits 16 and 21 and the value 255. It writes only five bits in the
+whole scenario: the bit 5 once with `0xF9`, the bit 11 once with `0xE9`
+and the bit 16 three times with `0xE9`.
+
+The three instructions of the conditions are one family:
+
+| opcode | field | sub-command | command | taken when |
+|---|---|---|---|---|
+| `0xA3` | 2 | 0 | 3 | the bit of `operand[0]` is **set** |
+| `0xAC` | 2 | 3 | 0 | the bit of `operand[0]` is **clear** |
+| `0xAD` | 2 | 3 | 1 | the bit of `operand[0]` is **clear** |
+
+The proof is in the handler at `0x54EE`: it reads one byte, takes the byte
+of the mask at `sub >> 3` and the bit at `sub & 7`, and keeps 0 or 1. At
+`0x551B` it reads a second bit only when the sub-command is 2; otherwise
+it takes `[bp-8] & 1`, which is the **command** of the opcode. So the
+second value of the comparison comes from the opcode itself and not from
+the operand, which is why the target is the whole of `operand[1..2]`.
+
+### The hour of the clock is not a gate of the story
+
+The story interpreter reads only `DS:0x730` and `DS:0x732` for the base
+of the block, `DS:0x72C` and `DS:0x72E` for the handle of the text, and
+`DS:0x734` to `DS:0x737` for the day, the month, the year and a number.
+The segment holds **no comparison against the hour 22** and no reference
+to the 1440 minutes of a day. The date is used at `0x5B61` for a count of
+the days, not for an hour of the day.
+
+So the story does not gate an event on the time of the day. Whatever
+waits for the night in the release waits on a **condition bit** or on a
+number of the story, and the game sets it.
+
+### The instruction `0xF8`
+
+The instruction `0xF8` has **no operand**: it is one byte, and its
+handler at `0x58F3` writes a zero word into the address that the previous
+instruction left in `[bp-0xc]`. The address is `DS:0xBC78`, which the
+routines at `0x4204`, `0x4260` and `0x42BD` set to a **record of 24 bytes
+of the table at `DS:0xBC18`** — the table of the characters. So `0xF8`
+clears the first word of the record of the character that the story has
+just selected, and the instruction before it is what selects the
+character: `0x2C` with an operand like `04 01`, `05 01`, `07 01`.
+
+### The lengths of the instructions
+
+Every one of the 76 opcodes that scenario 1 uses has exactly one length,
+and the lengths were measured from the data: the distance from an
+instruction to the next one. They agree with the table of the importer
+for all 76 of them.
+
+## The opcodes that carry the text
+
+An earlier version of this log said that the opcodes `0x0C`, `0xAC` and
+`0xEB` name a line of the dialogue. **That was wrong**, and it inflated
+the count of the lines of the story by about a third.
+
+The proof is in the handlers of the release:
+
+- **`0x0C`** is the first kind of block with the field 0 and the command
+  0. The handler at `0x520D` requires the field to be 1, so an
+  instruction with the field 0 goes to `0x533A`, which calls `0x4102`
+  with `dx = 0x170` — the handler of an opcode that the release does not
+  know. The instruction does nothing.
+- **`0xAC`** is one of the three instructions of the conditions, and it
+  tests a bit of the mask.
+- **`0xEB`** reads a byte and a word and calls `0x495F`, which is a
+  random number generator: with a word that is not zero it draws a
+  number and divides it by that word.
+
+Only three opcodes touch the text, and the table of the 64 handlers of
+the fourth kind of block says which:
+
+| opcode | handler | calls | what it does |
+|---|---|---|---|
+| `0xC8` | `0x56FC` | `0x4CDB`, `0x4DB5`, `0x4330` | resolves a line and draws it |
+| `0xD4` | `0x57E5` | `0x4CDB`, `0x4DB5` | resolves a line and does not draw it |
+| `0xFA` | `0x5911` | `0x4CC7`, `0x4CDB`, `0x4DB5`, `0x4BA3` | resolves a line with a sub-code |
+
+The numbers of the lines that these three opcodes name run from 0 to one
+less than the number of the lines of the file of the text, one after the
+other: the largest number of the seven scenarios is 67, 297, 232, 140,
+65, 87 and 240 for the files of 272, 1189, 929, 551, 264, 344 and 962
+lines. So the operand is the **number of the line** and not the offset of
+its entry in the table of the offsets, which an earlier version of the
+model divided by four.
+
+With these two corrections the count of the lines of the dialogue that
+the story names is 4498 in the seven scenarios, and the instructions of
+the text agree with the files of the text.
+
+## The first kind of block
+
+The first kind of block was classified as unknown, so the numbers of the
+world were never copied into the state of the story and the loops at the
+head of a scene never ended.
+
+The handler of the release at the offset `0x514E` takes the opcode apart
+into the command (`[bp-4]`, the bits 0 and 1), the field (`[bp-3]`, the
+bits 4 and 5) and the sub-command (`[bp-7]`, the bits 2 and 3):
+
+- the **command is 3**: the instruction goes through the table of eight
+  entries at `0x51FD`, and the entry says which number of the world it
+  reads — the day `DS:0x734`, the month `DS:0x735`, the year `DS:0x736`,
+  the flag `DS:0xE32`, the number `DS:0xA0A4` and the number `DS:0x737`.
+  The store at `0x527B` writes a word at the place that the first
+  operand byte names.
+- the **command is not 3**: the instruction goes through the general
+  path at `0x5288`, which reads two bytes and writes a number of the
+  story from a number of the story. When the field is 0 and the
+  sub-command is 3 it reads a third byte at `0x52A9`, shifts the number
+  of the story left by eight and adds the byte to it.
+
+## The table of the numbers of the story
+
+The routines at `0x509B` and `0x5107` are the two lookups of the state,
+and they are the same for both of them:
+
+| space | `si` | the number |
+|---|---|---|
+| 0 | `table + sub*2` | the word at that place |
+| 1 | `word[table + sub*2]` | the word at the place that the entry names |
+| 2 | the mask at `DS:0xEE4` | a bit of the mask |
+| 3 | — | a number of the world |
+
+So the table of the numbers is **one table of words**, and the second
+space reads it indirectly: an instruction that writes a number at a
+place writes a word there, and an instruction that reads the second
+space at that place reads the word that the word at the place names.
+
+## The loops at the head of a scene
+
+The opening of the scenario of the start begins with two loops:
+
+```
+   79  0x0B 02          place 2 <- the day
+   81  0x92 0B 0C 00 4F  branch to 79 while Get(1,0x0C) <= Get(1,0x0B)
+   86  0x04 0C
+   88  0x0B 0C          place 12 <- the day
+   90  0x09 00
+   92  0x01 4C
+   94  0x0B 02          place 2 <- the day
+   96  0x92 0B 0C 00 5E  branch to 94 while Get(1,0x0C) <= Get(1,0x0B)
+```
+
+Both branches read the second space at the places 11 and 12, which the
+story itself never writes: the loop writes the day into the places 2 and
+12. The loop ends when the number at the place that the entry 12 names
+is above the number at the place that the entry 11 names, and **only the
+game can write those two entries**. So the story waits for the world, and
+the runner stops there until the game sets the numbers.
+
+This is the gate that the earlier versions of the model could not pass,
+and it is a gate on the state of the game and not on the decoder.

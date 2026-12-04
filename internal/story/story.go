@@ -129,10 +129,15 @@ func (s *State) Get(space, index int) int {
 		}
 		return int(s.Bytes[index])
 	case SpaceWord:
-		if index < 0 || index >= len(s.Words) {
+		// The second space is the word at the place that the table of
+		// the numbers names: the routines of the release at the offsets
+		// 0x509B and 0x5107 read the word that the table holds at the
+		// place and then use it as the address of the number.
+		place := s.Get(SpaceByte, index)
+		if place < 0 || place >= len(s.Words) {
 			return 0
 		}
-		return int(s.Words[index])
+		return int(s.Words[place])
 	case SpaceBit:
 		// The third space is a mask of bits, and the release names
 		// the byte of the mask and the bit in it with the sub-code
@@ -168,10 +173,13 @@ func (s *State) Set(space, index, value int) {
 		}
 		s.Bytes[index] = byte(value)
 	case SpaceWord:
-		if index < 0 || index >= len(s.Words) {
+		// The second space writes through the place that the table of
+		// the numbers names.
+		place := s.Get(SpaceByte, index)
+		if place < 0 || place >= len(s.Words) {
 			return
 		}
-		s.Words[index] = uint16(value)
+		s.Words[place] = uint16(value)
 	case SpaceBit:
 		byteIndex, bit := splitBit(index)
 		if byteIndex < 0 || byteIndex >= len(s.Bits) {
@@ -216,6 +224,40 @@ func (s *State) IsBitSet(sub byte) bool {
 	}
 	return s.Bits[byteIndex]&(1<<bit) != 0
 }
+
+// MaskedWord returns the bits of the mask of the conditions that the
+// sub-code names.
+//
+// The release reads the byte of the mask at the offset 0xEE4 that the
+// sub-code names with its bits 3 to 5, and it keeps the bits of that
+// byte from the bit that the bits 0 to 2 of the sub-code name upwards.
+func (s *State) MaskedWord(sub byte) int {
+	byteIndex := int(sub >> 3)
+	bit := int(sub & 7)
+	if byteIndex < 0 || byteIndex >= len(s.Bits) {
+		return 0
+	}
+	return int(s.Bits[byteIndex] >> bit)
+}
+
+// SetNumber writes a number of the story into the table of the numbers.
+//
+// The game sets the numbers that the story reads when it waits for the
+// world: the loops of a scene run until a number of the story reaches
+// the value that a branch compares it with, and only the game knows when
+// that has happened.
+func (s *State) SetNumber(index, value int) {
+	if index < 0 {
+		return
+	}
+	s.Set(SpaceByte, index, value)
+	if index < len(s.Words) {
+		s.Words[index] = uint16(value)
+	}
+}
+
+// Number gives a number of the table of the numbers of the story.
+func (s *State) Number(index int) int { return s.Get(SpaceByte, index) }
 
 // SetBit sets or clears the bit of the mask of the conditions.
 func (s *State) SetBit(sub byte, on bool) {
@@ -350,9 +392,39 @@ func New(scenario *importer.StoryScenario, state *State) *Runner {
 // whole of the dialogue of a scene instead of waiting for a world that
 // has not been built yet.
 func OpenState() *State {
-	st := NewState(64, 32, 16, 16)
-	for i := 0; i < 64; i++ {
-		st.Set(SpaceByte, i, i)
+	st := NewState(256, 256, 32, 256)
+	// The numbers of the story start at zero, which is what the release
+	// reads for a place that holds nothing: the routine at 0x5A95 zeroes
+	// the counter of the block and the game fills the table of the
+	// numbers at DS:0xEEC as it runs.
+	//
+	// The mask of the conditions at DS:0xEE4 is filled by the game as
+	// well, and a scene of the story starts by testing the bits that say
+	// which events have already happened. A state in which no bit is set
+	// is the state of a game that has done nothing yet, and the story
+	// then takes the branches that skip the events that need a condition.
+	//
+	// The state that the game hands to the story is the one that says
+	// what the player has done; this one is the state of a session that
+	// is opened on its own, and it holds no condition at all.
+	return st
+}
+
+// OpenStateWithConditions returns the state of a session whose mask of
+// the conditions holds the given bits.
+//
+// The release gates the events of a scene on the bits of the mask at
+// DS:0xEE4: the instruction 0xA3 branches when the bit is set, and the
+// instructions 0xAC and 0xAD branch when it is clear. The game sets the
+// bits as the player completes the events, and the story reads them to
+// know which events it must run.
+func OpenStateWithConditions(bits ...int) *State {
+	st := OpenState()
+	for _, bit := range bits {
+		if bit < 0 || bit > 255 {
+			continue
+		}
+		st.SetBit(byte(bit), true)
 	}
 	return st
 }
@@ -370,6 +442,22 @@ func (r *Runner) cycle(scene importer.StoryScene, offset int) bool {
 	key := fmt.Sprintf("%d:%d", scene.Index, offset)
 	r.visits[key]++
 	return r.visits[key] > 32
+}
+
+// loops reports whether a branch that goes backwards is going round in
+// circles.
+//
+// The story of the release waits for the world of the game with a loop
+// that goes back to an earlier instruction: the loop runs until a number
+// of the story reaches the value that the branch compares it with, and
+// only the game can write that number. The runner counts how many times
+// the loop has gone round, and when it has gone round many times over,
+// the story is waiting for something that only the world can do.
+func (r *Runner) loops(scene importer.StoryScene, from, to int) bool {
+	if to >= from {
+		return false
+	}
+	return r.cycle(scene, to)
 }
 
 // WaitFor tells the runner that the world of the game has changed, and
@@ -409,7 +497,18 @@ func (r *Runner) Step() Step {
 		return Step{Kind: StepWait}
 	}
 
-	for !r.Done() {
+	// The runner walks the instructions of the scene until it finds
+	// something to show. A scene of the release can hold a loop that
+	// goes back to an earlier instruction, so the walk is bounded: a
+	// scene that has not shown anything after many instructions is a
+	// scene that waits for the world of the game.
+	const walkLimit = 4096
+	for walked := 0; !r.Done(); walked++ {
+		if walked >= walkLimit {
+			r.waiting = true
+			r.waitAt = r.offset
+			return Step{Kind: StepWait}
+		}
 		scene := r.Scenario.Scenes[r.scene]
 		ins, ok := r.instructionAt(scene, r.offset)
 		if !ok {
@@ -427,18 +526,6 @@ func (r *Runner) Step() Step {
 			}
 			r.offset = next
 			continue
-		}
-
-		// The story of the release waits for the world of the game
-		// in the same block, and the game comes back to the block
-		// again and again. The runner counts how many times it has
-		// been at the same place, and when it has been there many
-		// times over, the story is waiting for something that only
-		// the world of the game can do.
-		if r.cycle(scene, r.offset) {
-			r.waiting = true
-			r.waitAt = r.offset
-			return Step{Kind: StepWait}
 		}
 
 		// The story waits for the player to answer a question.
@@ -490,6 +577,23 @@ func (r *Runner) Step() Step {
 			r.advance(ins)
 			continue
 
+		case importer.StoryOpCondition:
+			// The instruction tests one bit of the mask of the
+			// conditions, and the story goes to the target when
+			// the test holds.
+			target := op.Target
+			taken := r.branches(ins, op)
+			r.advance(ins)
+			if taken && target >= 0 && r.hasOffset(scene, target) {
+				if r.loops(scene, ins.Offset, target) {
+					r.waiting = true
+					r.waitAt = ins.Offset
+					return Step{Kind: StepWait}
+				}
+				r.offset = target
+			}
+			continue
+
 		case importer.StoryOpWait:
 			// The third kind of block compares two numbers of the
 			// state and branches when they differ, or when they are
@@ -524,13 +628,6 @@ func (r *Runner) Step() Step {
 				}
 				continue
 			}
-			if ins.IsWait() {
-				// The instruction waits for the world of the game.
-				r.advance(ins)
-				r.waiting = true
-				r.waitAt = ins.Offset
-				return Step{Kind: StepWait}
-			}
 			// The branch is taken when the comparison holds, and
 			// the story then goes to the target of the
 			// instruction. A target that is not the start of an
@@ -545,6 +642,11 @@ func (r *Runner) Step() Step {
 			taken := r.branches(ins, op)
 			r.advance(ins)
 			if taken && target >= 0 && r.hasOffset(scene, target) {
+				if r.loops(scene, ins.Offset, target) {
+					r.waiting = true
+					r.waitAt = ins.Offset
+					return Step{Kind: StepWait}
+				}
 				r.offset = target
 			}
 			continue
@@ -677,30 +779,27 @@ func (r *Runner) branches(ins importer.StoryInstruction, op importer.StoryOp) bo
 		return false
 	}
 
-	// The field 2 of the opcode is the path of the conditions: the
-	// instruction tests a bit of the mask of the conditions, and when
-	// the field of the bits 2 and 3 is 2 it tests a second bit and
-	// branches when the two bits differ.
-	if op.Field == 2 {
-		first := r.State.IsBitSet(ins.Operand[0])
-		second := false
-		if (ins.Opcode&0x0c)>>2 == 2 && len(ins.Operand) >= 3 {
-			second = r.State.IsBitSet(ins.Operand[1])
-		}
-		// The branch is taken when the two are not the same.
-		return first != second
+	// The three instructions of the conditions test one bit of the mask
+	// of the conditions, and the bit is the first byte of the operand.
+	// The second value of the comparison comes from the command of the
+	// opcode and not from the operand, so the two bytes that follow the
+	// bit are the target.
+	if ins.IsCondition() {
+		return ins.ConditionHolds(r.State.IsBitSet(byte(ins.ConditionBit())))
 	}
 
-	// Every other field is the path of the comparison: the instruction
-	// compares two numbers of the state, and the command of the bits 0
-	// and 1 of the opcode says which comparison it is.
+	// Every other instruction of the third kind compares two numbers of
+	// the state, and the command of the bits 0 and 1 of the opcode says
+	// which comparison it is.
 	//
 	// The release looks the two numbers up at the offsets 0x5573 and
 	// 0x5580: the second operand byte names the first number and the
 	// first operand byte names the second one, so both sides of the
-	// comparison are numbers of the state.
-	left := r.State.Get(SpaceByte, int(ins.Operand[1]))
-	right := r.State.Get(SpaceByte, int(ins.Operand[0]))
+	// comparison are numbers of the state. The field of the bits 4 and 5
+	// says in which of the four spaces of the state the two numbers are.
+	space := op.Field
+	left := r.State.Get(space, int(ins.Operand[1]))
+	right := r.State.Get(space, int(ins.Operand[0]))
 	switch op.Command {
 	case 0:
 		return left == right
@@ -827,23 +926,54 @@ func (r *Runner) apply(ins importer.StoryInstruction, op importer.StoryOp) {
 // story it writes it into.
 func (r *Runner) kindText(ins importer.StoryInstruction, op importer.StoryOp) {
 	subCommand := int(ins.Opcode&0x0c) >> 2
+
+	// The first operand byte names the place of the table of the
+	// numbers that the instruction writes: the release indexes the table
+	// with it at the offset 0x5270.
+	index := int(ins.Sub())
+	if len(ins.Operand) > 0 {
+		index = int(ins.Operand[0])
+	}
+
+	// The instruction reads a third byte when the field of the bits 2
+	// and 3 is 3, the field of the bits 4 and 5 is 0 and the field of
+	// the bits 0 and 1 is 0: it shifts the number of the story left by
+	// eight and adds the byte to it, which is how the story builds a
+	// number of sixteen bits out of two bytes.
+	if subCommand == 3 && op.Field == 0 && op.Command == 0 && len(ins.Operand) >= 3 {
+		old := r.State.Get(SpaceByte, index)
+		r.writeNumber(index, old<<8+int(ins.Operand[2]))
+		return
+	}
+
 	value := r.worldValue(subCommand)
 	if value < 0 {
 		// The instruction takes no number of the world, and it keeps
 		// the number of the story as it is.
 		return
 	}
-	// The sub-code of the instruction says which number of the story
-	// the instruction writes: the release indexes the table of the
-	// numbers with it at the offset 0x5270.
-	//
-	// The four spaces of the release are the same place of the table
-	// of the numbers seen in four ways: the space 0 is the byte at the
-	// place, the space 1 is the word at the place that the table names,
-	// and the space 2 is a bit of the mask. The model keeps one number
-	// per place, so that a write and a read of the same place see the
-	// same number.
-	r.State.Set(SpaceByte, int(ins.Sub()), value)
+	r.writeNumber(index, value)
+}
+
+// writeNumber writes a number into the table of the numbers of the story.
+//
+// The table of the release is one table of words at DS:0xEEC, and the
+// four spaces of the state are four ways of reading it: the first space
+// is the word at a place, the second is the word at the place that the
+// word at a place names, the third is a bit of the mask of the
+// conditions, and the fourth is a number of the world.
+//
+// The store of the release at the offset 0x527B writes a word at the
+// place, so the model keeps the number in the place of the words and in
+// the place of the bytes, and a read of either space sees it.
+func (r *Runner) writeNumber(index, value int) {
+	if index < 0 {
+		return
+	}
+	r.State.Set(SpaceByte, index, value)
+	if index < len(r.State.Words) {
+		r.State.Words[index] = uint16(value)
+	}
 }
 
 // worldValue gives the number of the world that an instruction of the
