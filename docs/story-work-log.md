@@ -1300,3 +1300,95 @@ the key does nothing. So the release answers to **eleven keys**: the four
 arrows, PgUp, PgDn, Del and F1 to F4. The arrows are the only ones that
 move anything, and the command bytes `0x1C` to `0x1F` are four
 consecutive numbers, one for each direction.
+
+## The movement of the view
+
+The routine at `0x0FC4:0x404F` reads a key and moves a position, and the
+routine at `0x0FC4:0x414E` is the loop that calls it. The position is the
+word at `DS:0xA568`, and `DS:0xA560` is the size of the world in the
+units of the position: the two are the only numbers of the movement.
+
+The routine reads the key with `0x0FC4:0x3FDF` and keeps it in
+`[bp-1]`. Then it takes the position apart:
+
+    4073  sub al, 0x1c        ; the key less the first arrow command
+    4075  je  0x4092          ; 0x1C
+    4077  dec al
+    4079  je  0x40B9          ; 0x1D
+    407B  dec al
+    407D  je  0x40E4          ; 0x1E
+    407F  dec al
+    4081  je  0x40F7          ; 0x1F
+    4083  sub al, 0x13
+    4085  je  0x40F7          ; 0x32
+    4087  sub al, 2
+    4089  je  0x40B9          ; 0x34
+    408B  sub al, 2
+    408D  je  0x4092          ; 0x36
+
+So the keys that move the position are the four arrows `0x1C` to `0x1F`
+and three more commands, `0x32`, `0x34` and `0x36`.
+
+### The step is a byte of the caller
+
+The two handlers for `0x1C` and `0x1D` do the same thing with the sign
+changed:
+
+    4092  mov ax, [0xa568]    ; the position
+    4095  inc ax              ; and one more
+    4096  mov cl, [bp-6]      ; the step, a byte that the caller set
+    409b  cdq
+    409c  idiv cx             ; (position + 1) / step
+    409e  or  dx, dx          ; is there a remainder?
+    40a0  je  0x40b1          ; no: the position is a multiple of the step
+    40a2  mov ax, [0xa568]
+    40a5  inc ax
+    40a6  cmp ax, [0xa560]    ; is the position at the end of the world?
+    40aa  jge 0x40b1
+    40ac  mov al, [bp-4]      ; the other step
+    40af  jmp 0x4114
+    40b1  mov al, [bp-6]
+    40b4  sub ah, ah
+    40b6  dec ax              ; the step less one
+
+So the position moves by the step, and the code distinguishes two cases
+by the remainder of `(position + 1) / step`:
+
+- **the remainder is zero** — the position is on a boundary of the step,
+  and it moves by `step - 1`;
+- **the remainder is not zero** — the position moves by the other step
+  that the caller set in `[bp-4]`, unless the position has reached the
+  end of the world, in which case it moves by `step - 1`.
+
+The two steps are the bytes at `[bp-4]` and `[bp-6]`, and the caller sets
+them: they are not constants of this routine.
+
+### The clamp
+
+The handler for `0x1F` shows the clamp at the end of the world:
+
+    40f7  mov al, [bp-6]
+    40fa  sub ah, ah
+    40fc  add ax, [0xa568]    ; the position and the step
+    4100  cmp ax, [0xa560]    ; the size of the world
+    4104  jl  0x4111          ; below it: move by the step
+    4106  mov al, [bp-6]
+    4109  sub ah, ah
+    410b  sub ax, [0xa560]    ; the step less the size of the world
+    410f  jmp 0x4116
+    4111  mov al, [bp-6]
+    4114  sub ah, ah
+    4116  add [0xa568], ax    ; the position moves
+
+So the position never goes above `DS:0xA560`, and when the step would
+carry it past the end it is wrapped back by the size of the world.
+
+### The loop
+
+The loop at `0x414E` compares the key with `0x36`, `0x38`, `0x1E`,
+`0x1F`, `0x1C` and `0x1D`, and when the key is one of them it calls
+`0x3640`, which sets the position to `DS:0xA562` and redraws. So the
+position `DS:0xA568` is the offset of the view, and `DS:0xA562` is the
+offset that the view had when the last key was read: the movement of the
+view is a scroll of the map, and the step is a byte that the caller sets
+for the map that is being shown.
