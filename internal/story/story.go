@@ -888,10 +888,13 @@ func (r *Runner) arithmetic(ins importer.StoryInstruction, op importer.StoryOp) 
 	// the number that it reads. Both are looked up in the state, so the
 	// arithmetic of the story works on the numbers of the story and not
 	// on a literal.
+	// The field of the bits 4 and 5 of the opcode says in which of the
+	// four spaces of the state the two numbers are.
+	space := op.Field
 	destination := int(ins.Operand[0])
 	source := int(ins.Operand[1])
-	di := r.State.Get(SpaceByte, destination)
-	si := r.State.Get(SpaceByte, source)
+	di := r.State.Get(space, destination)
+	si := r.State.Get(space, source)
 
 	// The operation is the field of the bits 0, 1 and 5 of the opcode,
 	// which is what the release masks at the offset 0x5361.
@@ -915,7 +918,7 @@ func (r *Runner) arithmetic(ins importer.StoryInstruction, op importer.StoryOp) 
 	default:
 		return
 	}
-	r.State.Set(SpaceByte, destination, di)
+	r.State.Set(space, destination, di)
 }
 
 // trimLine removes the line break at the end of a line of the dialogue.

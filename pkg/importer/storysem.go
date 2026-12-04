@@ -415,7 +415,7 @@ func (s *StoryScenario) Classify(ins StoryInstruction) StoryOp {
 // the number of the choices, and the place that the story goes to when
 // the player picks this one.
 //
-// The release has sixty eight of these instructions in the seven
+// The release has seventy four of these instructions in the seven
 // scenarios, and the evidence is in docs/story-work-log.md.
 func (i StoryInstruction) IsChoice() bool {
 	if i.Opcode != 0x8c || len(i.Operand) < 4 {
@@ -426,9 +426,14 @@ func (i StoryInstruction) IsChoice() bool {
 
 // IsWait reports whether an instruction waits for the world of the game.
 //
-// The instruction with the opcode 0x8C and the sub-code 0x17 waits for
-// the world of the game, and the release has thirty two of them in the
-// seven scenarios.
+// The instruction with the opcode 0x8C and the sub-code 0x17 is one of
+// the waits, and the release has forty one of them in the seven
+// scenarios.
+//
+// The waits are branches like the others: the sub-code says which number
+// of the state the instruction compares, and the operand says what it
+// compares it with. The story waits because the number does not reach
+// the value, not because the instruction is a different command.
 func (i StoryInstruction) IsWait() bool {
 	return i.Opcode == 0x8c && i.Sub() == storySubWait
 }
